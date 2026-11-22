@@ -39,6 +39,14 @@ const MIME = {
 
 const NO_CACHE = 'no-store, no-cache, must-revalidate, max-age=0';
 
+const APP_THEME_VALUES = new Set(['dark', 'light', 'system']);
+const themeAliases = { auto: 'system', white: 'light' };
+const requestedTheme = String(process.env.APP_THEME || 'dark').trim().toLowerCase();
+const APP_THEME = APP_THEME_VALUES.has(themeAliases[requestedTheme] || requestedTheme)
+  ? (themeAliases[requestedTheme] || requestedTheme)
+  : 'dark';
+const THEME_JS = `window.__APP_THEME__ = "${APP_THEME}";\n`;
+
 // Only these hash-router entry points may fall back to the app shell. Unknown
 // extension-less paths (/.git/config, /admin, /server, ...) must stay 404s.
 // Keep in sync with APP_ROUTE_PREFIXES in start.py.
@@ -73,6 +81,7 @@ const SECURITY_HEADERS = {
   'Referrer-Policy': 'no-referrer',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
   'X-Frame-Options': 'DENY',
+  'X-Content-Type-Options': 'nosniff',
   'Cross-Origin-Opener-Policy': 'same-origin',
   'Cross-Origin-Resource-Policy': 'same-origin',
 };
@@ -151,6 +160,17 @@ async function handle(req, res) {
     pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   } catch {
     sendError(res, 400, 'Bad request');
+    return;
+  }
+
+  if (pathname === '/theme.js') {
+    res.writeHead(200, {
+      'Content-Type': 'text/javascript; charset=utf-8',
+      'Content-Length': Buffer.byteLength(THEME_JS),
+      'Cache-Control': NO_CACHE,
+      ...SECURITY_HEADERS,
+    });
+    res.end(req.method === 'HEAD' ? undefined : THEME_JS);
     return;
   }
 

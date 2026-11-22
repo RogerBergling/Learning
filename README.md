@@ -31,11 +31,37 @@ If the image pull is denied, the GHCR package is still private: make it public o
 
 **No Docker?** Clone the repository and run `./start.sh` (or `python3 start.py`) with Python 3.8+. See [Detailed setup](#detailed-setup) for local, Windows, Node, source-build and operational details.
 
+## Theme modes
+
+`APP_THEME` sets the first-visit theme. The theme toggle saves the visitor's
+explicit choice, which overrides this default.
+
+| Value | Behavior |
+|---|---|
+| `dark` | Dark “control room” theme (default) |
+| `light` | Light/white theme |
+| `system` | Follow the browser/OS `prefers-color-scheme` |
+
+Set it in `.env` or Compose:
+
+```yaml
+environment:
+  APP_THEME: ${APP_THEME:-dark}
+```
+
+Invalid values fall back to `dark`. The default is served by `/theme.js` and
+applied before first paint, so there is no theme flash. Both the Python and
+Node launchers implement the same `/theme.js` endpoint.
+
 ## Screenshots
 
-| Topic hub | Docker track |
+| Topic hub (dark) | Topic hub (light) |
 |---|---|
-| ![Learning Lab topic hub](docs/screenshots/home.png) | ![Docker on Linux track](docs/screenshots/docker-topic.png) |
+| ![Learning Lab topic hub in dark theme](docs/screenshots/home.png) | ![Learning Lab topic hub in light theme](docs/screenshots/home-light.png) |
+
+| Docker track |
+|---|
+| ![Docker on Linux track](docs/screenshots/docker-topic.png) |
 
 | Docker simulator | Git & GHCR simulator |
 |---|---|
@@ -259,7 +285,7 @@ docker build \
 
 This lab ships **without authentication** and has no user data, database or upload endpoint. That lowers the data-loss risk, but it does **not** make direct public exposure safe: anyone who can reach the port can use the site, consume bandwidth and verify which content version is running.
 
-The default Compose file publishes port **8003 on every host interface**. Use it for local evaluation only. For any shared, LAN or public deployment, put a reverse proxy in front and do not publish the container port directly.
+The default Compose file binds port **8003 to `127.0.0.1` only**. For any shared, LAN or public deployment, put a reverse proxy in front and do not publish the container port directly.
 
 ### Recommended public deployment
 

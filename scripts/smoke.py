@@ -123,6 +123,10 @@ def main() -> int:
               header(headers, "Content-Type"))
         check(b"# The big picture" in body, "Markdown chapter has its heading")
 
+        status, headers, body = fetch(f"{base}/theme.js")
+        check(status == 200, "theme.js returns 200", str(status))
+        check(b"window.__APP_THEME__" in body, "theme.js exposes window.__APP_THEME__")
+
         status, headers, body = fetch(f"{base}/version.json")
         check(status == 200, "version.json returns 200", str(status))
         check("json" in header(headers, "Content-Type"), "version.json MIME type",

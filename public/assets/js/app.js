@@ -213,6 +213,15 @@ async function render() {
 
 /* ------------------------------------------------------------------- theme */
 
+function defaultTheme() {
+  const configured = window.__APP_THEME__;
+  if (configured === 'light' || configured === 'dark') return configured;
+  if (configured === 'system') {
+    return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  return 'dark';
+}
+
 function initTheme() {
   let saved = null;
   try {
@@ -220,8 +229,7 @@ function initTheme() {
   } catch {
     /* storage can be unavailable in private/restricted contexts */
   }
-  const prefersLight = window.matchMedia?.('(prefers-color-scheme: light)').matches;
-  const theme = saved || (prefersLight ? 'light' : 'dark');
+  const theme = saved === 'light' || saved === 'dark' ? saved : defaultTheme();
   document.documentElement.dataset.theme = theme;
 
   const toggle = document.getElementById('theme-toggle');

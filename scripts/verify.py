@@ -70,6 +70,7 @@ REQUIRED = [
     "public/index.html",
     "public/assets/css/app.css",
     "public/assets/js/app.js",
+    "public/assets/js/theme-init.js",
     "public/assets/js/content.js",
     "public/assets/js/markdown.js",
     "public/assets/js/progress.js",
@@ -352,6 +353,8 @@ for slug in re.findall(r"^\s*'([^']+)':", doc_titles_block, re.M):
 
 html = read(PUBLIC / "index.html")
 for asset in re.findall(r'(?:src|href)="(/[^"]+)"', html):
+    if asset == "/theme.js":
+        continue
     check((PUBLIC / asset.lstrip("/")).exists(), f"HTML asset exists: {asset}")
 
 for image in re.findall(r'!\[[^\]]*\]\(([^)]+)\)', read(ROOT / "README.md")):
@@ -396,6 +399,8 @@ check(package.get("license") == "MIT", "package.json declares the MIT license")
 index_html = read(PUBLIC / "index.html")
 for marker in ("data-build-number", "data-live-clock", "data-build-date"):
     check(marker in index_html, f"index.html build stamp slot: {marker}")
+check("/theme.js" in index_html, "index.html loads the runtime theme default")
+check("/assets/js/theme-init.js" in index_html, "index.html loads the pre-paint theme init")
 
 version_js = read(JS / "version.js")
 for marker in ("hourCycle: 'h23'", "data-build-number", "buildNumber", "formatBuildDate"):
