@@ -1,5 +1,7 @@
 # Learning Lab
 
+**Project facts (2026-11-25):** version **2.6.2** · browser SPA + Python/Node static server · 2868 static checks, 46 smoke tests · MIT licensed.
+
 [![CI](https://github.com/RogerBergling/Learning/actions/workflows/ci.yml/badge.svg)](https://github.com/RogerBergling/Learning/actions/workflows/ci.yml)
 
 An interactive, offline learning platform for **OneGate federation, Docker on Linux, Git & GHCR, HAProxy, ESXi performance and BIND DNS**. Choose a track, read the chapters, run the animated simulations and verify each flow step by step.
@@ -736,7 +738,7 @@ If a chapter 404s, make sure you are serving `public/` (the launcher does) rathe
 
 ## Notes and disclaimers
 
-- **Everything is simulated.** Tokens, images, commits, container IDs, registry digests, hosts, captures and performance counters are illustrative. No request leaves your browser and no real infrastructure is touched.
+- **Everything is simulated.** Tokens, images, commits, container IDs, registry digests, hosts, captures and performance counters are illustrative. There are no third-party requests and no real infrastructure is touched; the app only fetches its own same-origin docs and `version.json`.
 - **Docker, Git and ESXtop examples are teaching paths.** Container names, ports, images, commits, hosts, captures and counter values are deliberately simple. Verify commands against your Docker/Compose, Git and ESXi versions before running them on a real host.
 - **The Git track scope is informed by [`RogerBergling/git-create`](https://github.com/RogerBergling/git-create)**, a safe menu-driven Git/GitHub assistant. This lab teaches the concepts and safety decisions; the tool itself is not required.
 - **Endpoint paths are illustrative.** Examples use `/mg-local/portal/...`, `/bff/login`, `/rp/callback`, `ONEGATE_BFF` and `X-CSRFTOKEN`. The Administration Manual names only `/mg-local/(realm)/bff/logout` and `/mg-local/(realm)/bff/accessToken`; the rest are examples. Real deployments generate their own paths, cookie names and menu labels; confirm them in your environment.
