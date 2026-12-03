@@ -65,6 +65,9 @@ const STORE_ICONS = {
   ca: 'key', agent: 'key', sshnet: 'network', bastion: 'server', sshd: 'server',
   sshaudit: 'eye', target: 'box', operator: 'terminal', relay: 'cloud',
   egress: 'network', defender: 'shield', evidence: 'eye', shellsession: 'terminal',
+  engagement: 'book', recon: 'eye', edge: 'proxy', estate: 'layers', app: 'browser',
+  api: 'layers', identity: 'key', ad: 'server', cloud: 'cloud', soc: 'shield',
+  creds: 'key', deliverable: 'book',
 };
 
 const STORE_ORDER = [
@@ -76,6 +79,8 @@ const STORE_ORDER = [
   'zonedata', 'dnssec', 'transfer', 'dnslogs',
   'ca', 'agent', 'sshnet', 'bastion', 'sshd', 'sshaudit',
   'operator', 'relay', 'egress', 'target', 'defender', 'evidence', 'shellsession',
+  'engagement', 'recon', 'edge', 'estate', 'app', 'api', 'identity', 'ad', 'cloud',
+  'soc', 'creds', 'deliverable',
   'frontend', 'backend', 'idp', 'sp', 'attr',
 ];
 
@@ -1011,6 +1016,17 @@ function explainKind(kind) {
     netconn: 'A connection is identified by protocol, source address/port, destination address/port and state. A reverse shell appears as an outbound connection from the target.',
     firewall: 'A firewall or NAT rule controls direction and reachability. A reverse shell depends on target-initiated egress; a bind shell depends on inbound reachability.',
     evidence: 'Evidence is only useful if it is timestamped, sourced and preserved. Correlate host, process and network telemetry before changing the system.',
+    scope: 'Scope is the permission to test, not a suggestion. It names the assets, accounts, windows, exclusions and stop conditions. A wildcard does not automatically include a third party.',
+    checklist: 'A checklist item is a record of what was actually attempted. Not checked is not clean; it means the test did not happen.',
+    attackpath: 'An attack path is a chain of relationships, not a single vulnerability. Each edge needs evidence, a precondition and a cleanup step.',
+    credential: 'Credential material is highly sensitive. Store the minimum proof, scope it to the engagement and never reuse a customer password.',
+    hash: 'A hash or ticket is credential material. It can authenticate without the cleartext password, so it needs the same protection and cleanup as a password.',
+    cvss: 'CVSS is a severity language, not the business impact. Report the vector, the preconditions and what an attacker actually gains.',
+    tenant: 'A tenant is the identity boundary for Microsoft cloud. One tenant can own many subscriptions and workloads; testing one does not automatically cover the others.',
+    role: 'A cloud role is a permission set. Check the assignment scope, whether it is permanent or eligible, and what the role can change or read.',
+    api: 'An API endpoint is a contract: method, path, parameters, auth and response. Test the authorization on the object and function, not only the route.',
+    graphql: 'A GraphQL operation is a query, mutation or subscription against a schema. Authorization is enforced per resolver and field, not only at the endpoint.',
+    pentestreport: 'A report is a reproducible technical record and an executive decision aid. It needs scope, method, evidence, impact, remediation and retest criteria.',
   };
   return map[kind] || 'Simulated credential.';
 }
@@ -1070,6 +1086,19 @@ function channelRule(step, topic = 'onegate') {
       host: 'This is host-level enforcement: the service account, AppArmor/SELinux profile, seccomp filter, read-only filesystem and available binaries determine what the shell can actually do.',
     };
     return rules[ch] || rules.network;
+  }
+  if (topic === 'pentest') {
+    const rules = {
+      cli: 'You are on the tester workstation. Confirm the target, the exact command, the current scope and the rate before sending traffic. A tool error is not a finding, and a successful command is not automatically authorised.',
+      network: 'This is network traffic: discovery, scanning, enumeration or a request path. Check direction, source/destination, IPv4/IPv6, NAT, proxy, WAF and whether the packet stayed inside the agreed scope.',
+      front: 'This is the client-facing request. Check the method, path, host, headers, cookies, tokens, content type and the role/account that sent it. Do not assume the UI exposes every allowed action.',
+      back: 'This is a response or server-side effect. Read the status, headers, body, timing and evidence; a 200 is not proof of authorization and an error may still leak data.',
+      internal: 'This happens inside the target: query execution, template rendering, deserialization, resolver logic, token validation or policy enforcement. Read the component’s own behavior and logs.',
+      report: 'This is evidence and analysis. Record the request, response, account, timestamp, scope and reproducible steps. A finding without a precondition and a cleanup note is not ready for a report.',
+      host: 'This is host, directory or cloud control-plane behavior. Check the identity, role, object ACL, tenant boundary, logging and the difference between read, write and admin actions.',
+      guest: 'This is the user or process context on the target. Check the account, token, privileges, parent process and what the action actually changed.',
+    };
+    return rules[ch] || rules.front;
   }
   const front = topic === 'haproxy'
     ? 'The client-facing side. TLS, SNI, Host and request headers are visible here; do not assume the backend sees the same values unless HAProxy forwards them.'
@@ -1256,6 +1285,51 @@ function channelChecks(step, topic = 'onegate') {
       ],
     };
     return rules[ch] || rules.network;
+  }
+  if (topic === 'pentest') {
+    const rules = {
+      cli: [
+        'Confirm scope, target, account, time window and rate before running anything.',
+        'Prefer read-only proof first; stop at the minimum evidence needed to demonstrate impact.',
+        'Record the exact command, output, timestamp and tool version.',
+      ],
+      network: [
+        'Test reachability and direction before changing the scanner rate or payload.',
+        'Include IPv6, alternate ports and proxy paths; compare them with the documented scope.',
+        'Correlate edge/WAF behaviour with the origin response and the application log.',
+      ],
+      front: [
+        'Capture the request with the role/account, not only the URL and body.',
+        'Check object-level and function-level authorization separately.',
+        'Try the negative path: missing token, wrong role, other tenant, expired session.',
+      ],
+      back: [
+        'Read headers, body, status, timing and error shape; compare with the baseline.',
+        'A response difference is a lead; reproduce it with the minimum data and confirm the impact.',
+        'Preserve the raw request/response and the account used.',
+      ],
+      internal: [
+        'Identify the component and the parser: SQL, template, deserializer, resolver or policy engine.',
+        'Check whether the behavior is intended, misconfigured or a vulnerability with a security boundary crossed.',
+        'Use logs, errors and timing carefully; do not cause a denial of service to prove a point.',
+      ],
+      report: [
+        'Tie every finding to scope, evidence, reproduction, impact and remediation.',
+        'Separate CVSS severity from business impact and state the preconditions.',
+        'Define a retest that can prove the fix and record what was not tested.',
+      ],
+      host: [
+        'Confirm the identity and role before reading or changing control-plane objects.',
+        'Check tenant, subscription, resource group and object-level scope.',
+        'Review audit logs and cleanup every test app, role, consent, rule or persistence.',
+      ],
+      guest: [
+        'Confirm the user context and privileges inherited from the parent process.',
+        'Prefer non-destructive proof; preserve volatile evidence before cleanup.',
+        'Report the exact host, process, account and credential source.',
+      ],
+    };
+    return rules[ch] || rules.front;
   }
   if (topic === 'haproxy' && ch === 'front') return [
     'Confirm the frontend bind, port, TLS/certificate and SNI/Host matching rules.',

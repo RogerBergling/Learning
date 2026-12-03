@@ -134,6 +134,17 @@ export const KINDS = {
   netconn: { label: 'Network connection',         chip: 'socket',   cls: 'k-request' },
   firewall: { label: 'Firewall / NAT rule',       chip: 'firewall', cls: 'k-acl' },
   evidence: { label: 'Evidence',                  chip: 'evidence', cls: 'k-finding' },
+  scope: { label: 'Scope / rules of engagement',  chip: 'scope',    cls: 'k-config' },
+  checklist: { label: 'Methodology checklist',     chip: 'checklist', cls: 'k-config' },
+  attackpath: { label: 'Attack path',              chip: 'path',     cls: 'k-vm' },
+  credential: { label: 'Credential material',      chip: 'cred',     cls: 'k-rt' },
+  hash: { label: 'Hash / ticket',                  chip: 'hash',     cls: 'k-rt' },
+  cvss: { label: 'CVSS finding',                   chip: 'CVSS',     cls: 'k-finding' },
+  tenant: { label: 'Cloud tenant',                 chip: 'tenant',   cls: 'k-claims' },
+  role: { label: 'Cloud role / permission',        chip: 'role',     cls: 'k-acl' },
+  api: { label: 'API endpoint / schema',           chip: 'API',      cls: 'k-request' },
+  graphql: { label: 'GraphQL schema / operation',  chip: 'GraphQL',  cls: 'k-config' },
+  pentestreport: { label: 'Pentest report',        chip: 'report',   cls: 'k-report' },
 };
 
 export const STORES = {
@@ -190,6 +201,18 @@ export const STORES = {
   defender: { label: 'Defender / telemetry', hint: 'EDR, auditd, process tree and network flow evidence' },
   evidence: { label: 'Evidence & logs',      hint: 'timeline, packet capture, audit records and notes' },
   shellsession: { label: 'Shell & PTY state', hint: 'shell process, descriptors, terminal mode and job control' },
+  engagement: { label: 'Engagement workbench', hint: 'scope, rules of engagement, checklist and notes' },
+  recon: { label: 'Recon & OSINT',            hint: 'DNS, certificates, ASN, code and public data' },
+  edge: { label: 'Edge & gateway',            hint: 'WAF, CDN, proxy and API gateway' },
+  estate: { label: 'Target estate',           hint: 'the web, API, identity, AD and cloud surface' },
+  app: { label: 'Web application',            hint: 'requests, responses, sessions and source' },
+  api: { label: 'API / GraphQL',              hint: 'endpoints, schemas, tokens and business logic' },
+  identity: { label: 'Identity provider',     hint: 'OAuth, OIDC, JWT, tenants and roles' },
+  ad: { label: 'Active Directory',            hint: 'domains, Kerberos, NTLM, ACLs and ADCS' },
+  cloud: { label: 'Cloud tenant',             hint: 'Entra ID, Microsoft 365, Azure and Graph' },
+  soc: { label: 'SOC & detection',            hint: 'EDR, SIEM, audit logs and response' },
+  creds: { label: 'Credentials & tickets',    hint: 'hashes, tickets, tokens and secrets collected' },
+  deliverable: { label: 'Findings & report',  hint: 'evidence, CVSS, remediation and retest plan' },
 };
 
 /** Turn a scenario token definition into a concrete, displayable token. */
@@ -420,6 +443,39 @@ export function materialize(item, ctx = {}) {
       break;
     case 'evidence':
       out.value = item.value || '2026-12-03T09:14:02Z auditd EXECVE pid=4211 ppid=4102\n2026-12-03T09:14:03Z netflow 198.51.100.23:51544 -> 203.0.113.10:4443';
+      break;
+    case 'scope':
+      out.value = item.value || 'Customer: Example AB\nIn scope: app.example.com, api.example.com\nOut of scope: *.thirdparty.example, production data\nWindow: 2026-12-08 08:00-17:00 CET\nStop: destructive test or real breach -> call incident lead';
+      break;
+    case 'checklist':
+      out.value = item.value || 'scope-rules: done\nrecon-dns: in progress\nweb-authz-matrix: todo\nreport-evidence: todo';
+      break;
+    case 'attackpath':
+      out.value = item.value || 'web worker -> credential -> local admin -> ADCS -> domain admin\nedges: 4 · confidence: medium · evidence: 2';
+      break;
+    case 'credential':
+      out.value = item.value || 'test-user-02 · password from approved vault\nscope: app.example.com only · expires: end of test';
+      break;
+    case 'hash':
+      out.value = item.value || 'NTLM: 8846f7eaee8fb117ad06bdd830b7586c\nsource: lab SAM · scope: isolated host · do not reuse';
+      break;
+    case 'cvss':
+      out.value = item.value || 'CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N\nseverity: 8.7 High · finding: broken object-level authorization';
+      break;
+    case 'tenant':
+      out.value = item.value || 'tenant: example.onmicrosoft.com\ntenant ID: 00000000-0000-0000-0000-000000000000\nverified domains: example.com, example.se';
+      break;
+    case 'role':
+      out.value = item.value || 'Application Administrator\nscope: tenant · assignment: PIM eligible\nrisk: can add credentials to app registrations';
+      break;
+    case 'api':
+      out.value = item.value || 'GET /v2/orders/{id}\nauth: bearer · roles: customer, support\nschema: OpenAPI 3.1 · spec in scope';
+      break;
+    case 'graphql':
+      out.value = item.value || 'type Query { order(id: ID!): Order }\ntype Order { id: ID! total: Int owner: User }\nintrospection: enabled in lab';
+      break;
+    case 'pentestreport':
+      out.value = item.value || 'Pentest report — Example AB\nscope · methodology · findings · evidence · remediation · retest';
       break;
     default:
       out.value = String(item.value ?? pseudo(seed, 32));

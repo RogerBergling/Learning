@@ -88,6 +88,34 @@ const RELATED = {
   'revshell-10-troubleshooting': ['revshell-troubleshoot', 'revshell-listener'],
   'revshell-11-reference': ['revshell-reverse-callback', 'revshell-listener', 'revshell-detect-respond'],
   'revshell-glossary': ['revshell-reverse-callback'],
+  'pentest-01-ethics-scope': ['pentest-engagement-scope', 'pentest-report-retest'],
+  'pentest-02-methodology': ['pentest-engagement-scope', 'pentest-report-retest'],
+  'pentest-03-lab-toolchain': ['pentest-web-recon', 'pentest-network-enum'],
+  'pentest-04-network-foundations': ['pentest-network-enum', 'pentest-ipv6-pivot'],
+  'pentest-05-recon-osint': ['pentest-recon-osint', 'pentest-web-recon'],
+  'pentest-06-scanning-enumeration': ['pentest-network-enum', 'pentest-ad-enum'],
+  'pentest-07-ad-foundations': ['pentest-ad-enum', 'pentest-ad-lateral'],
+  'pentest-08-ad-enumeration': ['pentest-ad-enum', 'pentest-ad-lateral'],
+  'pentest-09-ad-exploitation': ['pentest-ad-lateral', 'pentest-windows-privesc'],
+  'pentest-10-web-foundations': ['pentest-web-recon', 'pentest-auth-access'],
+  'pentest-11-web-recon': ['pentest-web-recon', 'pentest-api-bola'],
+  'pentest-12-auth-access-control': ['pentest-auth-access', 'pentest-api-bola'],
+  'pentest-13-injection': ['pentest-injection', 'pentest-file-ssrf'],
+  'pentest-14-file-upload-ssrf': ['pentest-file-ssrf', 'pentest-injection'],
+  'pentest-15-api-foundations': ['pentest-api-bola', 'pentest-api-fuzz'],
+  'pentest-16-api-fuzzing': ['pentest-api-fuzz', 'pentest-graphql'],
+  'pentest-17-graphql': ['pentest-graphql', 'pentest-api-bola'],
+  'pentest-18-oauth-oidc': ['pentest-oauth-flow', 'pentest-jwt'],
+  'pentest-19-jwt': ['pentest-jwt', 'pentest-oauth-flow'],
+  'pentest-20-cloud-identity': ['pentest-cloud-tenant', 'pentest-cloud-api-surface'],
+  'pentest-21-cloud-api-surface': ['pentest-cloud-api-surface', 'pentest-cloud-tenant'],
+  'pentest-22-linux-privesc': ['pentest-linux-privesc', 'pentest-ad-lateral'],
+  'pentest-23-windows-privesc': ['pentest-windows-privesc', 'pentest-ad-lateral'],
+  'pentest-24-pivoting-opsec': ['pentest-ipv6-pivot', 'pentest-ad-lateral'],
+  'pentest-25-reporting-retest': ['pentest-report-retest', 'pentest-engagement-scope'],
+  'pentest-26-expert-path': ['pentest-report-retest', 'pentest-engagement-scope'],
+  'pentest-27-reference': ['pentest-recon-osint', 'pentest-ad-enum', 'pentest-api-bola', 'pentest-graphql', 'pentest-cloud-tenant'],
+  'pentest-glossary': ['pentest-engagement-scope'],
 };
 
 export function renderLearnIndex(view) {
@@ -100,7 +128,7 @@ export function renderLearnIndex(view) {
       <p class="eyebrow">Written track</p>
       <h1>Learn the whole machine</h1>
       <p class="page-lede">
-        ${DOCS.length} chapters across ${TOPIC_ORDER.length} tracks. Start with OneGate federation, Docker on Linux, Git &amp; GHCR, HAProxy, ESXi performance, BIND DNS, SSH or reverse-shell fundamentals — each track has its own path, but search and progress work across all of them.
+        ${DOCS.length} chapters across ${TOPIC_ORDER.length} tracks. Start with OneGate federation, Docker on Linux, Git &amp; GHCR, HAProxy, ESXi performance, BIND DNS, SSH, reverse-shell fundamentals or the full pentest path — each track has its own path, but search and progress work across all of them.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#/learn/01-architecture">${icon('book', 15)} Start with the big picture</a>

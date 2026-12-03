@@ -35,6 +35,14 @@ import {
   revshellEncoding, revshellSshTunnel, revshellFrameworks, revshellDetectRespond,
   revshellTroubleshoot,
 } from './revshell.js';
+import {
+  pentestEngagementScope, pentestReconOsint, pentestNetworkEnum, pentestIpv6Pivot,
+  pentestAdEnum, pentestAdLateral, pentestWebRecon, pentestAuthAccess,
+  pentestInjection, pentestFileSsrf, pentestApiBola, pentestApiFuzz,
+  pentestGraphql, pentestOauthFlow, pentestJwt, pentestCloudTenant,
+  pentestCloudApiSurface, pentestLinuxPrivesc, pentestWindowsPrivesc,
+  pentestReportRetest,
+} from './pentest.js';
 
 const FLOW = {
   'client-credentials': 'Service → token endpoint → API',
@@ -114,6 +122,26 @@ const FLOW = {
   'revshell-frameworks': 'Payload → delivery → stage → handler → behavior',
   'revshell-detect-respond': 'Process tree → flow → evidence → contain → report',
   'revshell-troubleshoot': 'Listener → path → capture → payload → descriptors → retest',
+  'pentest-engagement-scope': 'Scope → allow-list → ownership → evidence',
+  'pentest-recon-osint': 'Passive → DNS/CT → JS → inventory',
+  'pentest-network-enum': 'Discovery → ports → services → matrix',
+  'pentest-ipv6-pivot': 'IPv6 → dual-stack → policy gap → containment',
+  'pentest-ad-enum': 'LDAP → BloodHound → Kerberos → ADCS → path',
+  'pentest-ad-lateral': 'Credential → lateral → Tier 0 → cleanup',
+  'pentest-web-recon': 'Crawl → content → JS → endpoint inventory',
+  'pentest-auth-access': 'Two accounts → BOLA/BFLA/BOPLA → evidence',
+  'pentest-injection': 'Input → parser → bounded proof → fix',
+  'pentest-file-ssrf': 'Upload → traversal → SSRF → metadata → cleanup',
+  'pentest-api-bola': 'OpenAPI → tokens → object auth → mass assignment',
+  'pentest-api-fuzz': 'Baseline → negative → roles → race → triage',
+  'pentest-graphql': 'Schema → field auth → batching → evidence',
+  'pentest-oauth-flow': 'Authorize → code/PKCE → token → audience',
+  'pentest-jwt': 'Decode → validate → audience/expiry → replay',
+  'pentest-cloud-tenant': 'Tenant → roles/consent → IMDS → audit',
+  'pentest-cloud-api-surface': 'Storage → serverless → role → cleanup',
+  'pentest-linux-privesc': 'Foothold → enum → sudo/SUID → root canary',
+  'pentest-windows-privesc': 'User → service/ACL → local admin → telemetry',
+  'pentest-report-retest': 'Findings → report → retest → lifecycle',
 };
 
 const ALL = [
@@ -194,6 +222,26 @@ const ALL = [
   revshellFrameworks,
   revshellDetectRespond,
   revshellTroubleshoot,
+  pentestEngagementScope,
+  pentestReconOsint,
+  pentestNetworkEnum,
+  pentestIpv6Pivot,
+  pentestAdEnum,
+  pentestAdLateral,
+  pentestWebRecon,
+  pentestAuthAccess,
+  pentestInjection,
+  pentestFileSsrf,
+  pentestApiBola,
+  pentestApiFuzz,
+  pentestGraphql,
+  pentestOauthFlow,
+  pentestJwt,
+  pentestCloudTenant,
+  pentestCloudApiSurface,
+  pentestLinuxPrivesc,
+  pentestWindowsPrivesc,
+  pentestReportRetest,
 ];
 
 const FEATURED = new Set([
@@ -204,6 +252,8 @@ const FEATURED = new Set([
   'bind-recursive-query', 'bind-dnssec-chain', 'bind-open-resolver', 'bind-troubleshoot-servfail',
   'ssh-first-connection', 'ssh-jump-host', 'ssh-reverse-tunnel', 'ssh-troubleshoot',
   'revshell-reverse-callback', 'revshell-tty-upgrade', 'revshell-detect-respond',
+  'pentest-engagement-scope', 'pentest-ad-enum', 'pentest-api-bola', 'pentest-graphql',
+  'pentest-cloud-tenant', 'pentest-report-retest',
 ]);
 
 export const SCENARIOS = ALL.map((s, i) => {

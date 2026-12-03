@@ -46,7 +46,7 @@ export function renderScenarioList(view) {
         </div>
         <label class="search">
           <span class="sr-only">Search simulations</span>
-          <input type="search" placeholder="Search: SSH, reverse shell, Docker, Git, HAProxy, ESXtop…" data-search autocomplete="off">
+          <input type="search" placeholder="Search: pentest, SSH, reverse shell, Docker, Git, HAProxy, ESXtop…" data-search autocomplete="off">
         </label>
       </div>
     </div>
@@ -63,7 +63,7 @@ export function renderScenarioList(view) {
     <div class="callout" style="margin-top:2rem">
       <strong>Not sure where to start?</strong> Choose a topic above, then open its track page.
       [OneGate federation](#/topic/onegate), [Docker on Linux](#/topic/docker), [Git &amp; GHCR](#/topic/git),
-      [SSH](#/topic/ssh) and [reverse shells](#/topic/revshell) each have a guided path. The
+      [SSH](#/topic/ssh), [reverse shells](#/topic/revshell) and [pentesting](#/topic/pentest) each have a guided path. The
       [scenario catalog](#/learn/09-scenario-catalog) explains every OneGate flow.
     </div>
   `;
@@ -94,7 +94,7 @@ export function renderScenarioList(view) {
     grid.innerHTML = list.length
       ? list.map(scenarioCard).join('')
       : `<div class="empty-state"><strong>No simulation matches that.</strong>
-          <p class="muted">Try “SSH”, “reverse shell”, “Docker”, “Git”, “BFF” or clear the filters.</p>
+          <p class="muted">Try “pentest”, “SSH”, “reverse shell”, “Docker”, “Git” or clear the filters.</p>
           <button class="btn btn-sm" type="button" data-reset>Reset filters</button></div>`;
 
     countEl.textContent = `${list.length} of ${SCENARIOS.length} simulations`;

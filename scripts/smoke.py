@@ -131,6 +131,10 @@ def main() -> int:
         check(status == 200, "Reverse-shell chapter returns 200", str(status))
         check(b"# Reverse shell mental model" in body, "Reverse-shell chapter has its heading")
 
+        status, headers, body = fetch(f"{base}/docs/pentest-01-ethics-scope.md")
+        check(status == 200, "Pentest chapter returns 200", str(status))
+        check(b"# Ethics, authorisation and rules of engagement" in body, "Pentest chapter has its heading")
+
         status, headers, body = fetch(f"{base}/theme.js")
         check(status == 200, "theme.js returns 200", str(status))
         check(b"window.__APP_THEME__" in body, "theme.js exposes window.__APP_THEME__")
@@ -158,6 +162,10 @@ def main() -> int:
         status, _, body = fetch(f"{base}/sim/revshell-reverse-callback")
         check(status == 200, "SPA fallback serves the reverse-shell simulation", str(status))
         check(b"<main id=\"view\"" in body, "reverse-shell simulation serves index.html")
+
+        status, _, body = fetch(f"{base}/sim/pentest-api-bola")
+        check(status == 200, "SPA fallback serves the pentest simulation", str(status))
+        check(b"<main id=\"view\"" in body, "pentest simulation serves index.html")
 
         for path in ("/learners", "/admin", "/server", "/.git/config"):
             status, _, body = fetch(f"{base}{path}")

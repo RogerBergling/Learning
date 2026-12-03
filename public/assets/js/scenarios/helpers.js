@@ -67,6 +67,7 @@ export const ITEM = {
   bindpolicy: (o = {}) => ({ id: 'policy', kind: 'bindpolicy', name: 'DNSSEC policy', meta: 'keys · algorithms · lifetimes', ...o }),
   dnserror: (o = {}) => ({ id: 'error', kind: 'dnserror', name: 'DNS error', meta: 'RCODE · extended error', ...o }),
   fingerprint: (o = {}) => ({ id: 'fp', kind: 'fingerprint', name: 'Key fingerprint', meta: 'SHA256 · base64', ...o }),
+  jwt: (o = {}) => ({ id: 'jwt', kind: 'jwt', name: 'JWT', meta: 'signed claims', ...o }),
   sshkey: (o = {}) => ({ id: 'sshkey', kind: 'sshkey', name: 'SSH key', meta: 'ed25519 · public/private pair', ...o }),
   sshconfig: (o = {}) => ({ id: 'sshconfig', kind: 'sshconfig', name: 'ssh_config', meta: 'Host · Match · precedence', ...o }),
   sshdconfig: (o = {}) => ({ id: 'sshdconfig', kind: 'sshdconfig', name: 'sshd_config', meta: 'server policy', ...o }),
@@ -84,6 +85,17 @@ export const ITEM = {
   netconn: (o = {}) => ({ id: 'conn', kind: 'netconn', name: 'Network connection', meta: '5-tuple · state · bytes', ...o }),
   firewall: (o = {}) => ({ id: 'fw', kind: 'firewall', name: 'Firewall / NAT rule', meta: 'inbound · outbound · translate', ...o }),
   evidence: (o = {}) => ({ id: 'evidence', kind: 'evidence', name: 'Evidence', meta: 'timestamp · source · finding', ...o }),
+  scope: (o = {}) => ({ id: 'scope', kind: 'scope', name: 'Scope / RoE', meta: 'domains · CIDRs · tenants · window', ...o }),
+  checklist: (o = {}) => ({ id: 'checklist', kind: 'checklist', name: 'Methodology item', meta: 'phase · status · notes', ...o }),
+  attackpath: (o = {}) => ({ id: 'path', kind: 'attackpath', name: 'Attack path', meta: 'nodes · edges · confidence', ...o }),
+  credential: (o = {}) => ({ id: 'cred', kind: 'credential', name: 'Credential', meta: 'account · scope · lifetime', ...o }),
+  hash: (o = {}) => ({ id: 'hash', kind: 'hash', name: 'Hash / ticket', meta: 'type · source · scope', ...o }),
+  cvss: (o = {}) => ({ id: 'cvss', kind: 'cvss', name: 'Finding', meta: 'severity · vector · impact', ...o }),
+  tenant: (o = {}) => ({ id: 'tenant', kind: 'tenant', name: 'Cloud tenant', meta: 'domain · tenant ID · services', ...o }),
+  role: (o = {}) => ({ id: 'role', kind: 'role', name: 'Cloud role', meta: 'assignment · scope · risk', ...o }),
+  api: (o = {}) => ({ id: 'api', kind: 'api', name: 'API endpoint', meta: 'method · path · auth', ...o }),
+  graphql: (o = {}) => ({ id: 'graphql', kind: 'graphql', name: 'GraphQL operation', meta: 'query · mutation · schema', ...o }),
+  pentestreport: (o = {}) => ({ id: 'report', kind: 'pentestreport', name: 'Pentest report', meta: 'scope · findings · retest', ...o }),
 };
 
 /** Config checklist block. */

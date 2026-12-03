@@ -317,6 +317,48 @@ export const REVSHELL_SUBNODES = {
   'target.tty': { name: 'PTY / TTY state', sub: 'job control · signals', x: 790, y: 415 },
 };
 
+/* ----------------------------------------------------------------- Pentest */
+
+export const PENTEST_NODES = {
+  scope: {
+    name: 'Scope & rules', sub: 'authorisation · data · stop rules', icon: 'book',
+    rect: { x: 100, y: 90, w: 184, h: 100 },
+  },
+  tester: {
+    name: 'Tester workstation', sub: 'Kali · proxy · notes', icon: 'terminal',
+    rect: { x: 100, y: 300, w: 184, h: 112 },
+  },
+  recon: {
+    name: 'Recon & OSINT', sub: 'DNS · CT · ASN · code', icon: 'eye',
+    rect: { x: 330, y: 90, w: 190, h: 100 },
+  },
+  edge: {
+    name: 'Edge & gateway', sub: 'WAF · CDN · API gateway', icon: 'network',
+    rect: { x: 330, y: 300, w: 190, h: 112 },
+  },
+  evidence: {
+    name: 'Evidence & report', sub: 'findings · CVSS · retest', icon: 'book',
+    rect: { x: 330, y: 505, w: 190, h: 92 },
+  },
+  creds: {
+    name: 'Credentials & tickets', sub: 'hashes · tokens · certificates', icon: 'key',
+    rect: { x: 100, y: 505, w: 184, h: 92 },
+  },
+  soc: {
+    name: 'SOC & detection', sub: 'EDR · SIEM · response', icon: 'shield',
+    rect: { x: 540, y: 505, w: 170, h: 92 },
+  },
+};
+
+export const PENTEST_SUBNODES = {
+  'target.web': { name: 'Web application', sub: 'browser · session · files', x: 715, y: 190 },
+  'target.api': { name: 'API / GraphQL', sub: 'REST · GraphQL · tokens', x: 845, y: 190 },
+  'target.idp': { name: 'Identity provider', sub: 'OAuth · OIDC · JWT', x: 715, y: 280 },
+  'target.ad': { name: 'Active Directory', sub: 'Kerberos · NTLM · ADCS', x: 845, y: 280 },
+  'target.cloud': { name: 'Cloud tenant', sub: 'Entra · Azure · M365', x: 715, y: 370 },
+  'target.data': { name: 'Data store', sub: 'database · files · secrets', x: 845, y: 370 },
+};
+
 /* --------------------------------------------------------------- layouts */
 
 const onegateNodes = Object.fromEntries(
@@ -407,6 +449,20 @@ export const LAYOUTS = {
       rect: { x: 790, y: 290, w: 240, h: 330 },
       footer: 'user context · process tree · sockets',
       subnodes: REVSHELL_SUBNODES,
+    }],
+  },
+  pentest: {
+    id: 'pentest',
+    label: 'Pentesting',
+    nodes: PENTEST_NODES,
+    groups: [{
+      id: 'target',
+      name: 'Target estate',
+      sub: 'web · API · identity · AD · cloud',
+      icon: 'layers',
+      rect: { x: 780, y: 300, w: 300, h: 340 },
+      footer: 'scope · evidence · attack paths · detection',
+      subnodes: PENTEST_SUBNODES,
     }],
   },
 };

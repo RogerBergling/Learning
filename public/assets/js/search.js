@@ -61,7 +61,7 @@ const STATIC_PAGES = [
     title: 'Home — choose your track',
     meta: 'Page · overview',
     tags: 'home topics tracks start choose learning lab ssh reverse shell security',
-    body: 'The Learning Lab overview: choose OneGate federation, Docker on Linux, Git and GHCR, HAProxy, ESXtop, BIND and DNS, SSH secure remote access or reverse-shell fundamentals. Eight tracks with chapters, simulations, progress and companion projects.',
+    body: 'The Learning Lab overview: choose OneGate federation, Docker on Linux, Git and GHCR, HAProxy, ESXtop, BIND and DNS, SSH secure remote access, reverse-shell fundamentals or the full pentest path. Nine tracks with chapters, simulations, progress and companion projects.',
   },
   {
     kind: 'page',
@@ -70,7 +70,7 @@ const STATIC_PAGES = [
     title: 'Learn — every chapter',
     meta: 'Page · written track',
     tags: 'chapters documentation markdown table of contents progress',
-    body: 'All written chapters across OneGate, Docker, Git, HAProxy, ESXtop, BIND, SSH and reverse shells. Full-text search, table of contents and completion tracking.',
+    body: 'All written chapters across OneGate, Docker, Git, HAProxy, ESXtop, BIND, SSH, reverse shells and pentesting. Full-text search, table of contents and completion tracking.',
   },
   {
     kind: 'page',
