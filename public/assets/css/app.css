@@ -26,6 +26,8 @@
   --pink: #f472b6;
   --orange: #fb923c;
   --teal: #2dd4bf;
+  --lime: #a3e635;
+  --red: #fb7185;
   --radius: 16px;
   --radius-sm: 10px;
   --shadow: 0 24px 70px -40px rgba(0, 0, 0, 0.9);
@@ -57,6 +59,8 @@
   --pink: #db2777;
   --orange: #ea580c;
   --teal: #0f766e;
+  --lime: #4d7c0f;
+  --red: #dc2626;
   --shadow: 0 20px 50px -32px rgba(15, 23, 42, 0.35);
 }
 
@@ -344,6 +348,8 @@ html.search-open { overflow: hidden; }
 .topic-card.violet { border-top-color: var(--accent-2); }
 .topic-card.teal { border-top-color: var(--teal); }
 .topic-card.pink { border-top-color: var(--pink); }
+.topic-card.lime { border-top-color: var(--lime); }
+.topic-card.red { border-top-color: var(--red); }
 .topic-card-main { display: flex; flex: 1; flex-direction: column; gap: .55rem; padding: 1.15rem 1.2rem; color: inherit; text-decoration: none; transition: background .18s ease; }
 .topic-card-main:hover { background: color-mix(in srgb, var(--accent) 4%, transparent); }
 .topic-card-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
@@ -372,6 +378,12 @@ html.search-open { overflow: hidden; }
 .topic-project-mini.pink { background: color-mix(in srgb, var(--pink) 4%, var(--panel-2)); }
 .topic-project-mini.pink:hover { background: color-mix(in srgb, var(--pink) 8%, var(--panel-2)); }
 .topic-project-mini.pink .topic-project-link { color: var(--pink); }
+.topic-project-mini.lime { background: color-mix(in srgb, var(--lime) 4%, var(--panel-2)); }
+.topic-project-mini.lime:hover { background: color-mix(in srgb, var(--lime) 8%, var(--panel-2)); }
+.topic-project-mini.lime .topic-project-link { color: var(--lime); }
+.topic-project-mini.red { background: color-mix(in srgb, var(--red) 4%, var(--panel-2)); }
+.topic-project-mini.red:hover { background: color-mix(in srgb, var(--red) 8%, var(--panel-2)); }
+.topic-project-mini.red .topic-project-link { color: var(--red); }
 .topic-project-mini.is-note { background: var(--panel-2); cursor: default; }
 .topic-project-mini.is-note:hover { background: var(--panel-2); }
 .topic-project-mini.is-note strong { color: var(--muted); }
@@ -381,6 +393,8 @@ html.search-open { overflow: hidden; }
 .topic-card.violet .topic-icon { color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 12%, transparent); border-color: color-mix(in srgb, var(--accent-2) 28%, transparent); }
 .topic-card.teal .topic-icon { color: var(--teal); background: color-mix(in srgb, var(--teal) 12%, transparent); border-color: color-mix(in srgb, var(--teal) 28%, transparent); }
 .topic-card.pink .topic-icon { color: var(--pink); background: color-mix(in srgb, var(--pink) 12%, transparent); border-color: color-mix(in srgb, var(--pink) 28%, transparent); }
+.topic-card.lime .topic-icon { color: var(--lime); background: color-mix(in srgb, var(--lime) 12%, transparent); border-color: color-mix(in srgb, var(--lime) 28%, transparent); }
+.topic-card.red .topic-icon { color: var(--red); background: color-mix(in srgb, var(--red) 12%, transparent); border-color: color-mix(in srgb, var(--red) 28%, transparent); }
 
 .lab-hero { align-items: center; }
 .lab-art { min-height: 290px; display: grid; place-items: center; position: relative; }
@@ -393,6 +407,8 @@ html.search-open { overflow: hidden; }
 .lab-art-topic.violet span { color: var(--accent-2); }
 .lab-art-topic.teal span { color: var(--teal); }
 .lab-art-topic.pink span { color: var(--pink); }
+.lab-art-topic.lime span { color: var(--lime); }
+.lab-art-topic.red span { color: var(--red); }
 .lab-art-topic strong { font-size: .88rem; }
 .lab-art-topic small { color: var(--dim); font-size: .68rem; }
 .lab-art > p { position: relative; z-index: 1; margin: 1rem 0 0; color: var(--dim); font-size: .72rem; text-align: center; }
@@ -403,6 +419,8 @@ html.search-open { overflow: hidden; }
 .topic-hero.violet { border-top-color: var(--accent-2); }
 .topic-hero.teal { border-top-color: var(--teal); }
 .topic-hero.pink { border-top-color: var(--pink); }
+.topic-hero.lime { border-top-color: var(--lime); }
+.topic-hero.red { border-top-color: var(--red); }
 .topic-hero-copy h1 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); margin: .2rem 0 .6rem; }
 .topic-hero .topic-icon { margin-bottom: .8rem; }
 .topic-hero-copy .page-lede { max-width: 70ch; }
@@ -434,6 +452,10 @@ html.search-open { overflow: hidden; }
 .topic-project.teal:hover { border-color: color-mix(in srgb, var(--teal) 45%, var(--line)); background: color-mix(in srgb, var(--teal) 8%, var(--panel)); }
 .topic-project.pink { border-left-color: var(--pink); background: color-mix(in srgb, var(--pink) 5%, var(--panel)); }
 .topic-project.pink:hover { border-color: color-mix(in srgb, var(--pink) 45%, var(--line)); background: color-mix(in srgb, var(--pink) 8%, var(--panel)); }
+.topic-project.lime { border-left-color: var(--lime); background: color-mix(in srgb, var(--lime) 5%, var(--panel)); }
+.topic-project.lime:hover { border-color: color-mix(in srgb, var(--lime) 45%, var(--line)); background: color-mix(in srgb, var(--lime) 8%, var(--panel)); }
+.topic-project.red { border-left-color: var(--red); background: color-mix(in srgb, var(--red) 5%, var(--panel)); }
+.topic-project.red:hover { border-color: color-mix(in srgb, var(--red) 45%, var(--line)); background: color-mix(in srgb, var(--red) 8%, var(--panel)); }
 .topic-project-eyebrow { display: inline-flex; align-items: center; gap: .35rem; color: var(--dim); font-size: .62rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .topic-project strong { font-size: .92rem; line-height: 1.2; }
 .topic-project-label { color: var(--muted); font-size: .7rem; }
@@ -447,6 +469,8 @@ html.search-open { overflow: hidden; }
 .topic-project.violet .topic-project-link { color: var(--accent-2); }
 .topic-project.teal .topic-project-link { color: var(--teal); }
 .topic-project.pink .topic-project-link { color: var(--pink); }
+.topic-project.lime .topic-project-link { color: var(--lime); }
+.topic-project.red .topic-project-link { color: var(--red); }
 
 .topic-learn-block { border-bottom: 1px solid var(--line); padding-bottom: 1.4rem; }
 .topic-learn-head { margin-bottom: .8rem; }

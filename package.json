@@ -1,10 +1,10 @@
 {
   "name": "learning-lab",
-  "version": "2.6.2",
+  "version": "2.7.0",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Interactive, animated learning lab for OneGate federation, Docker on Linux, Git & GHCR, HAProxy and ESXi performance.",
+  "description": "Interactive, animated learning lab for OneGate federation, Docker on Linux, Git & GHCR, HAProxy, ESXi performance, BIND DNS, SSH and reverse-shell fundamentals.",
   "scripts": {
     "start": "node server.mjs"
   },

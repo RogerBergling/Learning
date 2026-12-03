@@ -103,7 +103,7 @@ doc_files = {p.stem for p in DOCS.glob("*.md")}
 check(len(doc_slugs) == len(set(doc_slugs)), "documentation slugs are unique")
 check(set(doc_slugs) == doc_files, "DOCS and public/docs/*.md agree",
       f"DOCS-only={sorted(set(doc_slugs) - doc_files)} files-only={sorted(doc_files - set(doc_slugs))}")
-check(len(doc_slugs) == 64, "documentation chapter count", f"{len(doc_slugs)} chapters")
+check(len(doc_slugs) == 88, "documentation chapter count", f"{len(doc_slugs)} chapters")
 
 for slug in doc_slugs:
     path = DOCS / f"{slug}.md"
@@ -162,13 +162,15 @@ check(bool(categories), "CATEGORIES are declared")
 topics_block = section(content, "export const TOPICS = {", "\n};")
 topic_ids = set(re.findall(r"^  (\w+): \{", topics_block, re.M))
 topic_order = quoted(section(content, "export const TOPIC_ORDER = [", "];"))
-check({"onegate", "docker", "git", "haproxy", "esxtop", "bind"} <= topic_ids, "core topics are declared", ", ".join(sorted(topic_ids)))
+check({"onegate", "docker", "git", "haproxy", "esxtop", "bind", "ssh", "revshell"} <= topic_ids, "core topics are declared", ", ".join(sorted(topic_ids)))
 check(set(topic_order) == topic_ids, "TOPIC_ORDER covers TOPICS", f"order={topic_order}")
 check(sum(1 for slug in doc_slugs if slug.startswith("docker-")) >= 7, "Docker track has chapters")
 check(sum(1 for slug in doc_slugs if slug.startswith("git-")) >= 8, "Git track has chapters")
 check(sum(1 for slug in doc_slugs if slug.startswith("haproxy-")) >= 7, "HAProxy track has chapters")
 check(sum(1 for slug in doc_slugs if slug.startswith("esxtop-")) >= 8, "ESXtop track has chapters")
 check(sum(1 for slug in doc_slugs if slug.startswith("bind-")) >= 15, "BIND track has chapters")
+check(sum(1 for slug in doc_slugs if slug.startswith("ssh-")) >= 11, "SSH track has chapters")
+check(sum(1 for slug in doc_slugs if slug.startswith("revshell-")) >= 11, "Reverse-shell track has chapters")
 
 # ------------------------------------------------------------------- scenarios
 
@@ -193,7 +195,7 @@ for path in scenario_files:
 
 check(len(scenario_ids) == len(set(scenario_ids)), "scenario ids are unique",
       f"duplicates={sorted({x for x in scenario_ids if scenario_ids.count(x) > 1})}")
-check(len(scenario_ids) == 60, "scenario count", f"{len(scenario_ids)} scenarios")
+check(len(scenario_ids) == 77, "scenario count", f"{len(scenario_ids)} scenarios")
 
 for sid, block in scenario_blocks.items():
     tag_match = re.search(r"\n  tags: \[([^\]]*)\]", block)
@@ -205,7 +207,7 @@ for sid, block in scenario_blocks.items():
     check(scenario_topic in topic_ids, f"scenario topic exists: {sid}", scenario_topic)
     layout_match = re.search(r"\n  layout: '([^']+)'", block)
     scenario_layout = layout_match.group(1) if layout_match else "onegate"
-    check(scenario_layout in {"onegate", "docker", "git", "haproxy", "esxtop", "bind"}, f"scenario layout exists: {sid}", scenario_layout)
+    check(scenario_layout in {"onegate", "docker", "git", "haproxy", "esxtop", "bind", "ssh", "revshell"}, f"scenario layout exists: {sid}", scenario_layout)
 
 index_text = read(SCENARIOS / "index.js")
 imports: dict[str, str] = {}
@@ -248,7 +250,9 @@ docker_block = section(layout, "export const DOCKER_NODES = {", "/* ------------
 git_block = section(layout, "export const GIT_NODES = {", "/* ------------------------------------------------------------------- HAProxy */")
 haproxy_block = section(layout, "export const HAPROXY_NODES = {", "/* ----------------------------------------------------------------- ESXtop */")
 esxtop_block = section(layout, "export const ESXTOP_NODES = {", "/* -------------------------------------------------------------------- BIND */")
-bind_block = section(layout, "export const BIND_NODES = {", "/* --------------------------------------------------------------- layouts */")
+bind_block = section(layout, "export const BIND_NODES = {", "/* -------------------------------------------------------------------- SSH */")
+ssh_block = section(layout, "export const SSH_NODES = {", "/* --------------------------------------------------------- Reverse shell */")
+revshell_block = section(layout, "export const REVSHELL_NODES = {", "/* --------------------------------------------------------------- layouts */")
 node_ids = set(re.findall(r"^  (\w+): \{", nodes_block, re.M))
 subnode_ids = set(re.findall(r"^  '([^']+)':", subnodes_block, re.M))
 docker_ids = set(re.findall(r"^  (\w+): \{", docker_block, re.M))
@@ -258,7 +262,11 @@ haproxy_sub_ids = set(re.findall(r"^  '([^']+)':", haproxy_block, re.M))
 esxtop_ids = set(re.findall(r"^  (\w+): \{", esxtop_block, re.M))
 esxtop_sub_ids = set(re.findall(r"^  '([^']+)':", esxtop_block, re.M))
 bind_ids = set(re.findall(r"^  (\w+): \{", bind_block, re.M))
-actors = node_ids | subnode_ids | docker_ids | git_ids | haproxy_ids | haproxy_sub_ids | esxtop_ids | esxtop_sub_ids | bind_ids | {"onegate", "haproxy", "esxi"}
+ssh_ids = set(re.findall(r"^  (\w+): \{", ssh_block, re.M))
+ssh_sub_ids = set(re.findall(r"^  '([^']+)':", ssh_block, re.M))
+revshell_ids = set(re.findall(r"^  (\w+): \{", revshell_block, re.M))
+revshell_sub_ids = set(re.findall(r"^  '([^']+)':", revshell_block, re.M))
+actors = node_ids | subnode_ids | docker_ids | git_ids | haproxy_ids | haproxy_sub_ids | esxtop_ids | esxtop_sub_ids | bind_ids | ssh_ids | ssh_sub_ids | revshell_ids | revshell_sub_ids | {"onegate", "haproxy", "esxi", "server", "target"}
 
 check({"user", "onegate"} <= actors, "core layout actors exist")
 check({"developer", "daemon", "container"} <= docker_ids, "Docker layout actors exist")
@@ -266,6 +274,10 @@ check({"working", "local", "remote", "actions"} <= git_ids, "Git layout actors e
 check({"client", "web1", "web2"} <= haproxy_ids, "HAProxy layout actors exist")
 check({"admin", "vm", "storage", "network", "report"} <= esxtop_ids, "ESXtop layout actors exist")
 check({"client", "resolver", "primary", "secondary", "parent"} <= bind_ids, "BIND layout actors exist")
+check({"client", "agent", "network", "bastion", "service", "ca", "monitor"} <= ssh_ids, "SSH layout actors exist")
+check({"sshd.config", "sshd.auth", "sshd.session"} <= ssh_sub_ids, "SSH sshd subnodes exist")
+check({"operator", "egress", "relay", "defender", "evidence"} <= revshell_ids, "Reverse-shell layout actors exist")
+check({"target.service", "target.shell", "target.fd", "target.tty"} <= revshell_sub_ids, "Reverse-shell target subnodes exist")
 for actor in sorted(set(re.findall(r"\b(?:from|to):\s*'([^']+)'", scenario_text))):
     check(actor in actors, f"step actor exists in layout: {actor}")
 
@@ -461,11 +473,11 @@ check("## Public internet exposure" in readme,
       "README documents public-internet exposure guidance")
 
 projects_block = section(content, "const COMPANION_PROJECTS = {", "\n};")
-for repo in ("docker-mgmt", "git-create", "haproxy-gui", "esxtop-perf", "bind-gui"):
+for repo in ("docker-mgmt", "git-create", "haproxy-gui", "esxtop-perf", "bind-gui", "ssh", "reverse-shell"):
     check(f"https://github.com/RogerBergling/{repo}" in projects_block,
           f"companion project link exists: {repo}")
-check(len(re.findall(r"project: COMPANION_PROJECTS\.\w+", content)) == 5,
-      "five topics declare a companion project")
+check(len(re.findall(r"project: COMPANION_PROJECTS\.\w+", content)) == 7,
+      "seven topics declare a companion project")
 
 # ------------------------------------------------------------------------ report
 

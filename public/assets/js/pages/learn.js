@@ -64,6 +64,30 @@ const RELATED = {
   'bind-14-dig-troubleshooting': ['bind-troubleshoot-servfail', 'bind-recursive-query'],
   'bind-15-reference': ['bind-recursive-query', 'bind-dnssec-chain'],
   'bind-glossary': ['bind-recursive-query'],
+  'ssh-01-mental-model': ['ssh-first-connection', 'ssh-troubleshoot'],
+  'ssh-02-config-precedence': ['ssh-config-precedence', 'ssh-first-connection'],
+  'ssh-03-keys-and-auth': ['ssh-first-connection', 'ssh-certificates'],
+  'ssh-04-host-keys-known-hosts': ['ssh-first-connection', 'ssh-troubleshoot'],
+  'ssh-05-jump-hosts': ['ssh-jump-host', 'ssh-reverse-tunnel'],
+  'ssh-06-port-forwarding': ['ssh-local-forward', 'ssh-reverse-tunnel'],
+  'ssh-07-sshd-hardening': ['ssh-hardening', 'ssh-troubleshoot'],
+  'ssh-08-certificates': ['ssh-certificates', 'ssh-hardening'],
+  'ssh-09-agent-file-hygiene': ['ssh-first-connection', 'ssh-jump-host'],
+  'ssh-10-troubleshooting': ['ssh-troubleshoot', 'ssh-hardening'],
+  'ssh-11-reference': ['ssh-first-connection', 'ssh-local-forward', 'ssh-certificates'],
+  'ssh-glossary': ['ssh-first-connection'],
+  'revshell-01-mental-model': ['revshell-reverse-callback', 'revshell-bind-shell'],
+  'revshell-02-payload-families': ['revshell-reverse-callback', 'revshell-listener'],
+  'revshell-03-listeners': ['revshell-listener', 'revshell-troubleshoot'],
+  'revshell-04-tty-upgrades': ['revshell-tty-upgrade', 'revshell-reverse-callback'],
+  'revshell-05-encoding-quoting': ['revshell-encoding', 'revshell-troubleshoot'],
+  'revshell-06-bind-shells-nat': ['revshell-bind-shell', 'revshell-reverse-callback'],
+  'revshell-07-ssh-reverse-tunnel': ['revshell-ssh-tunnel', 'ssh-reverse-tunnel'],
+  'revshell-08-frameworks-payloads': ['revshell-frameworks', 'revshell-detect-respond'],
+  'revshell-09-detection-defense': ['revshell-detect-respond', 'revshell-reverse-callback'],
+  'revshell-10-troubleshooting': ['revshell-troubleshoot', 'revshell-listener'],
+  'revshell-11-reference': ['revshell-reverse-callback', 'revshell-listener', 'revshell-detect-respond'],
+  'revshell-glossary': ['revshell-reverse-callback'],
 };
 
 export function renderLearnIndex(view) {
@@ -76,7 +100,7 @@ export function renderLearnIndex(view) {
       <p class="eyebrow">Written track</p>
       <h1>Learn the whole machine</h1>
       <p class="page-lede">
-        ${DOCS.length} chapters across ${TOPIC_ORDER.length} tracks. Start with OneGate federation, Docker on Linux, Git &amp; GHCR, HAProxy, ESXi performance or BIND DNS — each track has its own path, but search and progress work across all of them.
+        ${DOCS.length} chapters across ${TOPIC_ORDER.length} tracks. Start with OneGate federation, Docker on Linux, Git &amp; GHCR, HAProxy, ESXi performance, BIND DNS, SSH or reverse-shell fundamentals — each track has its own path, but search and progress work across all of them.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#/learn/01-architecture">${icon('book', 15)} Start with the big picture</a>

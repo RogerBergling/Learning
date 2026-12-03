@@ -34,7 +34,7 @@ function topicCard(topic) {
 export function renderHome(view) {
   const summary = progressSummary(DOCS.length);
   const quiz = summary.quiz;
-  const featured = ['bff-login', 'docker-run', 'git-first-push', 'haproxy-https-request', 'esxtop-batch-capture', 'bind-recursive-query', 'bind-dnssec-chain', 'bind-open-resolver', 'bind-troubleshoot-servfail']
+  const featured = ['bff-login', 'docker-run', 'git-first-push', 'haproxy-https-request', 'esxtop-batch-capture', 'bind-recursive-query', 'bind-dnssec-chain', 'ssh-first-connection', 'ssh-reverse-tunnel', 'revshell-reverse-callback', 'revshell-detect-respond']
     .map(scenarioById)
     .filter(Boolean);
 
@@ -80,7 +80,7 @@ export function renderHome(view) {
     <section class="section-head">
       <div>
         <h2>Choose your track</h2>
-        <p>Six independent curricula. Each one has chapters, simulations, a glossary and production checklists.</p>
+        <p>Eight independent curricula. Each one has chapters, simulations, a glossary and production checklists.</p>
       </div>
     </section>
     <div class="topic-grid">

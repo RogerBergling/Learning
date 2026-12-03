@@ -242,6 +242,81 @@ export const BIND_NODES = {
   },
 };
 
+/* -------------------------------------------------------------------- SSH */
+
+export const SSH_NODES = {
+  client: {
+    name: 'Workstation', sub: 'ssh · ~/.ssh/config · agent', icon: 'terminal',
+    rect: { x: 100, y: 300, w: 184, h: 112 },
+  },
+  agent: {
+    name: 'ssh-agent', sub: 'private keys · signatures', icon: 'key',
+    rect: { x: 100, y: 90, w: 184, h: 100 },
+  },
+  network: {
+    name: 'Network path', sub: 'TCP 22 · KEX · encrypted channel', icon: 'network',
+    rect: { x: 350, y: 300, w: 190, h: 112 },
+  },
+  bastion: {
+    name: 'Jump host', sub: 'bastion · sshd · audit', icon: 'server',
+    rect: { x: 520, y: 90, w: 190, h: 104 },
+  },
+  service: {
+    name: 'Local service', sub: 'database · socket · app port', icon: 'database',
+    rect: { x: 320, y: 505, w: 190, h: 92 },
+  },
+  ca: {
+    name: 'Access CA', sub: 'user and host certificates', icon: 'key',
+    rect: { x: 520, y: 505, w: 190, h: 92 },
+  },
+  remoteuser: {
+    name: 'Remote user', sub: 'internet · relay client', icon: 'browser',
+    rect: { x: 100, y: 505, w: 184, h: 92 },
+  },
+  monitor: {
+    name: 'Logs & audit', sub: 'auth.log · journald · fail2ban', icon: 'eye',
+    rect: { x: 790, y: 520, w: 184, h: 92 },
+  },
+};
+
+export const SSH_SUBNODES = {
+  'sshd.config': { name: 'sshd_config', sub: 'policy · ciphers · auth', x: 790, y: 215 },
+  'sshd.auth': { name: 'authorized_keys', sub: 'keys · options · principals', x: 790, y: 300 },
+  'sshd.session': { name: 'Session', sub: 'PTY · channels · forwards', x: 790, y: 385 },
+};
+
+/* --------------------------------------------------------- Reverse shell */
+
+export const REVSHELL_NODES = {
+  operator: {
+    name: 'Operator workstation', sub: 'listener · notes · authorization', icon: 'terminal',
+    rect: { x: 100, y: 300, w: 184, h: 112 },
+  },
+  egress: {
+    name: 'NAT & firewall', sub: 'egress allowed · inbound blocked', icon: 'network',
+    rect: { x: 330, y: 300, w: 190, h: 112 },
+  },
+  relay: {
+    name: 'Relay / public host', sub: 'VPS · listener · SSH -R', icon: 'cloud',
+    rect: { x: 520, y: 90, w: 190, h: 104 },
+  },
+  defender: {
+    name: 'Defender / EDR', sub: 'process · network · audit', icon: 'shield',
+    rect: { x: 520, y: 505, w: 190, h: 92 },
+  },
+  evidence: {
+    name: 'Evidence & logs', sub: 'PCAP · auditd · timeline', icon: 'eye',
+    rect: { x: 790, y: 520, w: 184, h: 92 },
+  },
+};
+
+export const REVSHELL_SUBNODES = {
+  'target.service': { name: 'Entry service', sub: 'web · SSH · scheduled task', x: 790, y: 190 },
+  'target.shell': { name: 'Shell process', sub: 'bash · sh · cmd', x: 790, y: 265 },
+  'target.fd': { name: 'File descriptors', sub: 'socket → 0,1,2', x: 790, y: 340 },
+  'target.tty': { name: 'PTY / TTY state', sub: 'job control · signals', x: 790, y: 415 },
+};
+
 /* --------------------------------------------------------------- layouts */
 
 const onegateNodes = Object.fromEntries(
@@ -305,6 +380,34 @@ export const LAYOUTS = {
     label: 'BIND & DNS',
     nodes: BIND_NODES,
     groups: [],
+  },
+  ssh: {
+    id: 'ssh',
+    label: 'SSH',
+    nodes: SSH_NODES,
+    groups: [{
+      id: 'server',
+      name: 'SSH server',
+      sub: 'sshd · policy · keys',
+      icon: 'server',
+      rect: { x: 790, y: 300, w: 240, h: 310 },
+      footer: 'config · authorized_keys · sessions',
+      subnodes: SSH_SUBNODES,
+    }],
+  },
+  revshell: {
+    id: 'revshell',
+    label: 'Reverse shell',
+    nodes: REVSHELL_NODES,
+    groups: [{
+      id: 'target',
+      name: 'Target host',
+      sub: 'service · shell · TTY · filesystem',
+      icon: 'box',
+      rect: { x: 790, y: 290, w: 240, h: 330 },
+      footer: 'user context · process tree · sockets',
+      subnodes: REVSHELL_SUBNODES,
+    }],
   },
 };
 

@@ -26,6 +26,15 @@ import {
   bindDynamicUpdate, bindOpenResolver, bindSplitHorizon, bindHomeLab,
   bindTroubleshootServfail, bindChangeWorkflow,
 } from './bind.js';
+import {
+  sshFirstConnection, sshConfigPrecedence, sshJumpHost, sshLocalForward,
+  sshReverseTunnel, sshHardening, sshCertificates, sshTroubleshoot,
+} from './ssh.js';
+import {
+  revshellReverseCallback, revshellBindShell, revshellListener, revshellTtyUpgrade,
+  revshellEncoding, revshellSshTunnel, revshellFrameworks, revshellDetectRespond,
+  revshellTroubleshoot,
+} from './revshell.js';
 
 const FLOW = {
   'client-credentials': 'Service → token endpoint → API',
@@ -88,6 +97,23 @@ const FLOW = {
   'bind-home-lab': 'DHCP → BIND → private zone → forwarder → verify',
   'bind-troubleshoot-servfail': 'SERVFAIL → authority → delegation → DNSSEC → fix',
   'bind-change-workflow': 'Analyze → validate → diff → stage → reload → verify',
+  'ssh-first-connection': 'Workstation → KEX → host key → publickey → session',
+  'ssh-config-precedence': 'System config → user config → Match → ssh -G',
+  'ssh-jump-host': 'Client → bastion → final server (nested SSH)',
+  'ssh-local-forward': 'App → local listener → SSH channel → private service',
+  'ssh-reverse-tunnel': 'Target → relay sshd → remote forward → local service',
+  'ssh-hardening': 'sshd -T → policy → sshd -t → reload → verify',
+  'ssh-certificates': 'CA → signed certificate → principal → session → KRL',
+  'ssh-troubleshoot': 'TCP → KEX → host key → auth → session evidence',
+  'revshell-reverse-callback': 'Service → shell → socket → NAT → listener → PTY',
+  'revshell-bind-shell': 'Target listener → inbound path → shell → defender',
+  'revshell-listener': 'Choose listener → bind → verify → callback → logs',
+  'revshell-tty-upgrade': 'Raw socket → PTY → raw mode → TERM/size → job control',
+  'revshell-encoding': 'Quoting → base64 → transport → decode → execute',
+  'revshell-ssh-tunnel': 'Target → relay sshd → ssh -R → local service',
+  'revshell-frameworks': 'Payload → delivery → stage → handler → behavior',
+  'revshell-detect-respond': 'Process tree → flow → evidence → contain → report',
+  'revshell-troubleshoot': 'Listener → path → capture → payload → descriptors → retest',
 };
 
 const ALL = [
@@ -151,6 +177,23 @@ const ALL = [
   bindHomeLab,
   bindTroubleshootServfail,
   bindChangeWorkflow,
+  sshFirstConnection,
+  sshConfigPrecedence,
+  sshJumpHost,
+  sshLocalForward,
+  sshReverseTunnel,
+  sshHardening,
+  sshCertificates,
+  sshTroubleshoot,
+  revshellReverseCallback,
+  revshellBindShell,
+  revshellListener,
+  revshellTtyUpgrade,
+  revshellEncoding,
+  revshellSshTunnel,
+  revshellFrameworks,
+  revshellDetectRespond,
+  revshellTroubleshoot,
 ];
 
 const FEATURED = new Set([
@@ -159,6 +202,8 @@ const FEATURED = new Set([
   'haproxy-https-request', 'haproxy-tls-sni',
   'esxtop-batch-capture', 'esxtop-cpu-ready', 'esxtop-storage-latency',
   'bind-recursive-query', 'bind-dnssec-chain', 'bind-open-resolver', 'bind-troubleshoot-servfail',
+  'ssh-first-connection', 'ssh-jump-host', 'ssh-reverse-tunnel', 'ssh-troubleshoot',
+  'revshell-reverse-callback', 'revshell-tty-upgrade', 'revshell-detect-respond',
 ]);
 
 export const SCENARIOS = ALL.map((s, i) => {

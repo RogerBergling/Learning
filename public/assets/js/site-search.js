@@ -13,7 +13,7 @@ const GROUP_ICONS = {
   pages: 'arrow',
 };
 
-const SUGGESTIONS = ['BFF', 'Docker', 'Git', 'HAProxy', 'ESXtop', 'DNSSEC'];
+const SUGGESTIONS = ['SSH', 'Reverse shell', 'Docker', 'Git', 'HAProxy', 'ESXtop', 'DNSSEC'];
 
 let searchModulePromise = null;
 const getSearchModule = () => {

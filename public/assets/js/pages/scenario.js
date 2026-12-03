@@ -33,6 +33,14 @@ const DOCS_FOR = {
   'bind-replication': ['bind-10-transfers-tsig', 'bind-11-views-rpz'],
   'bind-security': ['bind-09-recursion-security', 'bind-11-views-rpz', 'bind-13-hardening'],
   'bind-ops': ['bind-12-operations', 'bind-14-dig-troubleshooting'],
+  'ssh-foundations': ['ssh-01-mental-model', 'ssh-02-config-precedence', 'ssh-03-keys-and-auth', 'ssh-04-host-keys-known-hosts'],
+  'ssh-keys': ['ssh-03-keys-and-auth', 'ssh-08-certificates', 'ssh-09-agent-file-hygiene'],
+  'ssh-tunnels': ['ssh-05-jump-hosts', 'ssh-06-port-forwarding'],
+  'ssh-ops': ['ssh-07-sshd-hardening', 'ssh-10-troubleshooting', 'ssh-11-reference'],
+  'revshell-foundations': ['revshell-01-mental-model', 'revshell-02-payload-families', 'revshell-03-listeners'],
+  'revshell-listeners': ['revshell-03-listeners', 'revshell-04-tty-upgrades', 'revshell-05-encoding-quoting'],
+  'revshell-tunnels': ['revshell-06-bind-shells-nat', 'revshell-07-ssh-reverse-tunnel', 'revshell-08-frameworks-payloads'],
+  'revshell-defense': ['revshell-09-detection-defense', 'revshell-10-troubleshooting'],
 };
 
 const DOC_TITLES = {
@@ -82,6 +90,28 @@ const DOC_TITLES = {
   'bind-09-recursion-security': 'Recursion security',
   'bind-13-hardening': 'Hardening',
   'bind-12-operations': 'Operating BIND',
+  'ssh-01-mental-model': 'SSH mental model',
+  'ssh-02-config-precedence': 'ssh_config precedence',
+  'ssh-03-keys-and-auth': 'Keys and public-key auth',
+  'ssh-04-host-keys-known-hosts': 'Host keys and known_hosts',
+  'ssh-05-jump-hosts': 'Jump hosts',
+  'ssh-06-port-forwarding': 'Port forwarding',
+  'ssh-07-sshd-hardening': 'sshd hardening',
+  'ssh-08-certificates': 'SSH certificates',
+  'ssh-09-agent-file-hygiene': 'Agent and key hygiene',
+  'ssh-10-troubleshooting': 'SSH troubleshooting',
+  'ssh-11-reference': 'SSH reference',
+  'revshell-01-mental-model': 'Reverse shell mental model',
+  'revshell-02-payload-families': 'Payload families',
+  'revshell-03-listeners': 'Listeners',
+  'revshell-04-tty-upgrades': 'TTY upgrades',
+  'revshell-05-encoding-quoting': 'Encoding and quoting',
+  'revshell-06-bind-shells-nat': 'Bind shells and NAT',
+  'revshell-07-ssh-reverse-tunnel': 'SSH reverse tunnels',
+  'revshell-08-frameworks-payloads': 'Frameworks and payloads',
+  'revshell-09-detection-defense': 'Detection and defense',
+  'revshell-10-troubleshooting': 'Callback troubleshooting',
+  'revshell-11-reference': 'Reverse shell reference',
 };
 
 export async function renderScenarioPage(view, id) {

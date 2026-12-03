@@ -1,12 +1,12 @@
 # Learning Lab
 
-**Project facts (2026-11-25):** version **2.6.2** · browser SPA + Python/Node static server · 2868 static checks, 46 smoke tests · MIT licensed.
+**Project facts (2026-12-03):** version **2.7.0** · browser SPA + Python/Node static server · 3846 static checks, 52 smoke tests · MIT licensed.
 
 [![CI](https://github.com/RogerBergling/Learning/actions/workflows/ci.yml/badge.svg)](https://github.com/RogerBergling/Learning/actions/workflows/ci.yml)
 
-An interactive, offline learning platform for **OneGate federation, Docker on Linux, Git & GHCR, HAProxy, ESXi performance and BIND DNS**. Choose a track, read the chapters, run the animated simulations and verify each flow step by step.
+An interactive, offline learning platform for **OneGate federation, Docker on Linux, Git & GHCR, HAProxy, ESXi performance, BIND DNS, SSH and reverse-shell fundamentals**. Choose a track, read the chapters, run the animated simulations and verify each flow step by step.
 
-**Six learning tracks. Sixty-four written chapters. Sixty animated simulations. A 53-question quiz with local progress and site-wide search in the header.** No build step, no runtime dependencies; once the image or files are present, the lab runs offline.
+**Eight learning tracks. Eighty-eight written chapters. Seventy-seven animated simulations. A 65-question quiz with local progress and site-wide search in the header.** No build step, no runtime dependencies; once the image or files are present, the lab runs offline.
 
 ```text
 Topics → chapters → simulations → live artifact vault → quiz
@@ -83,7 +83,7 @@ Node launchers implement the same `/theme.js` endpoint.
 
 More screenshots: [Git & GHCR track](docs/screenshots/git-topic.png) · [Docker quiz](docs/screenshots/docker-quiz.png).
 
-All screenshots are captured from the running site with simulated data.
+All screenshots are captured from the running site with simulated data. The screenshot grid predates the SSH and reverse-shell tracks; those tracks reuse the same design system.
 
 ---
 
@@ -246,7 +246,7 @@ Local development serves the committed fallback:
 
 ```json
 {
-  "version": "2.6.2",
+  "version": "2.7.0",
   "imageTag": "local",
   "commit": "local",
   "buildDate": null
@@ -274,7 +274,7 @@ For a manual Docker build, stamp it explicitly:
 
 ```bash
 docker build \
-  --build-arg APP_VERSION=2.6.2 \
+  --build-arg APP_VERSION=2.7.0 \
   --build-arg IMAGE_TAG=manual \
   --build-arg GIT_SHA="$(git rev-parse --short HEAD)" \
   --build-arg BUILD_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
@@ -336,29 +336,29 @@ These controls complement the application hardening already present: read-only c
 
 | Page | What it does |
 |---|---|
-| **Topics** (`#/`) | Choose OneGate federation, Docker on Linux, Git & GHCR, HAProxy, ESXtop or BIND & DNS |
+| **Topics** (`#/`) | Choose OneGate federation, Docker on Linux, Git & GHCR, HAProxy, ESXtop, BIND & DNS, SSH or reverse shells |
 | **Search** (`Ctrl/⌘ K`) | Search every chapter section, simulation, learning track, quiz question and site page from the header |
 | **Topic pages** (`#/topic/{id}`) | A guided path, chapter groups, simulations, progress and glossary for one track |
-| **Learn** (`#/learn`) | Sixty-four chapters across six tracks, full-text search, TOC and completion tracking |
-| **Simulations** (`#/scenarios`) | Filter/search all 60 flows by topic, category, level, tag or keyword |
+| **Learn** (`#/learn`) | Eighty-eight chapters across eight tracks, full-text search, TOC and completion tracking |
+| **Simulations** (`#/scenarios`) | Filter/search all 77 flows by topic, category, level, tag or keyword |
 | **Simulator** (`#/sim/{id}`) | Animated stage, live artifact vault, HTTP/CLI wire view, config and pitfalls |
 | **Compare** (`#/compare`) | JWT vs opaque, the storage matrix and a decision helper (OneGate context only) |
-| **Glossary** (`#/glossary`) | OneGate terms; Docker, Git, HAProxy, ESXtop and BIND tracks have their own glossaries |
-| **Quiz** (`#/quiz`) | A 53-question knowledge check across the tracks, with saved progress |
+| **Glossary** (`#/glossary`) | OneGate terms; Docker, Git, HAProxy, ESXtop, BIND, SSH and reverse-shell tracks have their own glossaries |
+| **Quiz** (`#/quiz`) | A 65-question knowledge check across the tracks, with saved progress |
 | **Self-check** (`#/selftest`) | Runtime validation of topics, scenarios, tokens, quizzes and all docs |
 
 The header search opens with `Ctrl+K` (or `⌘K` on macOS) and searches the full Markdown chapter text plus simulations, learning tracks, quiz questions and site pages. The Learn page keeps its own inline chapter search; both use the same Markdown index.
 
 The header navigation is context-aware. In a learning track, **Glossary** and **Quiz** point at that track's glossary and quiz; **Compare** appears only in the OneGate track. Global pages keep the cross-track navigation.
 
-The home-page track boxes and topic pages also include a **Companion project** card for Docker (`docker-mgmt`), Git (`git-create`), HAProxy (`haproxy-gui`), ESXtop (`esxtop-perf`) and BIND (`bind-gui`), with a short explanation of what each tool does and a direct GitHub link. The learning track remains the primary link.
+The home-page track boxes and topic pages also include a **Companion project** card for Docker (`docker-mgmt`), Git (`git-create`), HAProxy (`haproxy-gui`), ESXtop (`esxtop-perf`), BIND (`bind-gui`), SSH (`ssh`) and reverse shells (`reverse-shell`), with a short explanation of what each tool does and a direct GitHub link. The learning track remains the primary link.
 
 Every scenario has five tabs:
 
-- **Explain** — the current hop, actors, channel, a “What to notice” rule, tags and the full token journey.
+- **Explain** — the current hop, actors, channel, a “What to notice” rule, tags and the full token or artifact journey.
 - **Wire** — the HTTP request/response, shell command or output shape for the hop.
-- **Tokens / artifacts** — decode simulated JWTs/entity statements, inspect tokens, images, commits, Compose files and other artifacts.
-- **Setup** — the launcher, zone, resolver or proxy configuration behind the flow, plus design notes.
+- **Tokens / artifacts** — decode simulated JWTs/entity statements, inspect tokens, images, commits, Compose files, SSH keys, certificates, shells and other artifacts.
+- **Setup** — the launcher, sshd, relay, zone, resolver or proxy configuration behind the flow, plus design notes.
 - **Watch out** — troubleshooting for the current hop, common traps and a before-production checklist.
 
 The right rail adds a **Scenario guide** (goal, one thing to remember, first trap), the **live artifact vault** and the **step list**.
@@ -479,7 +479,34 @@ Keyboard: `Space` play/pause, `←` `→` step, `R` restart. Click any vault chi
 | 59 | SERVFAIL troubleshooting | Core | 7 | `dig`, `delv`, delegation, DNSSEC and evidence collection |
 | 60 | Change workflow | Core | 7 | Validate, semantic diff, stage, reload, verify and roll back |
 
-Every scenario is reachable from the Simulations page and from the written chapters. The OneGate catalog with “start here if…” guidance is in [chapter 9](public/docs/09-scenario-catalog.md). The HAProxy track is a learning path only — there is no config editor or active debug console. The ESXtop track is simulation-only: it does not connect to an ESXi host, run esxtop, or change a real VM. The BIND track is simulation-only: it does not bind port 53, run `named`, contact a resolver or change real DNS. All zone data, keys, TSIG secrets and answers are documentation values.
+### SSH & secure remote access
+
+| # | Scenario | Level | Steps | Teaches |
+|---|---|---|---|---|
+| 61 | First connection | Core | 9 | Version exchange, KEX, host key, public-key auth, agent signing, PTY |
+| 62 | Config precedence | Core | 8 | System/user config, Host/Match, first value, `-o`, `ssh -G` |
+| 63 | Jump host | Advanced | 8 | `ProxyJump`, nested transports, agent-forwarding risk, two-host audit |
+| 64 | Local forwarding | Core | 8 | `-L`, bind address, `direct-tcpip`, `ExitOnForwardFailure`, verification |
+| 65 | Reverse tunnel | Advanced | 8 | `-R`, `GatewayPorts`, `PermitOpen`, autossh, exposure and revocation |
+| 66 | Hardening sshd | Advanced | 9 | Root/password policy, AllowGroups, Match, crypto, `sshd -t/-T`, fail2ban |
+| 67 | SSH certificates | Advanced | 8 | CA, principals, critical options, host certificates, KRL |
+| 68 | Troubleshooting | Core | 8 | TCP, KEX, host key, publickey, `ssh -G`, `sshd -T`, logs |
+
+### Reverse shells & remote access
+
+| # | Scenario | Level | Steps | Teaches |
+|---|---|---|---|---|
+| 69 | Reverse callback | Core | 9 | Service execution, socket, egress, listener, `dup2`, PTY, evidence |
+| 70 | Bind shell | Core | 7 | Target listener, inbound NAT, exposure, detection |
+| 71 | Listeners | Core | 8 | `nc`/`ncat`/`socat`/`rlwrap`, bind address, TLS, verification |
+| 72 | TTY upgrade | Advanced | 8 | PTY, `pty.spawn`, Ctrl-Z, `stty raw`, TERM, rows/cols, job control |
+| 73 | Encoding | Advanced | 8 | Quoting layers, base64, URL encoding, PowerShell UTF-16LE |
+| 74 | SSH reverse tunnel | Advanced | 8 | `ssh -R`, relay policy, forced key, “a tunnel is not a shell” |
+| 75 | Framework payloads | Advanced | 8 | Staged/stageless, MSFVenom shapes, handler, encoders, session type |
+| 76 | Detect and respond | Advanced | 8 | Process tree, descriptors, flow, evidence, containment, report |
+| 77 | Troubleshooting | Core | 8 | Listener, path, capture, payload, descriptors, TTY, retest |
+
+Every scenario is reachable from the Simulations page and from the written chapters. The OneGate catalog with “start here if…” guidance is in [chapter 9](public/docs/09-scenario-catalog.md). The HAProxy track is a learning path only — there is no config editor or active debug console. The ESXtop track is simulation-only: it does not connect to an ESXi host, run esxtop, or change a real VM. The BIND track is simulation-only: it does not bind port 53, run `named`, contact a resolver or change real DNS. All zone data, keys, TSIG secrets and answers are documentation values. The SSH track is simulation-only: it does not contact sshd, load a key, open a tunnel or change a server. The reverse-shell track is simulation-only and defensive: it does not generate or execute a payload, open a listener or contact a target; every address is documentation-only and every example is for an isolated, authorized lab.
 
 ---
 
@@ -656,6 +683,44 @@ Primary sources: [Yellow Bricks — ESXTOP](https://www.yellow-bricks.com/esxtop
 
 Primary sources: [BIND 9 ARM](https://bind9.readthedocs.io/en/latest/) · [BIND 9 DNSSEC guide](https://bind9.readthedocs.io/en/latest/dnssec-guide.html) · [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034) · [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035) · [RFC 4033](https://www.rfc-editor.org/rfc/rfc4033) · [RFC 4034](https://www.rfc-editor.org/rfc/rfc4034) · [RFC 4035](https://www.rfc-editor.org/rfc/rfc4035) · [RFC 5155](https://www.rfc-editor.org/rfc/rfc5155) · [RFC 8945](https://www.rfc-editor.org/rfc/rfc8945) · [DNSViz](https://dnsviz.net/).
 
+### SSH & secure remote access track
+
+| Chapter | What it covers |
+|---|---|
+| [Mental model](public/docs/ssh-01-mental-model.md) | Transport, user authentication and connection layers; version exchange, KEX, host keys, channels and PTYs |
+| [ssh_config precedence](public/docs/ssh-02-config-precedence.md) | Host/Match/Include, first-value rules, command-line overrides, connection multiplexing and `ssh -G` |
+| [Keys and authentication](public/docs/ssh-03-keys-and-auth.md) | Public-key challenge, key types, `ssh-keygen`, agent, permissions, `authorized_keys` options and rotation |
+| [Host keys and known_hosts](public/docs/ssh-04-host-keys-known-hosts.md) | Fingerprints, TOFU, `StrictHostKeyChecking`, `ssh-keyscan`, host certificates, MITM and rotation |
+| [Jump hosts](public/docs/ssh-05-jump-hosts.md) | `ProxyJump`, `ProxyCommand`, bastion policy, agent-forwarding risk, SSH over TLS and nested audit |
+| [Port forwarding](public/docs/ssh-06-port-forwarding.md) | `-L`, `-R`, `-D`, `-W`, bind addresses, `GatewayPorts`, `PermitOpen`, keepalives and exposure |
+| [sshd hardening](public/docs/ssh-07-sshd-hardening.md) | Root/password policy, AllowUsers/Groups, Match, crypto, timeouts, logging, fail2ban and `sshd -T` |
+| [SSH certificates](public/docs/ssh-08-certificates.md) | CA keys, principals, critical options, host certificates, short validity and KRL revocation |
+| [Agent and file hygiene](public/docs/ssh-09-agent-file-hygiene.md) | File modes, agent lifetime, forwarding, hardware keys, backups, rotation and repository hygiene |
+| [Troubleshooting](public/docs/ssh-10-troubleshooting.md) | DNS/TCP, KEX, host key, publickey, PTY, forwarding, `-vvv`, `ssh -G`, `sshd -T` and exit codes |
+| [Reference](public/docs/ssh-11-reference.md) | Directive tables, algorithm guidance, diagnostic commands, common errors, RFCs and sources |
+| [SSH glossary](public/docs/ssh-glossary.md) | Every SSH term used in the track |
+
+Primary sources: [RFC 4251](https://www.rfc-editor.org/rfc/rfc4251) · [RFC 4252](https://www.rfc-editor.org/rfc/rfc4252) · [RFC 4253](https://www.rfc-editor.org/rfc/rfc4253) · [RFC 4254](https://www.rfc-editor.org/rfc/rfc4254) · [RFC 5656](https://www.rfc-editor.org/rfc/rfc5656) · [RFC 8308](https://www.rfc-editor.org/rfc/rfc8308) · [RFC 8332](https://www.rfc-editor.org/rfc/rfc8332) · [RFC 8709](https://www.rfc-editor.org/rfc/rfc8709) · [RFC 9142](https://www.rfc-editor.org/rfc/rfc9142) · [OpenSSH manual](https://man.openbsd.org/ssh) · [OpenSSH release notes](https://www.openssh.com/releasenotes.html).
+
+### Reverse shells & remote access track
+
+| Chapter | What it covers |
+|---|---|
+| [Mental model](public/docs/revshell-01-mental-model.md) | Processes, file descriptors, sockets, reverse vs bind direction, payload/listener/handler and detection surfaces |
+| [Payload families](public/docs/revshell-02-payload-families.md) | Bash, netcat variants, socat, Python, Perl/Ruby/PHP/Node, PowerShell, OpenSSL and transport trade-offs |
+| [Listeners](public/docs/revshell-03-listeners.md) | `nc`, `ncat`, `socat`, `rlwrap`, TLS, bind addresses, `ss`, firewall/NAT, run order and logging |
+| [TTY upgrades](public/docs/revshell-04-tty-upgrades.md) | PTY, `pty.spawn`, `script`, `socat pty`, raw mode, Ctrl-Z, `fg`, TERM, rows/cols, signals and detection |
+| [Encoding and quoting](public/docs/revshell-05-encoding-quoting.md) | Quoting layers, base64, URL/JSON escaping, PowerShell UTF-16LE, fetch-and-run and TLS transports |
+| [Bind shells and NAT](public/docs/revshell-06-bind-shells-nat.md) | Inbound direction, port forwarding, exposure, authentication, Windows and detection |
+| [SSH reverse tunnels](public/docs/revshell-07-ssh-reverse-tunnel.md) | `ssh -R`, `GatewayPorts`, `PermitOpen`, forced keys, autossh, relay audit and tunnel-vs-shell |
+| [Frameworks and payloads](public/docs/revshell-08-frameworks-payloads.md) | Staged/stageless, shellcode formats, MSFVenom command shapes, handlers, encoders and session privilege |
+| [Detection and defense](public/docs/revshell-09-detection-defense.md) | Process ancestry, descriptors, flows, DNS/TLS, auditd/EDR, MITRE mapping, containment and IR |
+| [Troubleshooting](public/docs/revshell-10-troubleshooting.md) | Listener, path, capture, execution, descriptors, TTY, transport mismatch and one-change retesting |
+| [Reference](public/docs/revshell-11-reference.md) | Payload/listener pairs, encoding, tunnel options, indicators, error strings, RFCs and sources |
+| [Reverse shell glossary](public/docs/revshell-glossary.md) | Every reverse-shell term used in the track |
+
+Primary sources: [RFC 9293 — TCP](https://www.rfc-editor.org/rfc/rfc9293) · [RFC 768 — UDP](https://www.rfc-editor.org/rfc/rfc768) · [RFC 4648 — Base64](https://www.rfc-editor.org/rfc/rfc4648) · [RFC 4254 — SSH](https://www.rfc-editor.org/rfc/rfc4254) · [MITRE ATT&CK](https://attack.mitre.org/) · [NIST SP 800-61](https://csrc.nist.gov/pubs/sp/800/61/r2/final) · [NIST SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final) · [OpenBSD nc](https://man.openbsd.org/nc) · [socat](https://www.dest-unreach.org/socat/doc/socat.html).
+
 The Markdown is the single source of truth: the site fetches and renders the same files you read on GitHub.
 
 ---
@@ -684,10 +749,10 @@ Learning/
 │   │       ├── ui.js             Icons, toast, helpers
 │   │       ├── version.js        Build metadata + local clock formatting
 │   │       ├── pages/            Home, topic, learn, list, simulator, quiz, compare, selftest
-│   │       ├── scenarios/        Sixty scenario definitions + helpers
+│   │       ├── scenarios/        77 scenario definitions + helpers
 │   │       └── sim/              Layout geometry + the animation player
 │   ├── version.json              Local fallback; overwritten by Docker build
-│   └── docs/                     Sixty-four Markdown chapters across six tracks
+│   └── docs/                     Eighty-eight Markdown chapters across eight tracks
 ├── scripts/
 │   ├── verify.py                 Dependency-free static registry/link checks
 │   └── smoke.py                  Starts start.py and checks real HTTP responses
@@ -711,7 +776,7 @@ No bundler, no framework, no runtime dependency. The browser loads ES modules di
 
 ## How the simulation works
 
-- A fixed **1000 × 600** virtual topology per scenario layout (`onegate`, `docker`, `git`, `haproxy`, `esxtop`, `bind`). Nodes are HTML positioned in percentages; wires are SVG paths in the same coordinate space.
+- A fixed **1000 × 600** virtual topology per scenario layout (`onegate`, `docker`, `git`, `haproxy`, `esxtop`, `bind`, `ssh`, `revshell`). Nodes are HTML positioned in percentages; wires are SVG paths in the same coordinate space.
 - A scenario is plain data: `{ id, topic, layout, title, category, level, minutes, summary, nodes, nodeLabels, initial, variants, steps, notes, config, pitfalls }`.
 - A step is `{ from, to, badge, detail, channel, http, vault, tags }`.
 - The vault is recomputed from `initial` plus every step's `vault` operations (`add`, `del`, `clearStore`), so it is always consistent with the current step.
@@ -728,7 +793,7 @@ To add a scenario, create a file in `public/assets/js/scenarios/`, export the ob
 - **Smoke test** (`python3 scripts/smoke.py`) starts the real `start.py` launcher on a free port and checks the app shell, ES modules, Markdown, known SPA routes, unknown-path 404s, `HEAD`, the `Server` header and security headers.
 - **Self-check** (`#/selftest`) validates scenario shape, actor IDs, channels, vault operations, token kinds, Markdown rendering and every doc fetch at runtime. It should report 100%.
 - **curl** the routes: `/`, `/assets/js/app.js`, `/docs/01-architecture.md`, `/version.json`, `/sim/bff-login` should be 200; `/.git/config`, `/admin` and `/server` should be 404.
-- Browser check: open `#/`, `#/topic/onegate`, `#/topic/docker`, `#/topic/git`, `#/topic/haproxy`, `#/topic/esxtop`, `#/learn/haproxy-07-operations-upgrades`, `#/learn/esxtop-08-triage-reporting`, `#/sim/haproxy-https-request`, `#/sim/esxtop-batch-capture`, `#/sim/esxtop-storage-latency`, `#/compare`, `#/quiz/haproxy`, `#/quiz/esxtop`, `#/glossary`, `#/selftest`.
+- Browser check: open `#/`, `#/topic/onegate`, `#/topic/docker`, `#/topic/git`, `#/topic/haproxy`, `#/topic/esxtop`, `#/topic/bind`, `#/topic/ssh`, `#/topic/revshell`, `#/learn/haproxy-07-operations-upgrades`, `#/learn/esxtop-08-triage-reporting`, `#/learn/ssh-10-troubleshooting`, `#/learn/revshell-10-troubleshooting`, `#/sim/haproxy-https-request`, `#/sim/esxtop-batch-capture`, `#/sim/ssh-first-connection`, `#/sim/ssh-reverse-tunnel`, `#/sim/revshell-reverse-callback`, `#/sim/revshell-detect-respond`, `#/compare`, `#/quiz/haproxy`, `#/quiz/esxtop`, `#/quiz/ssh`, `#/quiz/revshell`, `#/glossary`, `#/selftest`.
 
 Both checks use only the Python standard library and run in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on every push and pull request. The optional Node launcher is syntax-checked and smoke-tested separately.
 
@@ -738,7 +803,7 @@ If a chapter 404s, make sure you are serving `public/` (the launcher does) rathe
 
 ## Notes and disclaimers
 
-- **Everything is simulated.** Tokens, images, commits, container IDs, registry digests, hosts, captures and performance counters are illustrative. There are no third-party requests and no real infrastructure is touched; the app only fetches its own same-origin docs and `version.json`.
+- **Everything is simulated.** Tokens, images, commits, container IDs, registry digests, hosts, captures, performance counters, SSH keys, certificates, shells, listeners and network flows are illustrative. There are no third-party requests and no real infrastructure is touched; the app only fetches its own same-origin docs and `version.json`.
 - **Docker, Git and ESXtop examples are teaching paths.** Container names, ports, images, commits, hosts, captures and counter values are deliberately simple. Verify commands against your Docker/Compose, Git and ESXi versions before running them on a real host.
 - **The Git track scope is informed by [`RogerBergling/git-create`](https://github.com/RogerBergling/git-create)**, a safe menu-driven Git/GitHub assistant. This lab teaches the concepts and safety decisions; the tool itself is not required.
 - **Endpoint paths are illustrative.** Examples use `/mg-local/portal/...`, `/bff/login`, `/rp/callback`, `ONEGATE_BFF` and `X-CSRFTOKEN`. The Administration Manual names only `/mg-local/(realm)/bff/logout` and `/mg-local/(realm)/bff/accessToken`; the rest are examples. Real deployments generate their own paths, cookie names and menu labels; confirm them in your environment.
@@ -752,6 +817,11 @@ If a chapter 404s, make sure you are serving `public/` (the launcher does) rathe
 - **The ESXtop track is simulation-only.** It does not connect to an ESXi host, run esxtop, collect a real capture, or change a VM. Every host, world, capture and counter is modeled. Counter semantics and thresholds are based on Broadcom/VMware documentation and Yellow Bricks field guidance; verify against your exact ESXi build. ESXi, ESXtop and VMware are trademarks of Broadcom. This lab is unofficial and not affiliated with Broadcom.
 - **The BIND track is simulation-only.** It does not bind port 53, run `named`, send DNS queries, transfer zones or change real DNS. Every zone, key, signature, TSIG secret and answer is modeled with documentation values. Validate real deployments with the exact BIND tools (`named-checkconf -z`, `named-checkzone`, `dig`, `delv`, `named-checkds`) and a staged rollback. BIND is developed by Internet Systems Consortium; this lab is unofficial and not affiliated with or endorsed by ISC.
 - **The BIND track scope is informed by [`RogerBergling/bind-gui`](https://github.com/RogerBergling/bind-gui)**, a local-first BIND configuration workbench. This lab teaches the concepts and simulations; the workbench itself is not required and no configuration file is imported into the browser here.
+- **The SSH track is simulation-only.** It does not contact sshd, generate or load a real key, open a tunnel or change a server. Every key, fingerprint, certificate, session and forwarding path is modeled with documentation values. Validate real deployments with the exact OpenSSH version (`ssh -G`, `sshd -t`, `sshd -T`, `ssh -vvv`) and a tested rollback. OpenSSH is developed by the OpenBSD project; this lab is unofficial and not affiliated with or endorsed by it.
+- **The SSH track scope is informed by [`RogerBergling/ssh`](https://github.com/RogerBergling/ssh)**, a browser-only SSH config and tunnel studio. This lab teaches the concepts; the tool itself is not required, and no real key or config is imported into this site.
+- **The reverse-shell track is simulation-only and defensive.** It does not generate, execute or deliver a payload; it does not open a listener, contact a target or change a host. Every address is from a documentation range. The examples exist to explain the mechanism, the listener/TTY/transport requirements and the detection evidence. Use this material only on systems you own or have explicit written permission to test; encoding, frameworks and tunnels do not grant authorization.
+- **The reverse-shell track scope is informed by [`RogerBergling/reverse-shell`](https://github.com/RogerBergling/reverse-shell)**, a local-first payload and reverse-tunnel workbench. This lab explains and simulates the concepts; the workbench is not required and no payload is executed here.
+- Reverse-shell and SSH techniques can be dual-use. The lab presents them for education, defensive engineering and authorized testing. It is not a C2, exploitation framework, evasion suite or persistence tool, and it is not a substitute for a professional penetration test and written authorization.
 - The lab is an unofficial study aid, not affiliated with the vendor. It is not a substitute for the product documentation or a security review.
 - No analytics, no external fonts, no CDN, no cookies. Chapter and quiz progress is stored in this browser's `localStorage` and never leaves the machine.
 

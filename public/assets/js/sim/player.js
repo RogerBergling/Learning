@@ -62,6 +62,9 @@ const STORE_ICONS = {
   datastore: 'database', vswitch: 'network', physical: 'cloud',
   dnsclient: 'terminal', resolver: 'server', internet: 'cloud', authority: 'database',
   zonedata: 'layers', dnssec: 'key', transfer: 'clock', dnslogs: 'eye', home: 'browser', parent: 'cloud', router: 'network',
+  ca: 'key', agent: 'key', sshnet: 'network', bastion: 'server', sshd: 'server',
+  sshaudit: 'eye', target: 'box', operator: 'terminal', relay: 'cloud',
+  egress: 'network', defender: 'shield', evidence: 'eye', shellsession: 'terminal',
 };
 
 const STORE_ORDER = [
@@ -71,6 +74,8 @@ const STORE_ORDER = [
   'esxi', 'esxtop', 'capture', 'vmguest', 'datastore', 'vswitch', 'physical',
   'dnsclient', 'home', 'router', 'resolver', 'internet', 'parent', 'authority',
   'zonedata', 'dnssec', 'transfer', 'dnslogs',
+  'ca', 'agent', 'sshnet', 'bastion', 'sshd', 'sshaudit',
+  'operator', 'relay', 'egress', 'target', 'defender', 'evidence', 'shellsession',
   'frontend', 'backend', 'idp', 'sp', 'attr',
 ];
 
@@ -379,7 +384,9 @@ export class SimPlayer {
         <ul>${c.items.map((i) => `<li>${inlineMd(i)}</li>`).join('')}</ul>
       </div>`).join('');
     this.q('[data-panel="setup"]').innerHTML = `
-      <p class="dim" style="font-size:.78rem;margin-top:0">${esc(s.configNote || 'Menu paths follow the OneGate Administration Manual. Labels can differ slightly between versions.')}</p>
+      <p class="dim" style="font-size:.78rem;margin-top:0">${esc(s.configNote || (s.topic === 'onegate'
+        ? 'Menu paths follow the OneGate Administration Manual. Labels can differ slightly between versions.'
+        : 'Configuration and command values are simulated teaching examples. Validate them against your exact version before using them on a real system.'))}</p>
       ${cfgHtml || '<p class="muted">No configuration notes for this scenario.</p>'}
       ${(s.notes || []).length ? `<h4 style="font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:1.2rem 0 .5rem">Design notes</h4>
         <ul class="prose" style="font-size:.82rem;padding-left:1.1rem">${s.notes.map((n) => `<li>${inlineMd(n)}</li>`).join('')}</ul>` : ''}
@@ -821,7 +828,7 @@ export class SimPlayer {
       ${done ? `<div class="complete-banner">${icon('check', 18)}<span><strong>Flow complete.</strong> Replay it from the top, or open the Tokens tab to inspect what was left behind.</span>
         <button class="btn btn-sm" data-act="replay">Replay</button></div>` : ''}
       <details style="margin-top:1rem">
-        <summary style="cursor:pointer;font-size:.78rem;color:var(--muted)">Token journey in this scenario (issued → stored → gone)</summary>
+        <summary style="cursor:pointer;font-size:.78rem;color:var(--muted)">${this.scenario.topic === 'onegate' ? 'Token journey' : 'Artifact journey'} in this scenario (issued → stored → gone)</summary>
         <div style="margin-top:.6rem">${journey}</div>
       </details>
     `;
@@ -844,7 +851,7 @@ export class SimPlayer {
       </tr>`;
     }).join('');
     return `<table class="journey-table">
-      <thead><tr><th>Token / credential</th><th>Appears</th><th>Lives in</th><th>Ends</th></tr></thead>
+      <thead><tr><th>${this.scenario.topic === 'onegate' ? 'Token / credential' : 'Artifact / state'}</th><th>Appears</th><th>Lives in</th><th>Ends</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>`;
   }
@@ -986,6 +993,24 @@ function explainKind(kind) {
     vm: 'A VM is a group of worlds. Its vCPUs, vmx, mks and device worlds share the guest memory and virtual devices; group totals can hide a single starved vCPU.',
     lun: 'A datastore is a logical filesystem layer; the LUN/device is the backing storage. A datastore can span extents, so map it to its devices before reading DAVG, KAVG or GAVG.',
     host: 'The ESXi host runs the VMkernel, CPU scheduler, memory scheduler, vSCSI/NMP stack and virtual switch. esxtop reads the same VMkernel counters that vCenter surfaces differently.',
+    fingerprint: 'A fingerprint is a short hash of a public key. It is a comparison value, not a secret. Verify it through a trusted channel, not from the same untrusted connection you are trying to secure.',
+    sshkey: 'An SSH key pair has a private half that signs and a public half that verifies. The private key never travels; the server only needs the public key or a CA signature, plus the user’s authorization to log in.',
+    sshconfig: 'ssh_config is client-side policy. Values are resolved in order and the first obtained value wins, with command-line options and more specific Host/Match blocks taking precedence.',
+    sshdconfig: 'sshd_config is server-side policy. A change is not real until the effective value is checked with `sshd -T` and the service has reloaded or restarted safely.',
+    knownhosts: 'known_hosts stores the host keys you trust. It authenticates the server to the client, not the user. Disabling verification removes the main defence against a man-in-the-middle.',
+    authorizedkeys: 'authorized_keys lists public keys allowed to log in as an account. Options before the key can restrict commands, source addresses, forwarding and PTY allocation.',
+    sshsession: 'An SSH session is a channel inside the encrypted transport. Shells, exec requests and TCP forwards are different channel types with different policy controls.',
+    sshcerta: 'An SSH certificate is a public key plus CA signature, principals and constraints. It replaces per-host authorized_keys entries and can be short-lived and centrally revoked.',
+    forward: 'A forward is a channel that carries another TCP connection. Local (`-L`) and dynamic (`-D`) forwards originate at the client; remote (`-R`) forwards originate at the server.',
+    payload: 'A payload is a command or program that creates the remote-access channel. It is constrained by the target’s OS, shell, available binaries, user context and security policy.',
+    listener: 'A listener is the endpoint that accepts the callback. It must be running, bound to a reachable address and matched to the payload transport before the payload starts.',
+    shell: 'A shell is a process that reads commands and executes them. Its privilege comes from the account that started it, not from the shell binary.',
+    pty: 'A PTY is a pseudo-terminal: the kernel object that gives a shell line editing, job control, signals and a terminal size. A raw socket is not a PTY.',
+    fd: 'File descriptors 0, 1 and 2 are stdin, stdout and stderr. Duplicating a socket onto them attaches the shell’s input and output to the network connection.',
+    process: 'A process is the running instance of a program. Its parent, user, environment and command line are the first evidence a defender reads.',
+    netconn: 'A connection is identified by protocol, source address/port, destination address/port and state. A reverse shell appears as an outbound connection from the target.',
+    firewall: 'A firewall or NAT rule controls direction and reachability. A reverse shell depends on target-initiated egress; a bind shell depends on inbound reachability.',
+    evidence: 'Evidence is only useful if it is timestamped, sourced and preserved. Correlate host, process and network telemetry before changing the system.',
   };
   return map[kind] || 'Simulated credential.';
 }
@@ -1023,6 +1048,28 @@ function channelRule(step, topic = 'onegate') {
       report: 'This is monitoring or analysis. Confirm the exact query, timestamp, resolver and evidence; a cached answer is not authoritative truth.',
     };
     return rules[ch] || rules.internal;
+  }
+  if (topic === 'ssh') {
+    const rules = {
+      cli: 'You are on the workstation. The client reads ssh_config, selects a key from the agent, verifies the host key and builds the request before any packet leaves the machine.',
+      network: 'This is the SSH transport: TCP 22, version exchange, algorithm negotiation, key exchange and the encrypted binary packet stream. Capture metadata, not decrypted content.',
+      back: 'This is server-to-client data inside the encrypted channel. Check the server policy, the authenticated principal and the channel type (shell, exec, direct-tcpip or forwarded-tcpip).',
+      internal: 'This happens inside sshd or the client: config resolution, signature verification, authorization, channel setup or policy enforcement. Read the effective config and the matching log line.',
+      report: 'This is audit and operational evidence. Correlate the client address, user, key fingerprint or certificate serial, session channel and command. A successful login is not proof of correct authorization.',
+    };
+    return rules[ch] || rules.internal;
+  }
+  if (topic === 'revshell') {
+    const rules = {
+      cli: 'This is the operator side. The listener must be running before the payload, bound to the intended interface and reachable through every firewall between target and operator.',
+      network: 'This is the callback path. A reverse shell succeeds only when the target can initiate an outbound connection to the listener address and port; inbound rules on the target are irrelevant to that direction.',
+      guest: 'This happens on the target host. The payload runs with the service account’s privileges, inherits its environment and is constrained by the process, filesystem and security policy around it.',
+      internal: 'This happens inside the target process: descriptor duplication, PTY allocation, terminal mode or shell startup. A shell that connects and exits immediately usually failed here.',
+      back: 'Data returns over the same established socket. The operator’s keystrokes go to the shell’s stdin; stdout and stderr come back over the socket. There is no new inbound connection.',
+      report: 'This is detection and analysis. Correlate process ancestry, command line, user, parent service, outbound flow, DNS/TLS metadata and host audit logs before drawing a conclusion.',
+      host: 'This is host-level enforcement: the service account, AppArmor/SELinux profile, seccomp filter, read-only filesystem and available binaries determine what the shell can actually do.',
+    };
+    return rules[ch] || rules.network;
   }
   const front = topic === 'haproxy'
     ? 'The client-facing side. TLS, SNI, Host and request headers are visible here; do not assume the backend sees the same values unless HAProxy forwards them.'
@@ -1139,6 +1186,76 @@ function channelChecks(step, topic = 'onegate') {
       ],
     };
     return rules[ch] || rules.internal;
+  }
+  if (topic === 'ssh') {
+    const rules = {
+      cli: [
+        'Confirm the host you think you are connecting to, the exact `ssh` command and any `-F`, `-i`, `-o` or `-J` overrides.',
+        'Run `ssh -G <host>` to see the resolved config; `~/.ssh/config` is not the only source.',
+        'Check key permissions, agent contents and whether `IdentitiesOnly` or a certificate is required.',
+      ],
+      network: [
+        'Prove TCP reachability first: DNS, route, firewall and port 22. A timeout is not an authentication failure.',
+        'Read the KEX and host-key phase separately from user authentication in `ssh -vvv`.',
+        'Check algorithm mismatch, MTU, proxy interference, fail2ban and clock skew.',
+      ],
+      back: [
+        'Check sshd policy: AllowUsers/Groups, Match blocks, authorized_keys options and certificate principals.',
+        'Confirm the host key or host certificate the client validated, not just that the prompt appeared.',
+        'For a tunnel, verify the channel type, bind address and whether `AllowTcpForwarding`/`PermitOpen` permit it.',
+      ],
+      internal: [
+        'Run `sshd -T` for effective server policy and `sshd -t` for syntax validation.',
+        'Read `journalctl -u ssh`/`auth.log` for the exact user, key fingerprint or certificate serial and rejection reason.',
+        'Check SELinux/AppArmor, home directory permissions, PAM and account expiry before changing crypto settings.',
+      ],
+      report: [
+        'Record the timestamp, source address, user, key fingerprint or certificate serial and session outcome.',
+        'Distinguish a failed login from a successful login that was later restricted.',
+        'Alert on impossible travel, new source networks, changed key fingerprints and sudden forwarding use.',
+      ],
+    };
+    return rules[ch] || rules.internal;
+  }
+  if (topic === 'revshell') {
+    const rules = {
+      cli: [
+        'Start the listener before the payload and verify it is bound: `ss -ltnp` should show the address and port you expect.',
+        'Match the listener to the payload transport (TCP/UDP, TLS/plain, IPv4/IPv6) and to the target’s available runtime.',
+        'Keep the lab isolated; every address here is documentation-only and no command is executed by this site.',
+      ],
+      network: [
+        'Trace the outbound direction from target to listener; inbound firewall rules on the target do not block it.',
+        'Check NAT, routing, egress policy, proxy requirements and the listener’s bind address.',
+        'Use `tcpdump` or a flow log to prove whether a SYN, handshake or payload actually arrived.',
+      ],
+      guest: [
+        'Check the user context, working directory, environment and available binaries before blaming the payload.',
+        'A command that works in an interactive shell may fail under a service account with a different PATH or shell.',
+        'Confirm whether the process is still alive and whether its parent service restarts or kills children.',
+      ],
+      internal: [
+        'Inspect the process tree, file descriptors and terminal mode: `/proc/<pid>/fd`, `ps -o pid,ppid,user,args`.',
+        'A shell that exits immediately often has no PTY, no stdin, or a parent that closes the socket.',
+        'Check SELinux/AppArmor denials, seccomp filters and read-only filesystems before changing the payload.',
+      ],
+      back: [
+        'stdin, stdout and stderr share the socket; a missing output or hung command usually means descriptor or PTY state, not a network problem.',
+        'Check terminal size (`stty size`), `TERM`, job control and whether a full-screen program needs a PTY.',
+        'Confirm the operator is not accidentally typing into a local shell instead of the forwarded session.',
+      ],
+      report: [
+        'Correlate the listener process, the outbound connection and the target process tree on the same timeline.',
+        'Preserve volatile state first: process list, sockets, `/proc` descriptors, memory if authorized, and logs.',
+        'Remove the execution path and persistence, not only the shell process; then verify egress policy.',
+      ],
+      host: [
+        'Check service-account privileges, container capabilities, read-only mounts and available shells.',
+        'A defensive baseline removes shells from service images where possible and restricts egress.',
+        'Verify that auditd, EDR or eBPF telemetry is actually collecting process and network events.',
+      ],
+    };
+    return rules[ch] || rules.network;
   }
   if (topic === 'haproxy' && ch === 'front') return [
     'Confirm the frontend bind, port, TLS/certificate and SNI/Host matching rules.',
