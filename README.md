@@ -1,3 +1,5 @@
+> **Live demos and hosted apps:** <https://blog.bergling.net/apps/>
+
 # Learning Lab
 
 **Project facts (2026-12-03):** version **2.8.0** · browser SPA + Python/Node static server · 5014 static checks, 56 smoke tests · MIT licensed.
