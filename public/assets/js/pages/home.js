@@ -55,13 +55,13 @@ export function renderHome(view) {
           <div class="hero-stat"><strong>${summary.completed}/${summary.total}</strong><span>chapters complete</span></div>
         </div>
       </div>
-      <div class="hero-art lab-art" aria-hidden="true">
+      <div class="hero-art lab-art">
         <div class="lab-art-orbit">
-          ${TOPIC_ORDER.map((id) => `<div class="lab-art-topic ${TOPICS[id].accent}">
+          ${TOPIC_ORDER.map((id) => `<a class="lab-art-topic ${TOPICS[id].accent}" href="#/topic/${esc(id)}" aria-label="Open the ${esc(TOPICS[id].title)} track">
             <span>${icon(TOPICS[id].icon, 24)}</span>
             <strong>${esc(TOPICS[id].shortTitle)}</strong>
             <small>${DOCS.filter((d) => d.topic === id).length} chapters</small>
-          </div>`).join('')}
+          </a>`).join('')}
         </div>
         <p>Choose a track → read → simulate → verify</p>
       </div>
