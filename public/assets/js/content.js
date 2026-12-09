@@ -664,6 +664,177 @@ const PENTEST_DOCS = [
   },
 ];
 
+const KEY_DOCS = [
+  {
+    slug: 'keys-01-crypto-model',
+    title: 'The cryptographic model: goals, entropy and security levels',
+    blurb: 'Confidentiality, integrity, authenticity, non-repudiation and freshness. Entropy sources, CSPRNGs, security levels, symmetric versus asymmetric primitives, hashes, MACs and AEAD.',
+    chapter: 'Key foundations',
+    minutes: 18,
+  },
+  {
+    slug: 'keys-02-asymmetric-math',
+    title: 'Asymmetric cryptography: RSA, finite fields, ECDSA, EdDSA and ECDH',
+    blurb: 'The actual math behind RSA, discrete logarithms, elliptic curves, Edwards curves, X25519 and signatures. Key sizes, security levels, nonce reuse and side channels.',
+    chapter: 'Key foundations',
+    minutes: 22,
+  },
+  {
+    slug: 'keys-03-key-lifecycle',
+    title: 'Key lifecycle: generation, storage, activation, rotation and destruction',
+    blurb: 'A key is a process, not a file. Ceremonies, dual control, HSM/KMS, activation, backup, rotation, revocation, destruction and inventory across SSH, TLS and code signing.',
+    chapter: 'Key foundations',
+    minutes: 20,
+  },
+  {
+    slug: 'keys-04-encodings-formats',
+    title: 'Key and certificate encodings: PEM, DER, ASN.1, PKCS and OpenSSH',
+    blurb: 'What the base64 actually wraps. ASN.1, PEM/DER, PKCS#1/#7/#8/#10/#12, SEC1, PKIX, RFC4716, OpenSSH, JWK and the conversions that preserve or destroy trust.',
+    chapter: 'Key formats & SSH',
+    minutes: 22,
+  },
+  {
+    slug: 'keys-05-openssh-key-anatomy',
+    title: 'OpenSSH key anatomy: private format, KDF, agent and FIDO2',
+    blurb: 'The OpenSSH private-key container, bcrypt KDF, cipher choice, public-key blob, fingerprint, agent protocol, resident FIDO2 credentials and what `ssh-keygen` actually writes.',
+    chapter: 'Key formats & SSH',
+    minutes: 20,
+  },
+  {
+    slug: 'keys-06-ssh-auth-in-depth',
+    title: 'SSH authentication in depth: transport, KEX, host keys and user signatures',
+    blurb: 'Follow the SSH transport and user-auth layers: KEXINIT, exchange hash, host-key signature, publickey offer, agent signature, certificate authentication and server policy.',
+    chapter: 'Key formats & SSH',
+    minutes: 22,
+  },
+  {
+    slug: 'keys-07-ssh-ca',
+    title: 'SSH certificates at scale: CA, principals, options and revocation',
+    blurb: 'Replace key sprawl with a signing service. User and host certificates, principals, critical options, extensions, serials, KRL, short-lived access and Vault/step-ca patterns.',
+    chapter: 'Key formats & SSH',
+    minutes: 20,
+  },
+  {
+    slug: 'keys-08-x509-anatomy',
+    title: 'X.509 anatomy: fields, extensions, chains and path validation',
+    blurb: 'Read a certificate like a parser: TBSCertificate, serial, issuer/subject, validity, SPKI, SAN, key usage, EKU, basic constraints, AIA, CRLDP, SCT and the path-validation rules.',
+    chapter: 'Certificates & TLS',
+    minutes: 24,
+  },
+  {
+    slug: 'keys-09-tls-handshake',
+    title: 'TLS 1.2 and 1.3 handshakes: from ClientHello to Finished',
+    blurb: 'SNI, ALPN, key shares, certificate, CertificateVerify, Finished, PSK, resumption and 0-RTT. What is signed, what is encrypted, and which key protects which byte.',
+    chapter: 'Certificates & TLS',
+    minutes: 24,
+  },
+  {
+    slug: 'keys-10-pki-operations',
+    title: 'PKI operations: roots, intermediates, ACME, CT, OCSP and CRLs',
+    blurb: 'Trust anchors, cross-signing, CA/Browser Forum rules, ACME, CSR issuance, chain building, Certificate Transparency, OCSP, CRLs, must-staple and lifetime schedules.',
+    chapter: 'Certificates & TLS',
+    minutes: 22,
+  },
+  {
+    slug: 'keys-11-certificate-creation',
+    title: 'Creating keys, CSRs and certificates: OpenSSL end to end',
+    blurb: 'Generate ECDSA P-256, Ed25519 and RSA keys; build a CSR with SAN/KU/EKU; sign with a lab CA; build the chain; deploy to HAProxy/nginx; verify the served certificate.',
+    chapter: 'Certificates & TLS',
+    minutes: 24,
+  },
+  {
+    slug: 'keys-12-key-algorithms',
+    title: 'Algorithm selection: RSA, ECDSA, EdDSA, X25519 and what to use',
+    blurb: 'Compare RSA, ECDSA P-256/384/521, Ed25519/Ed448, X25519/X448 and RSA-PSS. Compatibility, performance, signature schemes, key sizes and side-channel pitfalls.',
+    chapter: 'Certificates & TLS',
+    minutes: 18,
+  },
+  {
+    slug: 'keys-13-hardware-keys',
+    title: 'HSMs, TPMs, FIDO2 and ssh-agent: keeping private keys private',
+    blurb: 'Key custody in hardware and agents. PKCS#11, HSM onboarding, TPM, YubiKey/FIDO2, resident SSH credentials, PIN/touch policy, attestation, backup and recovery.',
+    chapter: 'Hardware & operations',
+    minutes: 20,
+  },
+  {
+    slug: 'keys-14-quantum-threat',
+    title: 'The quantum threat: Shor, Grover and harvest-now-decrypt-later',
+    blurb: 'What a cryptographically relevant quantum computer breaks, what it does not, why recorded TLS/SSH traffic matters, and how to assess exposure with Mosca and crypto agility.',
+    chapter: 'Post-quantum',
+    minutes: 18,
+  },
+  {
+    slug: 'keys-15-pqc-algorithms',
+    title: 'Post-quantum algorithms: ML-KEM, ML-DSA, SLH-DSA and Falcon',
+    blurb: 'FIPS 203/204/205, lattice and hash-based schemes, key/signature sizes, performance, hybrid versus pure modes and the difference between KEMs and signatures.',
+    chapter: 'Post-quantum',
+    minutes: 22,
+  },
+  {
+    slug: 'keys-16-pq-tls',
+    title: 'Post-quantum TLS: hybrid key exchange and certificate signatures',
+    blurb: 'X25519MLKEM768 and related groups, TLS 1.3, OpenSSL 3.5+, HAProxy, client support, negotiation testing and why hybrid KEX does not make the certificate quantum-safe.',
+    chapter: 'Post-quantum',
+    minutes: 20,
+  },
+  {
+    slug: 'keys-17-pq-ssh',
+    title: 'Post-quantum SSH: sntrup761x25519 and mlkem768x25519',
+    blurb: 'Hybrid SSH KEX in OpenSSH 9.0/9.9+, algorithm policy, negotiation, host-key signatures, client compatibility and the limits of “PQ SSH” today.',
+    chapter: 'Post-quantum',
+    minutes: 18,
+  },
+  {
+    slug: 'keys-18-pq-certificates',
+    title: 'Post-quantum certificates: ML-DSA, composites and trust-anchor migration',
+    blurb: 'The harder migration: certificate signatures, CA support, composite/hybrid certificates, dual chains, trust-store rollout, client verification and algorithm agility.',
+    chapter: 'Post-quantum',
+    minutes: 20,
+  },
+  {
+    slug: 'keys-19-rotation-revocation',
+    title: 'Rotation and revocation: planned change and emergency response',
+    blurb: 'Rotation windows, overlap, certificate lifetimes, OCSP/CRL/KRL, key compromise, reissue, deploy verification and the evidence an auditor needs.',
+    chapter: 'Hardware & operations',
+    minutes: 18,
+  },
+  {
+    slug: 'keys-20-monitoring-inventory',
+    title: 'Inventory and monitoring: know every key, certificate and endpoint',
+    blurb: 'Discover keys and certificates, track expiry and algorithms, monitor CT and revocation, grade TLS/SSH, alert on drift and feed a migration dashboard.',
+    chapter: 'Hardware & operations',
+    minutes: 18,
+  },
+  {
+    slug: 'keys-21-hardening',
+    title: 'Hardening TLS and SSH: policy, configuration and validation',
+    blurb: 'Concrete TLS and SSH baselines: versions, ciphers, KEX, MACs, host keys, certificate lifetime, HSTS, OCSP, `sshd -T`, `haproxy -c` and post-change verification.',
+    chapter: 'Hardware & operations',
+    minutes: 20,
+  },
+  {
+    slug: 'keys-22-troubleshooting',
+    title: 'Troubleshooting keys, certificates and handshakes',
+    blurb: 'Separate key mismatch, chain, hostname, expiry, algorithm, SNI, trust-store, agent and PQC-negotiation failures with OpenSSL, `ssh -vvv`, `sshd -T` and packet evidence.',
+    chapter: 'Hardware & operations',
+    minutes: 20,
+  },
+  {
+    slug: 'keys-23-reference',
+    title: 'Key, certificate and PQC reference',
+    blurb: 'RFCs, NIST standards, OpenSSL/OpenSSH documentation, algorithm tables, command index, file formats, lifetime schedules and further reading.',
+    chapter: 'Reference',
+    minutes: 24,
+  },
+  {
+    slug: 'keys-glossary',
+    title: 'Keys, certificates and post-quantum glossary',
+    blurb: 'PEM, DER, ASN.1, SPKI, CSR, SAN, KU, EKU, OCSP, CRL, KRL, KEM, ML-KEM, ML-DSA, SLH-DSA, HNDL, hybrid, HSM and every other term used in the track.',
+    chapter: 'Reference',
+    minutes: 12,
+  },
+];
+
 const withTopic = (docs, topic) => docs.map((doc) => ({ ...doc, topic }));
 
 const SSH_DOCS = [
@@ -850,6 +1021,7 @@ export const DOCS = [
   ...withTopic(SSH_DOCS, 'ssh'),
   ...withTopic(REVSHELL_DOCS, 'revshell'),
   ...withTopic(PENTEST_DOCS, 'pentest'),
+  ...withTopic(KEY_DOCS, 'keys'),
 ];
 
 export const CHAPTERS = [
@@ -891,6 +1063,11 @@ export const CHAPTERS = [
   'Identity & cloud',
   'Privilege escalation & operations',
   'Expert path',
+  'Key foundations',
+  'Key formats & SSH',
+  'Certificates & TLS',
+  'Hardware & operations',
+  'Post-quantum',
   'Deep dives',
   'Reference',
 ];
@@ -984,6 +1161,17 @@ const COMPANION_PROJECTS = {
       'Keeps customer, system, job and finding history together',
       'Ships Web & API, Network and Microsoft Cloud playbooks',
       'Analyzes HAR/JavaScript artifacts and produces bilingual reports',
+    ],
+  },
+  keys: {
+    name: 'key-scanner',
+    label: 'TLS/SSH future-readiness scanner',
+    url: 'https://github.com/RogerBergling/key-scanner',
+    summary: 'An offline-first scanner that grades TLS certificates, SSH keys and hybrid post-quantum key exchange, with a private admin audit trail.',
+    features: [
+      'Tests TLS versions, chains, ciphers and certificate lifetime',
+      'Checks SSH host keys, public keys and hybrid KEX',
+      'Explains remediation with OpenSSL and OpenSSH commands',
     ],
   },
 };
@@ -1279,9 +1467,55 @@ export const TOPICS = {
       'pentest-27-reference',
     ],
   },
+  keys: {
+    id: 'keys',
+    title: 'Keys, Certificates & Post-Quantum',
+    shortTitle: 'Keys & PQC',
+    eyebrow: 'PKI · X.509 · SSH · quantum-safe',
+    icon: 'key',
+    accent: 'cyan',
+    project: COMPANION_PROJECTS.keys,
+    summary: 'Go deep on SSH keys, TLS certificates and post-quantum migration: key generation and formats, X.509 and PKI, TLS/SSH handshakes, HSM/agent custody, rotation, revocation and hybrid PQC — for advanced administrators.',
+    description: 'A simulation-only deep dive for administrators who already run SSH and TLS. It explains what the bytes are, how keys are created and used, how chains and signatures validate, where private keys live, and what actually changes when you add ML-KEM, ML-DSA or hybrid SSH/TLS key exchange.',
+    outcomes: [
+      'Explain RSA, ECDSA, EdDSA, X25519 and their security levels',
+      'Read PEM/DER/ASN.1, OpenSSH and X.509 structures byte by byte',
+      'Trace SSH and TLS handshakes and the exact signature at each step',
+      'Create keys, CSRs, certificates and chains with OpenSSL',
+      'Design SSH CA and PKI lifecycle, rotation and revocation',
+      'Operate keys in HSMs, TPMs, FIDO2 and ssh-agent',
+      'Explain harvest-now-decrypt-later and the PQC migration boundary',
+      'Deploy and verify hybrid post-quantum TLS and SSH',
+    ],
+    path: [
+      'keys-01-crypto-model',
+      'keys-02-asymmetric-math',
+      'keys-03-key-lifecycle',
+      'keys-04-encodings-formats',
+      'keys-05-openssh-key-anatomy',
+      'keys-06-ssh-auth-in-depth',
+      'keys-07-ssh-ca',
+      'keys-08-x509-anatomy',
+      'keys-09-tls-handshake',
+      'keys-10-pki-operations',
+      'keys-11-certificate-creation',
+      'keys-12-key-algorithms',
+      'keys-13-hardware-keys',
+      'keys-14-quantum-threat',
+      'keys-15-pqc-algorithms',
+      'keys-16-pq-tls',
+      'keys-17-pq-ssh',
+      'keys-18-pq-certificates',
+      'keys-19-rotation-revocation',
+      'keys-20-monitoring-inventory',
+      'keys-21-hardening',
+      'keys-22-troubleshooting',
+      'keys-23-reference',
+    ],
+  },
 };
 
-export const TOPIC_ORDER = ['onegate', 'docker', 'git', 'haproxy', 'esxtop', 'bind', 'ssh', 'revshell', 'pentest'];
+export const TOPIC_ORDER = ['onegate', 'docker', 'git', 'haproxy', 'esxtop', 'bind', 'ssh', 'revshell', 'pentest', 'keys'];
 
 export const CATEGORIES = {
   foundation: { label: 'Foundations', blurb: 'The primitives, with no browser in the way.' },
@@ -1330,6 +1564,11 @@ export const CATEGORIES = {
   'pentest-web': { label: 'Web & API', blurb: 'HTTP, auth, injection, API, GraphQL and business logic.' },
   'pentest-identity': { label: 'Identity & cloud', blurb: 'OAuth, OIDC, JWT, Entra ID, M365 and Azure.' },
   'pentest-ops': { label: 'Exploitation & reporting', blurb: 'Privilege escalation, pivoting, evidence and retest.' },
+  'keys-foundations': { label: 'Key foundations', blurb: 'Crypto model, asymmetric math and key lifecycle.' },
+  'keys-ssh': { label: 'Keys & SSH', blurb: 'Formats, OpenSSH anatomy, authentication and SSH CA.' },
+  'keys-tls': { label: 'Certificates & TLS', blurb: 'X.509, handshakes, PKI and certificate creation.' },
+  'keys-pq': { label: 'Post-quantum', blurb: 'Quantum threat, ML-KEM/ML-DSA, hybrid TLS and SSH.' },
+  'keys-ops': { label: 'Key operations', blurb: 'HSM/agent, rotation, inventory, hardening and troubleshooting.' },
 };
 
 export const LEARNING_PATH = TOPICS.onegate.path;

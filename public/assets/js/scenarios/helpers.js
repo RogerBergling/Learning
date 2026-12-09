@@ -96,6 +96,19 @@ export const ITEM = {
   api: (o = {}) => ({ id: 'api', kind: 'api', name: 'API endpoint', meta: 'method · path · auth', ...o }),
   graphql: (o = {}) => ({ id: 'graphql', kind: 'graphql', name: 'GraphQL operation', meta: 'query · mutation · schema', ...o }),
   pentestreport: (o = {}) => ({ id: 'report', kind: 'pentestreport', name: 'Pentest report', meta: 'scope · findings · retest', ...o }),
+  privatekey: (o = {}) => ({ id: 'priv', kind: 'privatekey', name: 'Private key', meta: 'never export · encrypt at rest', secret: true, ...o }),
+  publickey: (o = {}) => ({ id: 'pub', kind: 'publickey', name: 'Public key', meta: 'shareable · fingerprint', ...o }),
+  csr: (o = {}) => ({ id: 'csr', kind: 'csr', name: 'CSR', meta: 'subject · SAN · signature', ...o }),
+  x509: (o = {}) => ({ id: 'x509', kind: 'x509', name: 'X.509 certificate', meta: 'subject · SAN · extensions', ...o }),
+  chain: (o = {}) => ({ id: 'chain', kind: 'chain', name: 'Certificate chain', meta: 'leaf · intermediate · root', ...o }),
+  tlshello: (o = {}) => ({ id: 'hello', kind: 'tlshello', name: 'ClientHello', meta: 'SNI · ALPN · groups', ...o }),
+  tlssession: (o = {}) => ({ id: 'tls', kind: 'tlssession', name: 'TLS session', meta: 'version · cipher · group', ...o }),
+  kem: (o = {}) => ({ id: 'kem', kind: 'kem', name: 'Key exchange', meta: 'KEM · shared secret', ...o }),
+  pqsig: (o = {}) => ({ id: 'pqsig', kind: 'pqsig', name: 'PQ signature', meta: 'ML-DSA · SLH-DSA', ...o }),
+  hsm: (o = {}) => ({ id: 'hsm', kind: 'hsm', name: 'HSM / key store', meta: 'non-exportable · PKCS#11', ...o }),
+  cryptopolicy: (o = {}) => ({ id: 'policy', kind: 'cryptopolicy', name: 'Crypto policy', meta: 'versions · algorithms · PQC', ...o }),
+  ctlog: (o = {}) => ({ id: 'ct', kind: 'ctlog', name: 'CT log entry', meta: 'SCT · inclusion', ...o }),
+  ocsp: (o = {}) => ({ id: 'ocsp', kind: 'ocsp', name: 'Revocation status', meta: 'OCSP · CRL · KRL', ...o }),
 };
 
 /** Config checklist block. */

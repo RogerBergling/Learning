@@ -145,6 +145,19 @@ export const KINDS = {
   api: { label: 'API endpoint / schema',           chip: 'API',      cls: 'k-request' },
   graphql: { label: 'GraphQL schema / operation',  chip: 'GraphQL',  cls: 'k-config' },
   pentestreport: { label: 'Pentest report',        chip: 'report',   cls: 'k-report' },
+  privatekey: { label: 'Private key',              chip: 'private',  cls: 'k-rt' },
+  publickey: { label: 'Public key',                chip: 'public',   cls: 'k-jwk' },
+  csr: { label: 'Certificate signing request',     chip: 'CSR',      cls: 'k-config' },
+  x509: { label: 'X.509 certificate',              chip: 'X.509',    cls: 'k-cert' },
+  chain: { label: 'Certificate chain',             chip: 'chain',    cls: 'k-layers' },
+  tlshello: { label: 'TLS ClientHello',            chip: 'ClientHello', cls: 'k-request' },
+  tlssession: { label: 'TLS session',              chip: 'TLS',      cls: 'k-session' },
+  kem: { label: 'KEM / key exchange',              chip: 'KEM',      cls: 'k-network' },
+  pqsig: { label: 'Post-quantum signature',        chip: 'ML-DSA',   cls: 'k-jwt' },
+  hsm: { label: 'HSM / secure store',              chip: 'HSM',      cls: 'k-database' },
+  cryptopolicy: { label: 'Cryptographic policy',   chip: 'policy',   cls: 'k-config' },
+  ctlog: { label: 'Certificate Transparency log',  chip: 'CT',       cls: 'k-log' },
+  ocsp: { label: 'OCSP / CRL status',              chip: 'revocation', cls: 'k-finding' },
 };
 
 export const STORES = {
@@ -213,6 +226,16 @@ export const STORES = {
   soc: { label: 'SOC & detection',            hint: 'EDR, SIEM, audit logs and response' },
   creds: { label: 'Credentials & tickets',    hint: 'hashes, tickets, tokens and secrets collected' },
   deliverable: { label: 'Findings & report',  hint: 'evidence, CVSS, remediation and retest plan' },
+  keylab: { label: 'Key lab / offline',        hint: 'generation, CSR, backup and destruction' },
+  pki: { label: 'PKI / CA',                    hint: 'roots, intermediates, templates and issuance' },
+  trust: { label: 'Trust store',               hint: 'root CAs, known_hosts and pinned keys' },
+  endpoint: { label: 'TLS / SSH endpoint',     hint: 'protocol policy, key exchange and certificates' },
+  tls: { label: 'TLS session',                 hint: 'handshake, record keys and negotiated algorithms' },
+  sshkeys: { label: 'SSH keys & agent',        hint: 'private/public keys, agent and certificates' },
+  scanner: { label: 'Scanner & inventory',     hint: 'key-scanner, expiry, grades and findings' },
+  monitor: { label: 'Logs & alerts',           hint: 'CT, OCSP, handshake and configuration drift' },
+  hsm: { label: 'HSM / secure store',           hint: 'non-exportable keys, PKCS#11 and attestation' },
+  cryptopolicy: { label: 'Crypto policy',       hint: 'TLS/SSH versions, algorithms and PQC groups' },
 };
 
 /** Turn a scenario token definition into a concrete, displayable token. */
@@ -476,6 +499,45 @@ export function materialize(item, ctx = {}) {
       break;
     case 'pentestreport':
       out.value = item.value || 'Pentest report — Example AB\nscope · methodology · findings · evidence · remediation · retest';
+      break;
+    case 'privatekey':
+      out.value = item.value || '[private key material omitted — never displayed or copied]';
+      break;
+    case 'publickey':
+      out.value = item.value || 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... lab@example.com';
+      break;
+    case 'csr':
+      out.value = item.value || '-----BEGIN CERTIFICATE REQUEST-----\n...CSR bytes...\n-----END CERTIFICATE REQUEST-----';
+      break;
+    case 'x509':
+      out.value = item.value || 'X.509 leaf: CN=app.example.com\nSAN=DNS:app.example.com\nissuer=Example Intermediate CA\nvalid 90 days';
+      break;
+    case 'chain':
+      out.value = item.value || 'leaf -> Example Intermediate CA -> Example Root CA\npath length 1 · key usage · EKU serverAuth';
+      break;
+    case 'tlshello':
+      out.value = item.value || 'TLS 1.3 ClientHello\nSNI=app.example.com · ALPN=h2,http/1.1\ngroups=X25519MLKEM768,X25519,P-256';
+      break;
+    case 'tlssession':
+      out.value = item.value || 'TLS 1.3 · TLS_AES_256_GCM_SHA384\nkey exchange=X25519MLKEM768\ncertificate signature=ECDSA P-256';
+      break;
+    case 'kem':
+      out.value = item.value || 'hybrid KEM: X25519 + ML-KEM-768\nshared secret -> HKDF -> traffic keys';
+      break;
+    case 'pqsig':
+      out.value = item.value || 'ML-DSA-65 signature (simulated)\npublic key 1952 bytes · signature 3309 bytes';
+      break;
+    case 'hsm':
+      out.value = item.value || 'PKCS#11 token: lab-hsm\nkey: non-exportable · sign only\nmechanism: CKM_ECDSA';
+      break;
+    case 'cryptopolicy':
+      out.value = item.value || 'TLS 1.3 + TLS 1.2\nhybrid groups first\nno TLS 1.0/1.1 · no RSA key exchange';
+      break;
+    case 'ctlog':
+      out.value = item.value || 'CT log: example-ct-2026\nSCT count 2 · leaf included\nmonitor for unexpected issuance';
+      break;
+    case 'ocsp':
+      out.value = item.value || 'OCSP: good\nCRL: not revoked\nKRL: serial 4211 not listed';
       break;
     default:
       out.value = String(item.value ?? pseudo(seed, 32));

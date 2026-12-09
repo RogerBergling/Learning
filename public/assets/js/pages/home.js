@@ -34,7 +34,7 @@ function topicCard(topic) {
 export function renderHome(view) {
   const summary = progressSummary(DOCS.length);
   const quiz = summary.quiz;
-  const featured = ['bff-login', 'docker-run', 'git-first-push', 'haproxy-https-request', 'esxtop-batch-capture', 'bind-recursive-query', 'ssh-first-connection', 'ssh-reverse-tunnel', 'revshell-reverse-callback', 'revshell-detect-respond', 'pentest-engagement-scope', 'pentest-ad-enum', 'pentest-api-bola']
+  const featured = ['bff-login', 'docker-run', 'git-first-push', 'haproxy-https-request', 'esxtop-batch-capture', 'bind-recursive-query', 'ssh-first-connection', 'ssh-reverse-tunnel', 'revshell-reverse-callback', 'revshell-detect-respond', 'pentest-engagement-scope', 'pentest-ad-enum', 'pentest-api-bola', 'keys-entropy-keygen', 'keys-ssh-auth', 'keys-x509-chain', 'keys-tls-pq', 'keys-ssh-pq']
     .map(scenarioById)
     .filter(Boolean);
 
@@ -80,7 +80,7 @@ export function renderHome(view) {
     <section class="section-head">
       <div>
         <h2>Choose your track</h2>
-        <p>Nine independent curricula. Each one has chapters, simulations, a glossary and production checklists.</p>
+        <p>Ten independent curricula. Each one has chapters, simulations, a glossary and production checklists.</p>
       </div>
     </section>
     <div class="topic-grid">

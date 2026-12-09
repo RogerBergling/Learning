@@ -43,6 +43,12 @@ import {
   pentestCloudApiSurface, pentestLinuxPrivesc, pentestWindowsPrivesc,
   pentestReportRetest,
 } from './pentest.js';
+import {
+  keysEntropyKeygen, keysSshAuth, keysSshCertificates, keysX509Chain,
+  keysCsrIssuance, keysTlsHandshake, keysTlsPq, keysSshPq, keysPqMigration,
+  keysRotationRevocation, keysHsmAgent, keysAcme, keysExpiryOutage,
+  keysHardeningScan, keysPqCertificates,
+} from './keys.js';
 
 const FLOW = {
   'client-credentials': 'Service → token endpoint → API',
@@ -142,6 +148,21 @@ const FLOW = {
   'pentest-linux-privesc': 'Foothold → enum → sudo/SUID → root canary',
   'pentest-windows-privesc': 'User → service/ACL → local admin → telemetry',
   'pentest-report-retest': 'Findings → report → retest → lifecycle',
+  'keys-entropy-keygen': 'Entropy → key pair → formats/fingerprint → inventory',
+  'keys-ssh-auth': 'Client → KEX/host key → userauth signature → session',
+  'keys-ssh-certificates': 'CA → user certificate → principal → KRL',
+  'keys-x509-chain': 'Root → intermediate → leaf → path validation',
+  'keys-csr-issuance': 'Key → CSR → CA → certificate → live verification',
+  'keys-tls-handshake': 'ClientHello → key share → certificate → Finished → data',
+  'keys-tls-pq': 'ClientHello → hybrid KEM → classical certificate → verify',
+  'keys-ssh-pq': 'KEXINIT → hybrid KEX → classical host key → session',
+  'keys-pq-migration': 'Inventory → hybrid KEX → PQ certificate pilot → metrics',
+  'keys-rotation-revocation': 'Alert → revoke → reissue → deploy → verify',
+  'keys-hsm-agent': 'HSM → PKCS#11 sign → signature → audit',
+  'keys-acme': 'Order → challenge → issuance → deploy → monitor',
+  'keys-expiry-outage': 'Alert → diagnose → reissue → deploy → postmortem',
+  'keys-hardening-scan': 'Scan → findings → policy → reload → rescan',
+  'keys-pq-certificates': 'ML-DSA pilot → dual chain → trust anchor → status',
 };
 
 const ALL = [
@@ -242,6 +263,21 @@ const ALL = [
   pentestLinuxPrivesc,
   pentestWindowsPrivesc,
   pentestReportRetest,
+  keysEntropyKeygen,
+  keysSshAuth,
+  keysSshCertificates,
+  keysX509Chain,
+  keysCsrIssuance,
+  keysTlsHandshake,
+  keysTlsPq,
+  keysSshPq,
+  keysPqMigration,
+  keysRotationRevocation,
+  keysHsmAgent,
+  keysAcme,
+  keysExpiryOutage,
+  keysHardeningScan,
+  keysPqCertificates,
 ];
 
 const FEATURED = new Set([
@@ -254,6 +290,7 @@ const FEATURED = new Set([
   'revshell-reverse-callback', 'revshell-tty-upgrade', 'revshell-detect-respond',
   'pentest-engagement-scope', 'pentest-ad-enum', 'pentest-api-bola', 'pentest-graphql',
   'pentest-cloud-tenant', 'pentest-report-retest',
+  'keys-entropy-keygen', 'keys-ssh-auth', 'keys-x509-chain', 'keys-tls-pq', 'keys-ssh-pq',
 ]);
 
 export const SCENARIOS = ALL.map((s, i) => {

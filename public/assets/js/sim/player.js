@@ -68,6 +68,8 @@ const STORE_ICONS = {
   engagement: 'book', recon: 'eye', edge: 'proxy', estate: 'layers', app: 'browser',
   api: 'layers', identity: 'key', ad: 'server', cloud: 'cloud', soc: 'shield',
   creds: 'key', deliverable: 'book',
+  keylab: 'key', pki: 'key', trust: 'lock', endpoint: 'server', tls: 'lock',
+  sshkeys: 'key', scanner: 'eye', monitor: 'eye', hsm: 'lock', cryptopolicy: 'shield',
 };
 
 const STORE_ORDER = [
@@ -81,6 +83,7 @@ const STORE_ORDER = [
   'operator', 'relay', 'egress', 'target', 'defender', 'evidence', 'shellsession',
   'engagement', 'recon', 'edge', 'estate', 'app', 'api', 'identity', 'ad', 'cloud',
   'soc', 'creds', 'deliverable',
+  'keylab', 'pki', 'trust', 'endpoint', 'tls', 'sshkeys', 'scanner', 'monitor', 'hsm', 'cryptopolicy',
   'frontend', 'backend', 'idp', 'sp', 'attr',
 ];
 
@@ -1027,6 +1030,19 @@ function explainKind(kind) {
     api: 'An API endpoint is a contract: method, path, parameters, auth and response. Test the authorization on the object and function, not only the route.',
     graphql: 'A GraphQL operation is a query, mutation or subscription against a schema. Authorization is enforced per resolver and field, not only at the endpoint.',
     pentestreport: 'A report is a reproducible technical record and an executive decision aid. It needs scope, method, evidence, impact, remediation and retest criteria.',
+    privatekey: 'A private key is the secret used to sign or decrypt. It must never be exported unnecessarily, logged or shared. Hardware-backed keys can make it non-exportable.',
+    publickey: 'A public key is shareable. Its fingerprint is a comparison value, not a secret. A certificate binds a public key to names and constraints through a CA signature.',
+    csr: 'A CSR contains the public key, subject/SAN and a self-signature proving possession of the private key. A CA validates it and issues a certificate; the private key never goes to the CA.',
+    x509: 'An X.509 certificate is a signed statement about a public key: names, usages, validity and issuer. Validation is a chain, name, usage, time and policy decision.',
+    chain: 'A chain is leaf → intermediate(s) → trusted root. The server should send the intermediates, not the root. Clients validate signatures, names, usages and validity.',
+    tlshello: 'A ClientHello advertises protocol versions, cipher suites, key shares, SNI and ALPN. The server chooses and the handshake authenticates the server certificate.',
+    tlssession: 'A TLS session has separate handshake and record keys. The certificate authenticates the server; the key exchange protects the session; AEAD protects the records.',
+    kem: 'A KEM establishes a shared secret. Hybrid KEMs combine a classical group with ML-KEM so traffic remains protected if either component holds.',
+    pqsig: 'A post-quantum signature authenticates data with ML-DSA, SLH-DSA or Falcon. It is a separate migration from post-quantum key exchange.',
+    hsm: 'An HSM keeps private keys non-exportable and performs signing inside the boundary. The API and audit trail are part of the key lifecycle.',
+    cryptopolicy: 'A crypto policy is an allow-list of protocol versions, KEX, ciphers, MACs, keys and certificate profiles. It is only effective when deployed and verified.',
+    ctlog: 'Certificate Transparency logs make certificate issuance publicly auditable. Monitor for unexpected names, CAs and issuance patterns.',
+    ocsp: 'OCSP, CRLs and KRLs communicate revocation. A status is only useful if the verifier checks it and the response is fresh.',
   };
   return map[kind] || 'Simulated credential.';
 }
@@ -1097,6 +1113,18 @@ function channelRule(step, topic = 'onegate') {
       report: 'This is evidence and analysis. Record the request, response, account, timestamp, scope and reproducible steps. A finding without a precondition and a cleanup note is not ready for a report.',
       host: 'This is host, directory or cloud control-plane behavior. Check the identity, role, object ACL, tenant boundary, logging and the difference between read, write and admin actions.',
       guest: 'This is the user or process context on the target. Check the account, token, privileges, parent process and what the action actually changed.',
+    };
+    return rules[ch] || rules.front;
+  }
+  if (topic === 'keys') {
+    const rules = {
+      cli: 'You are on the administration host. Record the exact OpenSSL/OpenSSH version, command, input file and output. A successful command is not proof that the endpoint serves the intended key.',
+      network: 'This is a handshake or key-exchange path. Check the protocol version, SNI/ALPN, offered and negotiated groups, certificate/host-key exchange, and whether the client trusts the result.',
+      front: 'This is the client-facing handshake input: ClientHello, SSH version/KEXINIT or an authentication request. Advertised algorithms are not necessarily accepted algorithms.',
+      back: 'This is the server’s proof: certificate chain, host-key signature, CertificateVerify or Finished. Verify the signature and the identity, not just the presence of a certificate.',
+      internal: 'This happens inside the CA, HSM, agent or crypto library: key generation, signing, path validation or record protection. The private key should not leave its boundary.',
+      report: 'This is inventory, scanning or monitoring evidence. Record the endpoint, observed algorithms, certificate/key identity, timestamp and the exact limitation of the scan.',
+      host: 'This is endpoint or trust-store policy. Check the effective configuration, trust anchors, expiry, revocation and whether the running service was reloaded.',
     };
     return rules[ch] || rules.front;
   }
@@ -1327,6 +1355,46 @@ function channelChecks(step, topic = 'onegate') {
         'Confirm the user context and privileges inherited from the parent process.',
         'Prefer non-destructive proof; preserve volatile evidence before cleanup.',
         'Report the exact host, process, account and credential source.',
+      ],
+    };
+    return rules[ch] || rules.front;
+  }
+  if (topic === 'keys') {
+    const rules = {
+      cli: [
+        'Check the exact OpenSSL/OpenSSH version and command; flags and defaults change between releases.',
+        'Never paste a private key or PKCS#12 into a website, chat or ticket. Use a local command or HSM.',
+        'Verify the output with a fingerprint, chain validation or a live handshake, not only the exit code.',
+      ],
+      network: [
+        'Confirm the endpoint and SNI/host key you intend to test; a shared IP can serve different certificates.',
+        'Compare offered versus negotiated algorithms; the server may ignore the client’s preference.',
+        'Capture the handshake with `openssl s_client`/`ssh -vvv` and read the first failure.',
+      ],
+      front: [
+        'Read ClientHello/KEXINIT: versions, groups, ciphers, SNI/ALPN or SSH banner.',
+        'For SSH, separate banner/KEX from user authentication and host-key verification.',
+        'Do not treat a proposed algorithm as accepted until the handshake proves it.',
+      ],
+      back: [
+        'Validate the certificate chain, hostname/SAN, usage, validity and revocation.',
+        'For SSH, verify the host-key fingerprint or host certificate against a trusted source.',
+        'A valid signature for the wrong identity or audience is still a failure.',
+      ],
+      internal: [
+        'Confirm where the private key lives and whether it is exportable.',
+        'Check the CA/template/policy and the audit trail for every signature.',
+        'A crypto operation without a recorded key identity is not reproducible evidence.',
+      ],
+      report: [
+        'Record endpoint, timestamp, protocol, negotiated algorithms, certificate/host-key identity and scan limits.',
+        'A grade is a heuristic, not an audit certification; verify each finding manually.',
+        'Track expiry and algorithm drift over time, not just a one-off scan.',
+      ],
+      host: [
+        'Validate the effective configuration: `haproxy -c`, `sshd -T`, `nginx -t`, `openssl` verification.',
+        'Check the trust store and the chain the server actually sends.',
+        'Reload and retest; a config change that was not loaded is not a fix.',
       ],
     };
     return rules[ch] || rules.front;

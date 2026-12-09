@@ -135,6 +135,10 @@ def main() -> int:
         check(status == 200, "Pentest chapter returns 200", str(status))
         check(b"# Ethics, authorisation and rules of engagement" in body, "Pentest chapter has its heading")
 
+        status, headers, body = fetch(f"{base}/docs/keys-21-hardening.md")
+        check(status == 200, "Keys chapter returns 200", str(status))
+        check(b"# Hardening TLS and SSH" in body, "Keys chapter has its heading")
+
         status, headers, body = fetch(f"{base}/theme.js")
         check(status == 200, "theme.js returns 200", str(status))
         check(b"window.__APP_THEME__" in body, "theme.js exposes window.__APP_THEME__")
@@ -166,6 +170,10 @@ def main() -> int:
         status, _, body = fetch(f"{base}/sim/pentest-api-bola")
         check(status == 200, "SPA fallback serves the pentest simulation", str(status))
         check(b"<main id=\"view\"" in body, "pentest simulation serves index.html")
+
+        status, _, body = fetch(f"{base}/sim/keys-tls-pq")
+        check(status == 200, "SPA fallback serves the keys/PQC simulation", str(status))
+        check(b"<main id=\"view\"" in body, "keys/PQC simulation serves index.html")
 
         for path in ("/learners", "/admin", "/server", "/.git/config"):
             status, _, body = fetch(f"{base}{path}")

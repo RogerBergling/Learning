@@ -47,6 +47,11 @@ const DOCS_FOR = {
   'pentest-web': ['pentest-10-web-foundations', 'pentest-11-web-recon', 'pentest-12-auth-access-control', 'pentest-13-injection', 'pentest-14-file-upload-ssrf', 'pentest-15-api-foundations', 'pentest-16-api-fuzzing', 'pentest-17-graphql'],
   'pentest-identity': ['pentest-18-oauth-oidc', 'pentest-19-jwt', 'pentest-20-cloud-identity', 'pentest-21-cloud-api-surface'],
   'pentest-ops': ['pentest-22-linux-privesc', 'pentest-23-windows-privesc', 'pentest-24-pivoting-opsec', 'pentest-25-reporting-retest'],
+  'keys-foundations': ['keys-01-crypto-model', 'keys-02-asymmetric-math', 'keys-03-key-lifecycle'],
+  'keys-ssh': ['keys-04-encodings-formats', 'keys-05-openssh-key-anatomy', 'keys-06-ssh-auth-in-depth', 'keys-07-ssh-ca'],
+  'keys-tls': ['keys-08-x509-anatomy', 'keys-09-tls-handshake', 'keys-10-pki-operations', 'keys-11-certificate-creation', 'keys-12-key-algorithms'],
+  'keys-pq': ['keys-14-quantum-threat', 'keys-15-pqc-algorithms', 'keys-16-pq-tls', 'keys-17-pq-ssh', 'keys-18-pq-certificates'],
+  'keys-ops': ['keys-13-hardware-keys', 'keys-19-rotation-revocation', 'keys-20-monitoring-inventory', 'keys-21-hardening', 'keys-22-troubleshooting'],
 };
 
 const DOC_TITLES = {
@@ -145,6 +150,30 @@ const DOC_TITLES = {
   'pentest-25-reporting-retest': 'Reporting and retest',
   'pentest-26-expert-path': 'Expert path',
   'pentest-27-reference': 'Pentest reference',
+  'keys-01-crypto-model': 'Cryptographic model',
+  'keys-02-asymmetric-math': 'Asymmetric cryptography',
+  'keys-03-key-lifecycle': 'Key lifecycle',
+  'keys-04-encodings-formats': 'Encodings and formats',
+  'keys-05-openssh-key-anatomy': 'OpenSSH key anatomy',
+  'keys-06-ssh-auth-in-depth': 'SSH authentication',
+  'keys-07-ssh-ca': 'SSH certificates at scale',
+  'keys-08-x509-anatomy': 'X.509 anatomy',
+  'keys-09-tls-handshake': 'TLS handshake',
+  'keys-10-pki-operations': 'PKI operations',
+  'keys-11-certificate-creation': 'Creating certificates',
+  'keys-12-key-algorithms': 'Algorithm selection',
+  'keys-13-hardware-keys': 'HSM, TPM, FIDO2 and agents',
+  'keys-14-quantum-threat': 'The quantum threat',
+  'keys-15-pqc-algorithms': 'Post-quantum algorithms',
+  'keys-16-pq-tls': 'Post-quantum TLS',
+  'keys-17-pq-ssh': 'Post-quantum SSH',
+  'keys-18-pq-certificates': 'Post-quantum certificates',
+  'keys-19-rotation-revocation': 'Rotation and revocation',
+  'keys-20-monitoring-inventory': 'Inventory and monitoring',
+  'keys-21-hardening': 'Hardening TLS and SSH',
+  'keys-22-troubleshooting': 'Troubleshooting keys and handshakes',
+  'keys-23-reference': 'Key, certificate and PQC reference',
+  'keys-glossary': 'Keys and PQC glossary',
 };
 
 export async function renderScenarioPage(view, id) {

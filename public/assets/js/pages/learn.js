@@ -116,6 +116,30 @@ const RELATED = {
   'pentest-26-expert-path': ['pentest-report-retest', 'pentest-engagement-scope'],
   'pentest-27-reference': ['pentest-recon-osint', 'pentest-ad-enum', 'pentest-api-bola', 'pentest-graphql', 'pentest-cloud-tenant'],
   'pentest-glossary': ['pentest-engagement-scope'],
+  'keys-01-crypto-model': ['keys-entropy-keygen', 'keys-rotation-revocation'],
+  'keys-02-asymmetric-math': ['keys-entropy-keygen', 'keys-ssh-auth'],
+  'keys-03-key-lifecycle': ['keys-entropy-keygen', 'keys-rotation-revocation', 'keys-hsm-agent'],
+  'keys-04-encodings-formats': ['keys-csr-issuance', 'keys-entropy-keygen'],
+  'keys-05-openssh-key-anatomy': ['keys-ssh-auth', 'keys-hsm-agent'],
+  'keys-06-ssh-auth-in-depth': ['keys-ssh-auth', 'keys-ssh-pq'],
+  'keys-07-ssh-ca': ['keys-ssh-certificates', 'keys-rotation-revocation'],
+  'keys-08-x509-anatomy': ['keys-x509-chain', 'keys-csr-issuance'],
+  'keys-09-tls-handshake': ['keys-tls-handshake', 'keys-tls-pq'],
+  'keys-10-pki-operations': ['keys-csr-issuance', 'keys-acme', 'keys-x509-chain'],
+  'keys-11-certificate-creation': ['keys-csr-issuance', 'keys-x509-chain'],
+  'keys-12-key-algorithms': ['keys-entropy-keygen', 'keys-pq-migration'],
+  'keys-13-hardware-keys': ['keys-hsm-agent', 'keys-entropy-keygen'],
+  'keys-14-quantum-threat': ['keys-pq-migration', 'keys-tls-pq', 'keys-ssh-pq'],
+  'keys-15-pqc-algorithms': ['keys-tls-pq', 'keys-ssh-pq', 'keys-pq-certificates'],
+  'keys-16-pq-tls': ['keys-tls-pq', 'keys-pq-migration'],
+  'keys-17-pq-ssh': ['keys-ssh-pq', 'keys-pq-migration'],
+  'keys-18-pq-certificates': ['keys-pq-certificates', 'keys-pq-migration'],
+  'keys-19-rotation-revocation': ['keys-rotation-revocation', 'keys-expiry-outage'],
+  'keys-20-monitoring-inventory': ['keys-hardening-scan', 'keys-expiry-outage'],
+  'keys-21-hardening': ['keys-hardening-scan', 'keys-expiry-outage'],
+  'keys-22-troubleshooting': ['keys-expiry-outage', 'keys-hardening-scan'],
+  'keys-23-reference': ['keys-entropy-keygen', 'keys-ssh-auth', 'keys-x509-chain', 'keys-tls-handshake', 'keys-tls-pq', 'keys-ssh-pq', 'keys-pq-certificates'],
+  'keys-glossary': ['keys-entropy-keygen', 'keys-ssh-auth', 'keys-x509-chain', 'keys-tls-pq'],
 };
 
 export function renderLearnIndex(view) {
@@ -128,7 +152,7 @@ export function renderLearnIndex(view) {
       <p class="eyebrow">Written track</p>
       <h1>Learn the whole machine</h1>
       <p class="page-lede">
-        ${DOCS.length} chapters across ${TOPIC_ORDER.length} tracks. Start with OneGate federation, Docker on Linux, Git &amp; GHCR, HAProxy, ESXi performance, BIND DNS, SSH, reverse-shell fundamentals or the full pentest path — each track has its own path, but search and progress work across all of them.
+        ${DOCS.length} chapters across ${TOPIC_ORDER.length} tracks. Start with OneGate federation, Docker on Linux, Git &amp; GHCR, HAProxy, ESXi performance, BIND DNS, SSH, reverse-shell fundamentals, the full pentest path or the advanced keys and post-quantum track — each track has its own path, but search and progress work across all of them.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#/learn/01-architecture">${icon('book', 15)} Start with the big picture</a>

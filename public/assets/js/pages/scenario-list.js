@@ -46,7 +46,7 @@ export function renderScenarioList(view) {
         </div>
         <label class="search">
           <span class="sr-only">Search simulations</span>
-          <input type="search" placeholder="Search: pentest, SSH, reverse shell, Docker, Git, HAProxy, ESXtop…" data-search autocomplete="off">
+          <input type="search" placeholder="Search: pentest, SSH, certificates, post-quantum, Docker, Git…" data-search autocomplete="off">
         </label>
       </div>
     </div>
@@ -63,7 +63,8 @@ export function renderScenarioList(view) {
     <div class="callout" style="margin-top:2rem">
       <strong>Not sure where to start?</strong> Choose a topic above, then open its track page.
       [OneGate federation](#/topic/onegate), [Docker on Linux](#/topic/docker), [Git &amp; GHCR](#/topic/git),
-      [SSH](#/topic/ssh), [reverse shells](#/topic/revshell) and [pentesting](#/topic/pentest) each have a guided path. The
+      [SSH](#/topic/ssh), [reverse shells](#/topic/revshell), [pentesting](#/topic/pentest) and
+      [keys &amp; post-quantum](#/topic/keys) each have a guided path. The
       [scenario catalog](#/learn/09-scenario-catalog) explains every OneGate flow.
     </div>
   `;

@@ -2,13 +2,13 @@
 
 # Learning Lab
 
-**Project facts (2026-12-03):** version **2.8.0** · browser SPA + Python/Node static server · 5014 static checks, 56 smoke tests · MIT licensed.
+**Project facts (2026-12-09):** version **2.9.0** · browser SPA + Python/Node static server · 6024 static checks, 60 smoke tests · MIT licensed.
 
 [![CI](https://github.com/RogerBergling/Learning/actions/workflows/ci.yml/badge.svg)](https://github.com/RogerBergling/Learning/actions/workflows/ci.yml)
 
-An interactive, offline learning platform for **OneGate federation, Docker on Linux, Git & GHCR, HAProxy, ESXi performance, BIND DNS, SSH, reverse shells and ethical pentesting**. Choose a track, read the chapters, run the animated simulations and verify each flow step by step.
+An interactive, offline learning platform for **OneGate federation, Docker on Linux, Git & GHCR, HAProxy, ESXi performance, BIND DNS, SSH, reverse shells, ethical pentesting and advanced keys, certificates and post-quantum cryptography**. Choose a track, read the chapters, run the animated simulations and verify each flow step by step.
 
-**Nine learning tracks. One hundred and sixteen written chapters. Ninety-seven animated simulations. An 85-question quiz with local progress and site-wide search in the header.** No build step, no runtime dependencies; once the image or files are present, the lab runs offline.
+**Ten learning tracks. One hundred and forty written chapters. One hundred and twelve animated simulations. A 105-question quiz with local progress and site-wide search in the header.** No build step, no runtime dependencies; once the image or files are present, the lab runs offline.
 
 ```text
 Topics → chapters → simulations → live artifact vault → quiz
@@ -85,7 +85,7 @@ Node launchers implement the same `/theme.js` endpoint.
 
 More screenshots: [Git & GHCR track](docs/screenshots/git-topic.png) · [Docker quiz](docs/screenshots/docker-quiz.png).
 
-All screenshots are captured from the running site with simulated data. The screenshot grid predates the SSH, reverse-shell and pentest tracks; those tracks reuse the same design system.
+All screenshots are captured from the running site with simulated data. The screenshot grid predates the SSH, reverse-shell, pentest and keys/PQC tracks; those tracks reuse the same design system.
 
 ---
 
@@ -248,7 +248,7 @@ Local development serves the committed fallback:
 
 ```json
 {
-  "version": "2.8.0",
+  "version": "2.9.0",
   "imageTag": "local",
   "commit": "local",
   "buildDate": null
@@ -276,7 +276,7 @@ For a manual Docker build, stamp it explicitly:
 
 ```bash
 docker build \
-  --build-arg APP_VERSION=2.8.0 \
+  --build-arg APP_VERSION=2.9.0 \
   --build-arg IMAGE_TAG=manual \
   --build-arg GIT_SHA="$(git rev-parse --short HEAD)" \
   --build-arg BUILD_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
@@ -338,22 +338,22 @@ These controls complement the application hardening already present: read-only c
 
 | Page | What it does |
 |---|---|
-| **Topics** (`#/`) | Choose OneGate federation, Docker on Linux, Git & GHCR, HAProxy, ESXtop, BIND & DNS, SSH, reverse shells or pentesting |
+| **Topics** (`#/`) | Choose OneGate federation, Docker on Linux, Git & GHCR, HAProxy, ESXtop, BIND & DNS, SSH, reverse shells, pentesting or keys & PQC |
 | **Search** (`Ctrl/⌘ K`) | Search every chapter section, simulation, learning track, quiz question and site page from the header |
 | **Topic pages** (`#/topic/{id}`) | A guided path, chapter groups, simulations, progress and glossary for one track |
-| **Learn** (`#/learn`) | One hundred and sixteen chapters across nine tracks, full-text search, TOC and completion tracking |
-| **Simulations** (`#/scenarios`) | Filter/search all 97 flows by topic, category, level, tag or keyword |
+| **Learn** (`#/learn`) | One hundred and forty chapters across ten tracks, full-text search, TOC and completion tracking |
+| **Simulations** (`#/scenarios`) | Filter/search all 112 flows by topic, category, level, tag or keyword |
 | **Simulator** (`#/sim/{id}`) | Animated stage, live artifact vault, HTTP/CLI wire view, config and pitfalls |
 | **Compare** (`#/compare`) | JWT vs opaque, the storage matrix and a decision helper (OneGate context only) |
-| **Glossary** (`#/glossary`) | OneGate terms; Docker, Git, HAProxy, ESXtop, BIND, SSH, reverse-shell and pentest tracks have their own glossaries |
-| **Quiz** (`#/quiz`) | An 85-question knowledge check across the tracks, with saved progress |
+| **Glossary** (`#/glossary`) | OneGate terms; Docker, Git, HAProxy, ESXtop, BIND, SSH, reverse-shell, pentest and keys/PQC tracks have their own glossaries |
+| **Quiz** (`#/quiz`) | A 105-question knowledge check across the tracks, with saved progress |
 | **Self-check** (`#/selftest`) | Runtime validation of topics, scenarios, tokens, quizzes and all docs |
 
 The header search opens with `Ctrl+K` (or `⌘K` on macOS) and searches the full Markdown chapter text plus simulations, learning tracks, quiz questions and site pages. The Learn page keeps its own inline chapter search; both use the same Markdown index.
 
 The header navigation is context-aware. In a learning track, **Glossary** and **Quiz** point at that track's glossary and quiz; **Compare** appears only in the OneGate track. Global pages keep the cross-track navigation.
 
-The home-page track boxes and topic pages also include a **Companion project** card for Docker (`docker-mgmt`), Git (`git-create`), HAProxy (`haproxy-gui`), ESXtop (`esxtop-perf`), BIND (`bind-gui`), SSH (`ssh`), reverse shells (`reverse-shell`) and pentesting (`pentest`), with a short explanation of what each tool does and a direct GitHub link. The learning track remains the primary link.
+The home-page track boxes and topic pages also include a **Companion project** card for Docker (`docker-mgmt`), Git (`git-create`), HAProxy (`haproxy-gui`), ESXtop (`esxtop-perf`), BIND (`bind-gui`), SSH (`ssh`), reverse shells (`reverse-shell`), pentesting (`pentest`) and keys/PQC (`key-scanner`), with a short explanation of what each tool does and a direct GitHub link. The learning track remains the primary link.
 
 Every scenario has five tabs:
 
@@ -533,7 +533,27 @@ Keyboard: `Space` play/pause, `←` `→` step, `R` restart. Click any vault chi
 | 96 | Windows privesc | Advanced | 8 | Services, ACLs, tokens, AppLocker, local admin, EDR |
 | 97 | Reporting and retest | Core | 8 | Findings, CVSS, executive report, retest states |
 
-Every scenario is reachable from the Simulations page and from the written chapters. The OneGate catalog with “start here if…” guidance is in [chapter 9](public/docs/09-scenario-catalog.md). The HAProxy track is a learning path only — there is no config editor or active debug console. The ESXtop track is simulation-only: it does not connect to an ESXi host, run esxtop, or change a real VM. The BIND track is simulation-only: it does not bind port 53, run `named`, contact a resolver or change real DNS. All zone data, keys, TSIG secrets and answers are documentation values. The SSH track is simulation-only: it does not contact sshd, load a key, open a tunnel or change a server. The reverse-shell track is simulation-only and defensive: it does not generate or execute a payload, open a listener or contact a target; every address is documentation-only and every example is for an isolated, authorized lab. The pentest track is simulation-only and defensive: it does not scan, exploit, pivot or contact a target. Its scope, hosts, credentials, findings and cloud tenants are fictional, and every technique is framed for written-authorization testing, evidence and remediation.
+### Keys, certificates and post-quantum
+
+| # | Scenario | Level | Steps | Teaches |
+|---|---|---|---|---|
+| 98 | Entropy to keypair | Core | 7 | CSPRNG, RSA/ECDSA/Ed25519, formats, fingerprint, inventory |
+| 99 | SSH authentication | Core | 7 | KEXINIT, host key, publickey challenge, agent signing, known_hosts |
+| 100 | SSH certificates | Advanced | 8 | User CA, principals, critical options, host certs, KRL |
+| 101 | X.509 chain | Advanced | 7 | Root/intermediate/leaf, SAN/KU/EKU, path validation, chain order |
+| 102 | CSR to certificate | Core | 7 | Key generation, CSR, CA issuance, deployment, key/cert match |
+| 103 | TLS handshake | Advanced | 7 | ClientHello, SNI/ALPN, key share, CertificateVerify, Finished |
+| 104 | Hybrid TLS | Advanced | 7 | X25519MLKEM768, HNDL, classical certificate signatures, verification |
+| 105 | Hybrid SSH | Advanced | 7 | sntrup761x25519, mlkem768x25519, host-key separation |
+| 106 | PQC migration | Advanced | 8 | Inventory, HNDL priority, hybrid rollout, PQ certificate pilot, metrics |
+| 107 | Rotation and revocation | Advanced | 7 | Revoke, reissue, deploy, verify, KRL/CRL/OCSP, closure |
+| 108 | HSM and agent | Advanced | 7 | Non-exportable keys, PKCS#11, ssh-agent, audit, recovery |
+| 109 | ACME automation | Core | 7 | Order, challenge, issuance, deploy, live verification |
+| 110 | Certificate expiry outage | Core | 7 | Diagnose, reissue, deploy, rollback, postmortem |
+| 111 | Hardening and scan | Advanced | 6 | key-scanner findings, policy, reload, rescan, evidence |
+| 112 | Post-quantum certificates | Advanced | 6 | ML-DSA pilot, dual chain, trust anchors, residual gap |
+
+Every scenario is reachable from the Simulations page and from the written chapters. The OneGate catalog with “start here if…” guidance is in [chapter 9](public/docs/09-scenario-catalog.md). The HAProxy track is a learning path only — there is no config editor or active debug console. The ESXtop track is simulation-only: it does not connect to an ESXi host, run esxtop, or change a real VM. The BIND track is simulation-only: it does not bind port 53, run `named`, contact a resolver or change real DNS. All zone data, keys, TSIG secrets and answers are documentation values. The SSH track is simulation-only: it does not contact sshd, load a key, open a tunnel or change a server. The reverse-shell track is simulation-only and defensive: it does not generate or execute a payload, open a listener or contact a target; every address is documentation-only and every example is for an isolated, authorized lab. The pentest track is simulation-only and defensive: it does not scan, exploit, pivot or contact a target. Its scope, hosts, credentials, findings and cloud tenants are fictional, and every technique is framed for written-authorization testing, evidence and remediation. The keys/PQC track is simulation-only: it does not generate real keys, issue certificates, contact a CA, load an HSM or scan an endpoint; every key, fingerprint, certificate and handshake is documentation data.
 
 ---
 
@@ -783,6 +803,37 @@ Primary sources: [RFC 9293 — TCP](https://www.rfc-editor.org/rfc/rfc9293) · [
 
 Primary sources: [PTES](http://www.pentest-standard.org/) · [OWASP WSTG](https://owasp.org/www-project-web-security-testing-guide/) · [OWASP API Security Top 10 2023](https://owasp.org/API-Security/editions/2023/en/0x00-header/) · [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) · [NIST SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final) · [NIST SP 800-61](https://csrc.nist.gov/pubs/sp/800/61/r2/final) · [MITRE ATT&CK](https://attack.mitre.org/) · [CVSS 4.0](https://www.first.org/cvss/v4-0/) · [Black Hat GraphQL](https://nostarch.com/black-hat-graphql) · [Cloud Native Data Security with OAuth](https://www.oreilly.com/library/view/cloud-native-data/9781098164881/).
 
+### Keys, certificates and post-quantum track
+
+| Chapter | What it covers |
+|---|---|
+| [Cryptographic model](public/docs/keys-01-crypto-model.md) | Guarantees, threat modelling, entropy, CSPRNGs, security levels, AEAD, KDFs, side channels |
+| [Asymmetric cryptography](public/docs/keys-02-asymmetric-math.md) | RSA, finite-field DH, ECDSA, EdDSA, X25519, signatures versus key agreement |
+| [Key lifecycle](public/docs/keys-03-key-lifecycle.md) | Generation, storage, activation, rotation, revocation, backup, destruction, inventory |
+| [Encodings and formats](public/docs/keys-04-encodings-formats.md) | PEM/DER/ASN.1, PKCS#1/#7/#8/#10/#12, SEC1, SPKI, OpenSSH, JWK, conversions |
+| [OpenSSH key anatomy](public/docs/keys-05-openssh-key-anatomy.md) | Private container, bcrypt KDF, agent protocol, FIDO2, fingerprints |
+| [SSH authentication](public/docs/keys-06-ssh-auth-in-depth.md) | Version exchange, KEXINIT, host-key signature, publickey auth, certificates, rekeying |
+| [SSH certificates at scale](public/docs/keys-07-ssh-ca.md) | User/host CAs, principals, critical options, KRL, signing services |
+| [X.509 anatomy](public/docs/keys-08-x509-anatomy.md) | TBSCertificate, SAN, KU/EKU, constraints, path validation, CT, revocation |
+| [TLS handshake](public/docs/keys-09-tls-handshake.md) | TLS 1.3/1.2 flows, key schedule, CertificateVerify, Finished, PSK/0-RTT, records |
+| [PKI operations](public/docs/keys-10-pki-operations.md) | Roots, intermediates, cross-signing, ACME, CT, OCSP, CRLs, lifetime schedule |
+| [Creating certificates](public/docs/keys-11-certificate-creation.md) | OpenSSL key/CSR/CA/leaf/chain creation, HAProxy/nginx deployment, live verification |
+| [Algorithm selection](public/docs/keys-12-key-algorithms.md) | RSA, ECDSA, EdDSA, X25519, signature schemes, performance, side channels, agility |
+| [HSM, TPM, FIDO2 and agents](public/docs/keys-13-hardware-keys.md) | Non-exportable keys, PKCS#11, attestation, agent sockets, recovery |
+| [The quantum threat](public/docs/keys-14-quantum-threat.md) | Shor, Grover, harvest-now-decrypt-later, Mosca, separate KEX/signature migrations |
+| [PQC algorithms](public/docs/keys-15-pqc-algorithms.md) | ML-KEM, ML-DSA, SLH-DSA, Falcon, hybrids, sizes/performance, what each protects |
+| [Post-quantum TLS](public/docs/keys-16-pq-tls.md) | X25519MLKEM768, OpenSSL/HAProxy, client matrix, certificate signature boundary |
+| [Post-quantum SSH](public/docs/keys-17-pq-ssh.md) | sntrup761x25519, mlkem768x25519, OpenSSH versions, host-key limits |
+| [Post-quantum certificates](public/docs/keys-18-pq-certificates.md) | ML-DSA chains, composites, dual chains, trust-anchor migration, client verification |
+| [Rotation and revocation](public/docs/keys-19-rotation-revocation.md) | Overlap, CRL/OCSP/KRL, compromise playbook, revocation testing |
+| [Inventory and monitoring](public/docs/keys-20-monitoring-inventory.md) | Discovery, key-scanner metrics, CT/revocation monitoring, drift, ownership |
+| [Hardening TLS and SSH](public/docs/keys-21-hardening.md) | Protocols, ciphers, KEX, host keys, certificate hygiene, HAProxy/sshd baselines |
+| [Troubleshooting](public/docs/keys-22-troubleshooting.md) | Handshake phases, chain/key mismatch, SNI, SSH errors, PQC negotiation, change control |
+| [Reference](public/docs/keys-23-reference.md) | Formats, algorithm sizes, OpenSSL/OpenSSH commands, policy tables, RFCs/NIST |
+| [Keys and PQC glossary](public/docs/keys-glossary.md) | Every term used in the track, with short operational definitions |
+
+Primary sources: [NIST SP 800-57](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final) · [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/ipd) · [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) · [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) · [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) · [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280) · [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446) · [RFC 4253](https://www.rfc-editor.org/rfc/rfc4253) · [RFC 8555](https://www.rfc-editor.org/rfc/rfc8555) · [OpenSSH post-quantum](https://www.openssh.com/pq.html) · [key-scanner](https://github.com/RogerBergling/key-scanner).
+
 The Markdown is the single source of truth: the site fetches and renders the same files you read on GitHub.
 
 ---
@@ -811,10 +862,10 @@ Learning/
 │   │       ├── ui.js             Icons, toast, helpers
 │   │       ├── version.js        Build metadata + local clock formatting
 │   │       ├── pages/            Home, topic, learn, list, simulator, quiz, compare, selftest
-│   │       ├── scenarios/        97 scenario definitions + helpers
+│   │       ├── scenarios/        112 scenario definitions + helpers
 │   │       └── sim/              Layout geometry + the animation player
 │   ├── version.json              Local fallback; overwritten by Docker build
-│   └── docs/                     One hundred and sixteen Markdown chapters across nine tracks
+│   └── docs/                     One hundred and forty Markdown chapters across ten tracks
 ├── scripts/
 │   ├── verify.py                 Dependency-free static registry/link checks
 │   └── smoke.py                  Starts start.py and checks real HTTP responses
@@ -838,7 +889,7 @@ No bundler, no framework, no runtime dependency. The browser loads ES modules di
 
 ## How the simulation works
 
-- A fixed **1000 × 600** virtual topology per scenario layout (`onegate`, `docker`, `git`, `haproxy`, `esxtop`, `bind`, `ssh`, `revshell`, `pentest`). Nodes are HTML positioned in percentages; wires are SVG paths in the same coordinate space.
+- A fixed **1000 × 600** virtual topology per scenario layout (`onegate`, `docker`, `git`, `haproxy`, `esxtop`, `bind`, `ssh`, `revshell`, `pentest`, `keys`). Nodes are HTML positioned in percentages; wires are SVG paths in the same coordinate space.
 - A scenario is plain data: `{ id, topic, layout, title, category, level, minutes, summary, nodes, nodeLabels, initial, variants, steps, notes, config, pitfalls }`.
 - A step is `{ from, to, badge, detail, channel, http, vault, tags }`.
 - The vault is recomputed from `initial` plus every step's `vault` operations (`add`, `del`, `clearStore`), so it is always consistent with the current step.
@@ -855,7 +906,7 @@ To add a scenario, create a file in `public/assets/js/scenarios/`, export the ob
 - **Smoke test** (`python3 scripts/smoke.py`) starts the real `start.py` launcher on a free port and checks the app shell, ES modules, Markdown, known SPA routes, unknown-path 404s, `HEAD`, the `Server` header and security headers.
 - **Self-check** (`#/selftest`) validates scenario shape, actor IDs, channels, vault operations, token kinds, Markdown rendering and every doc fetch at runtime. It should report 100%.
 - **curl** the routes: `/`, `/assets/js/app.js`, `/docs/01-architecture.md`, `/version.json`, `/sim/bff-login` should be 200; `/.git/config`, `/admin` and `/server` should be 404.
-- Browser check: open `#/`, `#/topic/onegate`, `#/topic/docker`, `#/topic/git`, `#/topic/haproxy`, `#/topic/esxtop`, `#/topic/bind`, `#/topic/ssh`, `#/topic/revshell`, `#/topic/pentest`, `#/learn/haproxy-07-operations-upgrades`, `#/learn/esxtop-08-triage-reporting`, `#/learn/ssh-10-troubleshooting`, `#/learn/revshell-10-troubleshooting`, `#/learn/pentest-25-reporting-retest`, `#/sim/haproxy-https-request`, `#/sim/esxtop-batch-capture`, `#/sim/ssh-first-connection`, `#/sim/ssh-reverse-tunnel`, `#/sim/revshell-reverse-callback`, `#/sim/revshell-detect-respond`, `#/sim/pentest-engagement-scope`, `#/sim/pentest-ad-enum`, `#/sim/pentest-api-bola`, `#/compare`, `#/quiz/haproxy`, `#/quiz/esxtop`, `#/quiz/ssh`, `#/quiz/revshell`, `#/quiz/pentest`, `#/glossary`, `#/selftest`.
+- Browser check: open `#/`, `#/topic/onegate`, `#/topic/docker`, `#/topic/git`, `#/topic/haproxy`, `#/topic/esxtop`, `#/topic/bind`, `#/topic/ssh`, `#/topic/revshell`, `#/topic/pentest`, `#/topic/keys`, `#/learn/haproxy-07-operations-upgrades`, `#/learn/esxtop-08-triage-reporting`, `#/learn/ssh-10-troubleshooting`, `#/learn/revshell-10-troubleshooting`, `#/learn/pentest-25-reporting-retest`, `#/learn/keys-21-hardening`, `#/sim/haproxy-https-request`, `#/sim/esxtop-batch-capture`, `#/sim/ssh-first-connection`, `#/sim/ssh-reverse-tunnel`, `#/sim/revshell-reverse-callback`, `#/sim/revshell-detect-respond`, `#/sim/pentest-engagement-scope`, `#/sim/pentest-ad-enum`, `#/sim/pentest-api-bola`, `#/sim/keys-entropy-keygen`, `#/sim/keys-tls-pq`, `#/sim/keys-ssh-pq`, `#/compare`, `#/quiz/haproxy`, `#/quiz/esxtop`, `#/quiz/ssh`, `#/quiz/revshell`, `#/quiz/pentest`, `#/quiz/keys`, `#/glossary`, `#/selftest`.
 
 Both checks use only the Python standard library and run in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on every push and pull request. The optional Node launcher is syntax-checked and smoke-tested separately.
 
@@ -865,7 +916,7 @@ If a chapter 404s, make sure you are serving `public/` (the launcher does) rathe
 
 ## Notes and disclaimers
 
-- **Everything is simulated.** Tokens, images, commits, container IDs, registry digests, hosts, captures, performance counters, SSH keys, certificates, shells, listeners and network flows are illustrative. There are no third-party requests and no real infrastructure is touched; the app only fetches its own same-origin docs and `version.json`.
+- **Everything is simulated.** Tokens, images, commits, container IDs, registry digests, hosts, captures, performance counters, SSH keys, certificates, handshakes, shells, listeners and network flows are illustrative. There are no third-party requests and no real infrastructure is touched; the app only fetches its own same-origin docs and `version.json`.
 - **Docker, Git and ESXtop examples are teaching paths.** Container names, ports, images, commits, hosts, captures and counter values are deliberately simple. Verify commands against your Docker/Compose, Git and ESXi versions before running them on a real host.
 - **The Git track scope is informed by [`RogerBergling/git-create`](https://github.com/RogerBergling/git-create)**, a safe menu-driven Git/GitHub assistant. This lab teaches the concepts and safety decisions; the tool itself is not required.
 - **Endpoint paths are illustrative.** Examples use `/mg-local/portal/...`, `/bff/login`, `/rp/callback`, `ONEGATE_BFF` and `X-CSRFTOKEN`. The Administration Manual names only `/mg-local/(realm)/bff/logout` and `/mg-local/(realm)/bff/accessToken`; the rest are examples. Real deployments generate their own paths, cookie names and menu labels; confirm them in your environment.
@@ -886,6 +937,9 @@ If a chapter 404s, make sure you are serving `public/` (the launcher does) rathe
 - **The pentest track is simulation-only and defensive.** It does not scan, exploit, pivot, contact a target or change a cloud tenant. Every scope, account, credential, finding, host and token is fictional. The track is built from the local knowledge corpus and the three methodology playbooks in the [Pentest Workbench](https://github.com/RogerBergling/pentest); it is for written-authorization testing, evidence and remediation, not for unauthorised activity.
 - **The pentest track scope is informed by [`RogerBergling/pentest`](https://github.com/RogerBergling/pentest)**, a local-first case-file, methodology and reporting workbench. The workbench never scans or contacts a target; this lab teaches the concepts and simulations.
 - **Pentest track sources.** The track synthesizes the local knowledge corpus — PWK 2.0, WEB-200, Hacking Enterprises 2025, OWASP API Security material, Curity/Nordic APIs OAuth and JWT references, Black Hat GraphQL and the Notes command corpus — together with the Web & API, Network and Microsoft Cloud methodology tracks in the Pentest Workbench. It is a new curriculum, not a reproduction of those works, and reflects their 2020–2025 editions.
+- **The keys/PQC track is simulation-only.** It does not generate real keys, create or sign certificates, contact a CA, load an HSM, run a handshake or scan an endpoint. Every key, fingerprint, certificate, serial, handshake and scan result is documentation data. Validate real deployments with the exact OpenSSL/OpenSSH versions (`openssl version`, `ssh -V`, `sshd -t`, `openssl s_client`, `openssl verify`) and a tested rollback.
+- **The keys/PQC track scope is informed by [`RogerBergling/key-scanner`](https://github.com/RogerBergling/key-scanner)**, an offline-first TLS/SSH future-readiness scanner with hybrid post-quantum checks and remediation guidance. This lab teaches the concepts and simulations; the scanner is not required, and no private key or scan target is imported into the site.
+- **Post-quantum support changes quickly.** Hybrid group names, OpenSSH versions, CA support and the CA/Browser Forum lifetime schedule are stated as of the track’s sources; verify the current standards, library and CA documentation before deployment.
 - Reverse-shell and SSH techniques can be dual-use. The lab presents them for education, defensive engineering and authorized testing. It is not a C2, exploitation framework, evasion suite or persistence tool, and it is not a substitute for a professional penetration test and written authorization.
 - The lab is an unofficial study aid, not affiliated with the vendor. It is not a substitute for the product documentation or a security review.
 - No analytics, no external fonts, no CDN, no cookies. Chapter and quiz progress is stored in this browser's `localStorage` and never leaves the machine.

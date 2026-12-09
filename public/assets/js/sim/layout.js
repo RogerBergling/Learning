@@ -359,6 +359,51 @@ export const PENTEST_SUBNODES = {
   'target.data': { name: 'Data store', sub: 'database · files · secrets', x: 845, y: 370 },
 };
 
+/* ------------------------------------------------------------------- Keys */
+
+export const KEY_NODES = {
+  admin: {
+    name: 'Admin workstation', sub: 'OpenSSL · ssh-keygen · CLI', icon: 'terminal',
+    rect: { x: 100, y: 300, w: 184, h: 112 },
+  },
+  entropy: {
+    name: 'CSPRNG / HSM', sub: 'entropy · key custody', icon: 'key',
+    rect: { x: 100, y: 90, w: 184, h: 100 },
+  },
+  ca: {
+    name: 'CA / signer', sub: 'root · intermediate · SSH CA', icon: 'key',
+    rect: { x: 330, y: 90, w: 190, h: 100 },
+  },
+  agent: {
+    name: 'ssh-agent / PKCS#11', sub: 'sign only · key boundary', icon: 'key',
+    rect: { x: 540, y: 90, w: 170, h: 100 },
+  },
+  client: {
+    name: 'Client', sub: 'browser · SSH · trust store', icon: 'browser',
+    rect: { x: 330, y: 300, w: 190, h: 112 },
+  },
+  scanner: {
+    name: 'Scanner / inventory', sub: 'key-scanner · expiry · grade', icon: 'eye',
+    rect: { x: 100, y: 505, w: 184, h: 92 },
+  },
+  monitor: {
+    name: 'Logs & alerts', sub: 'CT · OCSP · handshake', icon: 'shield',
+    rect: { x: 330, y: 505, w: 190, h: 92 },
+  },
+  evidence: {
+    name: 'Evidence & records', sub: 'inventory · audit · postmortem', icon: 'book',
+    rect: { x: 530, y: 510, w: 180, h: 90 },
+  },
+};
+
+export const KEY_SUBNODES = {
+  'endpoint.config': { name: 'Protocol policy', sub: 'TLS / SSH versions', x: 715, y: 190 },
+  'endpoint.kex': { name: 'Key exchange', sub: 'ECDHE · hybrid KEM', x: 845, y: 190 },
+  'endpoint.cert': { name: 'Certificate / host key', sub: 'X.509 · SSH key', x: 715, y: 290 },
+  'endpoint.trust': { name: 'Trust store', sub: 'root CA · known_hosts', x: 845, y: 290 },
+  'endpoint.data': { name: 'Encrypted session', sub: 'record layer · keys', x: 715, y: 390 },
+};
+
 /* --------------------------------------------------------------- layouts */
 
 const onegateNodes = Object.fromEntries(
@@ -463,6 +508,20 @@ export const LAYOUTS = {
       rect: { x: 780, y: 300, w: 300, h: 340 },
       footer: 'scope · evidence · attack paths · detection',
       subnodes: PENTEST_SUBNODES,
+    }],
+  },
+  keys: {
+    id: 'keys',
+    label: 'Keys & PQC',
+    nodes: KEY_NODES,
+    groups: [{
+      id: 'endpoint',
+      name: 'TLS / SSH endpoint',
+      sub: 'protocol · KEX · certificate · trust',
+      icon: 'server',
+      rect: { x: 780, y: 300, w: 300, h: 340 },
+      footer: 'record layer · handshake · certificates',
+      subnodes: KEY_SUBNODES,
     }],
   },
 };
