@@ -1,6 +1,6 @@
-> **Live demos and hosted apps:** <https://blog.bergling.net/apps/>
-
 # Learning Lab
+
+> **Live demos and hosted apps:** <https://blog.bergling.net/apps/>
 
 **Project facts (2026-12-10):** version **2.9.0** · browser SPA + Python/Node static server · 6137 static checks, 69 smoke tests · MIT licensed.
 
@@ -13,6 +13,42 @@ An interactive, offline learning platform for **OneGate federation, Docker on Li
 ```text
 Topics → chapters → simulations → live artifact vault → quiz
 ```
+
+<img src="docs/learning.svg" alt="Learning Lab icon" width="96" height="96">
+
+[![blog.bergling.net](https://img.shields.io/badge/blog-blog.bergling.net-21759b?logo=wordpress&logoColor=white)](https://blog.bergling.net)
+
+## Screenshots
+
+| Topic hub (dark) | Topic hub (light) |
+|---|---|
+| ![Learning Lab topic hub in dark theme](docs/screenshots/home.png) | ![Learning Lab topic hub in light theme](docs/screenshots/home-light.png) |
+
+| Docker track |
+|---|
+| ![Docker on Linux track](docs/screenshots/docker-topic.png) |
+
+| Docker simulator | Git & GHCR simulator |
+|---|---|
+| ![Docker run simulation](docs/screenshots/docker-simulator.png) | ![Git release to GHCR simulation](docs/screenshots/git-simulator.png) |
+
+| HAProxy track | HAProxy simulator |
+|---|---|
+| ![HAProxy learning track](docs/screenshots/haproxy-topic.png) | ![HAProxy HTTPS request simulation](docs/screenshots/haproxy-simulator.png) |
+
+| ESXtop track | ESXtop simulator |
+|---|---|
+| ![ESXtop learning track](docs/screenshots/esxtop-topic.png) | ![ESXtop batch capture simulation](docs/screenshots/esxtop-simulator.png) |
+
+| BIND & DNS track | BIND simulator |
+|---|---|
+| ![BIND learning track](docs/screenshots/bind-topic.png) | ![BIND recursive query simulation](docs/screenshots/bind-simulator.png) |
+
+More screenshots: [Git & GHCR track](docs/screenshots/git-topic.png) · [Docker quiz](docs/screenshots/docker-quiz.png).
+
+All screenshots are captured from the running site with simulated data. The screenshot grid predates the SSH, reverse-shell, pentest and keys/PQC tracks; those tracks reuse the same design system.
+
+---
 
 ## The easy way
 
@@ -56,38 +92,6 @@ environment:
 Invalid values fall back to `dark`. The default is served by `/theme.js` and
 applied before first paint, so there is no theme flash. Both the Python and
 Node launchers implement the same `/theme.js` endpoint.
-
-## Screenshots
-
-| Topic hub (dark) | Topic hub (light) |
-|---|---|
-| ![Learning Lab topic hub in dark theme](docs/screenshots/home.png) | ![Learning Lab topic hub in light theme](docs/screenshots/home-light.png) |
-
-| Docker track |
-|---|
-| ![Docker on Linux track](docs/screenshots/docker-topic.png) |
-
-| Docker simulator | Git & GHCR simulator |
-|---|---|
-| ![Docker run simulation](docs/screenshots/docker-simulator.png) | ![Git release to GHCR simulation](docs/screenshots/git-simulator.png) |
-
-| HAProxy track | HAProxy simulator |
-|---|---|
-| ![HAProxy learning track](docs/screenshots/haproxy-topic.png) | ![HAProxy HTTPS request simulation](docs/screenshots/haproxy-simulator.png) |
-
-| ESXtop track | ESXtop simulator |
-|---|---|
-| ![ESXtop learning track](docs/screenshots/esxtop-topic.png) | ![ESXtop batch capture simulation](docs/screenshots/esxtop-simulator.png) |
-
-| BIND & DNS track | BIND simulator |
-|---|---|
-| ![BIND learning track](docs/screenshots/bind-topic.png) | ![BIND recursive query simulation](docs/screenshots/bind-simulator.png) |
-
-More screenshots: [Git & GHCR track](docs/screenshots/git-topic.png) · [Docker quiz](docs/screenshots/docker-quiz.png).
-
-All screenshots are captured from the running site with simulated data. The screenshot grid predates the SSH, reverse-shell, pentest and keys/PQC tracks; those tracks reuse the same design system.
-
----
 
 ## Detailed setup
 
