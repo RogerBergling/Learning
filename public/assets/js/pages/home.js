@@ -34,7 +34,7 @@ function topicCard(topic) {
 export function renderHome(view) {
   const summary = progressSummary(DOCS.length);
   const quiz = summary.quiz;
-  const featured = ['bff-login', 'docker-run', 'git-first-push', 'haproxy-https-request', 'esxtop-batch-capture', 'bind-recursive-query', 'ssh-first-connection', 'ssh-reverse-tunnel', 'revshell-reverse-callback', 'revshell-detect-respond', 'pentest-engagement-scope', 'pentest-ad-enum', 'pentest-api-bola', 'keys-entropy-keygen', 'keys-ssh-auth', 'keys-x509-chain', 'keys-tls-pq', 'keys-ssh-pq']
+  const featured = ['bff-login', 'docker-run', 'git-first-push', 'haproxy-https-request', 'esxtop-batch-capture', 'bind-recursive-query', 'ssh-first-connection', 'ssh-reverse-tunnel', 'revshell-reverse-callback', 'revshell-detect-respond', 'pentest-engagement-scope', 'pentest-ad-enum', 'pentest-api-bola', 'keys-entropy-keygen', 'keys-ssh-auth', 'keys-x509-chain', 'keys-tls-pq', 'keys-ssh-pq', 'net-ipv4-packet-journey', 'net-source-nat', 'net-destination-nat', 'net-ipv6-packet-journey', 'net-ipv6-slaac', 'net-nat64']
     .map(scenarioById)
     .filter(Boolean);
 

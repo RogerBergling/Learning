@@ -43,6 +43,7 @@ APP_ROUTE_PREFIXES = (
     "/glossary",
     "/quiz",
     "/selftest",
+    "/ipcalc",
 )
 
 APP_THEME_VALUES = {"dark", "light", "system"}

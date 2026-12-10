@@ -139,6 +139,10 @@ def main() -> int:
         check(status == 200, "Keys chapter returns 200", str(status))
         check(b"# Hardening TLS and SSH" in body, "Keys chapter has its heading")
 
+        status, headers, body = fetch(f"{base}/docs/net-21-troubleshooting.md")
+        check(status == 200, "Network chapter returns 200", str(status))
+        check(b"# Packet-level troubleshooting for IPv4 and IPv6" in body, "Network chapter has its heading")
+
         status, headers, body = fetch(f"{base}/theme.js")
         check(status == 200, "theme.js returns 200", str(status))
         check(b"window.__APP_THEME__" in body, "theme.js exposes window.__APP_THEME__")
@@ -174,6 +178,20 @@ def main() -> int:
         status, _, body = fetch(f"{base}/sim/keys-tls-pq")
         check(status == 200, "SPA fallback serves the keys/PQC simulation", str(status))
         check(b"<main id=\"view\"" in body, "keys/PQC simulation serves index.html")
+
+        status, _, body = fetch(f"{base}/sim/net-source-nat")
+        check(status == 200, "SPA fallback serves the network simulation", str(status))
+        check(b"<main id=\"view\"" in body, "network simulation serves index.html")
+
+        status, _, body = fetch(f"{base}/ipcalc")
+        check(status == 200, "SPA fallback serves the IP calculator", str(status))
+        check(b"<main id=\"view\"" in body, "IP calculator serves index.html")
+
+        status, headers, body = fetch(f"{base}/assets/js/pages/ipcalc.js")
+        check(status == 200, "IP calculator module returns 200", str(status))
+        check("javascript" in header(headers, "Content-Type"), "IP calculator MIME type",
+              header(headers, "Content-Type"))
+        check(b"renderIpcalc" in body, "IP calculator module exports the page")
 
         for path in ("/learners", "/admin", "/server", "/.git/config"):
             status, _, body = fetch(f"{base}{path}")

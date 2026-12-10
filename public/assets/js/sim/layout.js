@@ -404,6 +404,48 @@ export const KEY_SUBNODES = {
   'endpoint.data': { name: 'Encrypted session', sub: 'record layer · keys', x: 715, y: 390 },
 };
 
+/* --------------------------------------------------------------------- Net */
+
+export const NET_NODES = {
+  admin: {
+    name: 'Admin workstation', sub: 'ip · tcpdump · conntrack', icon: 'terminal',
+    rect: { x: 100, y: 90, w: 184, h: 100 },
+  },
+  client: {
+    name: 'Client host', sub: 'socket · source address', icon: 'browser',
+    rect: { x: 100, y: 300, w: 184, h: 112 },
+  },
+  internet: {
+    name: 'Internet', sub: 'public paths · AS boundaries', icon: 'cloud',
+    rect: { x: 800, y: 90, w: 184, h: 100 },
+  },
+  server: {
+    name: 'Server', sub: 'service · VIP · backend', icon: 'server',
+    rect: { x: 800, y: 300, w: 190, h: 112 },
+  },
+  dns: {
+    name: 'DNS / IPAM', sub: 'A · AAAA · reverse · plan', icon: 'database',
+    rect: { x: 800, y: 465, w: 170, h: 90 },
+  },
+  monitor: {
+    name: 'Capture / monitor', sub: 'pcap · conntrack · logs', icon: 'eye',
+    rect: { x: 100, y: 505, w: 184, h: 92 },
+  },
+  evidence: {
+    name: 'Evidence & plan', sub: 'routes · tuples · decisions', icon: 'book',
+    rect: { x: 330, y: 520, w: 190, h: 80 },
+  },
+};
+
+export const NET_SUBNODES = {
+  'gw.lan': { name: 'LAN interface', sub: 'inside · 10.0.0.1/24', x: 350, y: 210 },
+  'gw.wan': { name: 'WAN interface', sub: 'outside · 203.0.113.5', x: 510, y: 210 },
+  'gw.nat': { name: 'NAT policy', sub: 'SNAT · DNAT · hairpin', x: 350, y: 300 },
+  'gw.conntrack': { name: 'Conntrack table', sub: 'five-tuple · state', x: 510, y: 300 },
+  'gw.route': { name: 'Routing table', sub: 'longest prefix · next hop', x: 350, y: 390 },
+  'gw.nd': { name: 'ARP / NDP cache', sub: 'neighbor resolution', x: 510, y: 390 },
+};
+
 /* --------------------------------------------------------------- layouts */
 
 const onegateNodes = Object.fromEntries(
@@ -522,6 +564,20 @@ export const LAYOUTS = {
       rect: { x: 780, y: 300, w: 300, h: 340 },
       footer: 'record layer · handshake · certificates',
       subnodes: KEY_SUBNODES,
+    }],
+  },
+  net: {
+    id: 'net',
+    label: 'IPv4 & IPv6',
+    nodes: NET_NODES,
+    groups: [{
+      id: 'gw',
+      name: 'Router / firewall',
+      sub: 'interfaces · NAT · conntrack · routes',
+      icon: 'network',
+      rect: { x: 430, y: 300, w: 380, h: 340 },
+      footer: 'forwarding · translation · neighbor state',
+      subnodes: NET_SUBNODES,
     }],
   },
 };

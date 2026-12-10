@@ -70,6 +70,8 @@ const STORE_ICONS = {
   creds: 'key', deliverable: 'book',
   keylab: 'key', pki: 'key', trust: 'lock', endpoint: 'server', tls: 'lock',
   sshkeys: 'key', scanner: 'eye', monitor: 'eye', hsm: 'lock', cryptopolicy: 'shield',
+  netlab: 'terminal', lan: 'network', wan: 'cloud', nat: 'proxy', conntrack: 'table',
+  subnets: 'layers', nd: 'network', routes: 'network', firewall: 'shield', dns: 'database',
 };
 
 const STORE_ORDER = [
@@ -84,6 +86,7 @@ const STORE_ORDER = [
   'engagement', 'recon', 'edge', 'estate', 'app', 'api', 'identity', 'ad', 'cloud',
   'soc', 'creds', 'deliverable',
   'keylab', 'pki', 'trust', 'endpoint', 'tls', 'sshkeys', 'scanner', 'monitor', 'hsm', 'cryptopolicy',
+  'netlab', 'lan', 'wan', 'nat', 'conntrack', 'subnets', 'nd', 'routes', 'firewall', 'dns',
   'frontend', 'backend', 'idp', 'sp', 'attr',
 ];
 
@@ -1060,6 +1063,17 @@ function explainKind(kind) {
     dnsacl: 'A BIND ACL names address prefixes for allow-query, allow-recursion, allow-transfer and friends. Recursion open to the internet is an abuse magnet.',
     bindpolicy: 'BIND policy is the effective allow/deny state for query, recursion, transfer, update and RPZ. Check `named-checkconf` and the running view, not just the intended one.',
     dnserror: 'A DNS error is an RCODE (SERVFAIL, REFUSED, NXDOMAIN…) plus context. Separate resolver-side failure from authoritative NODATA and from DNSSEC bogus.',
+    ipv4addr: 'An IPv4 address and prefix identify a network and a host range. Network and broadcast are derived from the mask; a wrong mask changes the on-link decision.',
+    ipv6addr: 'An IPv6 address is 128 bits. The prefix defines the subnet; the interface identifier identifies the host. Scope (link-local, ULA, global) changes how the address can be used.',
+    packet: 'A packet is headers plus payload. At each routed hop the IP addresses usually stay the same, TTL/hop limit decrements, and the link-layer frame is replaced.',
+    route: 'A route maps a destination prefix to a next hop and interface. The most specific matching prefix wins before metric is considered.',
+    arp: 'ARP maps an IPv4 next hop to a MAC address. IPv6 uses Neighbor Discovery instead. A stale or failed entry looks like an IP failure but is a layer-2 problem.',
+    natrule: 'A NAT rule matches a flow and rewrites source or destination. DNAT normally runs before routing; SNAT after routing. The firewall must allow the translated tuple.',
+    conntrack: 'Conntrack stores the translation and state for a flow. The first packet creates it; replies are translated only if the same device sees them.',
+    subnet: 'A subnet is a contiguous prefix. Its network and broadcast addresses are reserved in normal IPv4 subnets; IPv6 has no broadcast.',
+    nd: 'Neighbor Discovery resolves IPv6 next hops and performs DAD. Blocking NS/NA breaks addressing, not just diagnostics.',
+    ra: 'A router advertisement provides prefixes, default-router lifetime, flags and often DNS. SLAAC depends on it; a rogue RA can become a default gateway.',
+    dnsrecord: 'A and AAAA records steer clients to IPv4 or IPv6. Publishing AAAA without a working IPv6 path causes fallback delays or failures.',
   };
   return map[kind] || 'Simulated credential.';
 }
@@ -1133,6 +1147,18 @@ function channelRule(step, topic = 'onegate') {
       guest: 'This is the user or process context on the target. Check the account, token, privileges, parent process and what the action actually changed.',
     };
     return rules[ch] || rules.front;
+  }
+  if (topic === 'net') {
+    const rules = {
+      cli: 'You are on a host or router. Record the exact command, interface, address/prefix and route. A command that succeeds is not proof that the live path uses the intended policy.',
+      network: 'This is an on-wire hop. Check the tuple, TTL/hop limit, frame rewrite, MTU and whether the return path exists. Compare captures at both ends, not only on one host.',
+      front: 'This is the client-initiated side: source address selection, on-link decision, ARP/NDP and the first packet. The destination may be translated later; do not infer the final tuple from the client alone.',
+      back: 'This is the return path or a server-initiated flow. Check that state exists on every stateful device, that the source is what the client expects, and that routing is symmetric.',
+      internal: 'This happens inside a host or router: route lookup, conntrack, NAT translation, neighbor resolution or firewall evaluation. Read the table/state and the rule counters, not just the config.',
+      host: 'This is endpoint or first-hop policy. Confirm the mask/prefix, gateway, RA/NDP state and whether the host considers the destination on-link.',
+      report: 'This is capture or monitoring evidence. Record the capture point, timestamp, tuple, translated tuple and exact limitation. One capture cannot prove the return path.',
+    };
+    return rules[ch] || rules.network;
   }
   if (topic === 'keys') {
     const rules = {
@@ -1381,6 +1407,46 @@ function channelChecks(step, topic = 'onegate') {
       ],
     };
     return rules[ch] || rules.front;
+  }
+  if (topic === 'net') {
+    const rules = {
+      cli: [
+        'Record the interface, address/prefix, route and exact command before changing anything.',
+        'Validate with the live tools: `ip route get`, `ip neigh`, `ss`, `conntrack`, `nft`.',
+        'Keep a rollback path; a config change that was not loaded is not a fix.',
+      ],
+      network: [
+        'Write the expected forward and return five-tuple before capturing.',
+        'Check TTL/hop limit, DF/PTB, MTU and the L2 rewrite at every hop.',
+        'A packet on one side but not the other localizes the drop; do not guess.',
+      ],
+      front: [
+        'Check source address selection, mask/prefix and the on-link decision.',
+        'Resolve the gateway or destination with ARP/NDP and confirm the MAC.',
+        'A proposed route is not proof the kernel selected it; use `ip route get`.',
+      ],
+      back: [
+        'Confirm the return route is symmetric and stateful devices see the flow.',
+        'Hairpin/DNAT replies may need SNAT or a return route through the translator.',
+        'A valid packet with the wrong source is still rejected by the client.',
+      ],
+      internal: [
+        'Read conntrack state, NAT rule counters and the FIB, not only the config.',
+        'Check hook order: DNAT before routing, SNAT after routing.',
+        'A route or NAT change without clearing stale state can leave half-broken flows.',
+      ],
+      host: [
+        'Check prefix/mask, gateway reachability, RA/NDP and source address selection.',
+        'Allow essential ICMP/ICMPv6; PMTUD and NDP depend on it.',
+        'Verify with a second tool and from the actual application context.',
+      ],
+      report: [
+        'Record capture point, timestamp, original tuple, translated tuple and state.',
+        'Separate observed facts from inferred path; one capture is not the whole path.',
+        'Track changes and retest the specific flow, not just a ping.',
+      ],
+    };
+    return rules[ch] || rules.network;
   }
   if (topic === 'keys') {
     const rules = {

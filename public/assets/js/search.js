@@ -70,7 +70,7 @@ const STATIC_PAGES = [
     title: 'Learn — every chapter',
     meta: 'Page · written track',
     tags: 'chapters documentation markdown table of contents progress',
-    body: 'All written chapters across OneGate, Docker, Git, HAProxy, ESXtop, BIND, SSH, reverse shells, pentesting and keys/certificates/post-quantum. Full-text search, table of contents and completion tracking.',
+    body: 'All written chapters across OneGate, Docker, Git, HAProxy, ESXtop, BIND, IPv4/IPv6 networking, SSH, reverse shells, pentesting and keys/certificates/post-quantum. Full-text search, table of contents and completion tracking.',
   },
   {
     kind: 'page',
@@ -80,6 +80,15 @@ const STATIC_PAGES = [
     meta: 'Page · simulations',
     tags: 'simulations scenarios animated flows filter category level tags',
     body: 'Browse all animated flows. Filter and search by topic, category, level, tag or keyword; open any simulation to inspect the wire view, artifacts and pitfalls.',
+  },
+  {
+    kind: 'page',
+    id: 'page-ipcalc',
+    href: '#/ipcalc',
+    title: 'IP calculator — IPv4 and IPv6',
+    meta: 'Page · network tool',
+    tags: 'ip calculator subnet mask prefix cidr ipv4 ipv6 network broadcast wildcard',
+    body: 'Client-side IPv4 and IPv6 calculator: network, broadcast, usable range, mask, wildcard, special-range classification, binary/expanded form and subnet split tables.',
   },
   {
     kind: 'page',

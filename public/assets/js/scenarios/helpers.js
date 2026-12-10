@@ -109,6 +109,17 @@ export const ITEM = {
   cryptopolicy: (o = {}) => ({ id: 'policy', kind: 'cryptopolicy', name: 'Crypto policy', meta: 'versions · algorithms · PQC', ...o }),
   ctlog: (o = {}) => ({ id: 'ct', kind: 'ctlog', name: 'CT log entry', meta: 'SCT · inclusion', ...o }),
   ocsp: (o = {}) => ({ id: 'ocsp', kind: 'ocsp', name: 'Revocation status', meta: 'OCSP · CRL · KRL', ...o }),
+  ipv4: (o = {}) => ({ id: 'v4', kind: 'ipv4addr', name: 'IPv4 prefix', meta: 'address · mask · range', ...o }),
+  ipv6: (o = {}) => ({ id: 'v6', kind: 'ipv6addr', name: 'IPv6 prefix', meta: 'address · prefix · scope', ...o }),
+  packet: (o = {}) => ({ id: 'pkt', kind: 'packet', name: 'Packet', meta: 'headers · tuple · TTL/hop limit', ...o }),
+  route: (o = {}) => ({ id: 'route', kind: 'route', name: 'Route', meta: 'prefix · next hop · metric', ...o }),
+  arp: (o = {}) => ({ id: 'arp', kind: 'arp', name: 'ARP / neighbour', meta: 'IP · MAC · state', ...o }),
+  natrule: (o = {}) => ({ id: 'nat', kind: 'natrule', name: 'NAT rule', meta: 'match · translate · hook', ...o }),
+  conntrack: (o = {}) => ({ id: 'flow', kind: 'conntrack', name: 'Conntrack flow', meta: 'original · reply · state', ...o }),
+  subnet: (o = {}) => ({ id: 'subnet', kind: 'subnet', name: 'Subnet', meta: 'network · range · hosts', ...o }),
+  nd: (o = {}) => ({ id: 'nd', kind: 'nd', name: 'Neighbour state', meta: 'address · MAC · state', ...o }),
+  ra: (o = {}) => ({ id: 'ra', kind: 'ra', name: 'Router advertisement', meta: 'prefix · flags · lifetime', ...o }),
+  dnsrecord: (o = {}) => ({ id: 'dns', kind: 'dnsrecord', name: 'DNS record', meta: 'A · AAAA · TTL', ...o }),
 };
 
 /** Config checklist block. */

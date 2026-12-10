@@ -140,6 +140,29 @@ const RELATED = {
   'keys-22-troubleshooting': ['keys-expiry-outage', 'keys-hardening-scan'],
   'keys-23-reference': ['keys-entropy-keygen', 'keys-ssh-auth', 'keys-x509-chain', 'keys-tls-handshake', 'keys-tls-pq', 'keys-ssh-pq', 'keys-pq-certificates'],
   'keys-glossary': ['keys-entropy-keygen', 'keys-ssh-auth', 'keys-x509-chain', 'keys-tls-pq'],
+  'net-01-mental-model': ['net-ipv4-packet-journey', 'net-arp'],
+  'net-02-ipv4-header': ['net-ipv4-packet-journey', 'net-pmtu'],
+  'net-03-ipv4-addressing': ['net-subnetting-vlsm', 'net-ipv4-packet-journey'],
+  'net-04-subnetting': ['net-subnetting-vlsm'],
+  'net-05-routing': ['net-routing-lpm', 'net-ipv4-packet-journey'],
+  'net-06-arp': ['net-arp', 'net-ipv6-slaac'],
+  'net-07-nat-foundations': ['net-source-nat', 'net-destination-nat'],
+  'net-08-source-nat': ['net-source-nat', 'net-hairpin-nat'],
+  'net-09-destination-nat': ['net-destination-nat', 'net-hairpin-nat'],
+  'net-10-nat-troubleshooting': ['net-nat-troubleshoot', 'net-pmtu'],
+  'net-11-ipv6-header': ['net-ipv6-packet-journey', 'net-pmtu'],
+  'net-12-ipv6-addressing': ['net-ipv6-slaac', 'net-ipv6-subnetting'],
+  'net-13-ipv6-subnetting': ['net-ipv6-subnetting'],
+  'net-14-ipv6-ndp': ['net-ipv6-slaac'],
+  'net-15-ipv6-routing': ['net-ipv6-packet-journey', 'net-routing-lpm'],
+  'net-16-ipv6-firewalling': ['net-ipv6-firewall', 'net-ipv6-slaac'],
+  'net-17-dual-stack': ['net-dual-stack', 'net-nat64'],
+  'net-18-ipv6-transition': ['net-nat64', 'net-dual-stack'],
+  'net-19-ipv4-vs-ipv6': ['net-ipv4-packet-journey', 'net-ipv6-packet-journey', 'net-dual-stack'],
+  'net-20-ip-calculator': ['net-subnetting-vlsm', 'net-ipv6-subnetting'],
+  'net-21-troubleshooting': ['net-nat-troubleshoot', 'net-ipv4-packet-journey', 'net-pmtu'],
+  'net-22-reference': ['net-ipv4-packet-journey', 'net-source-nat', 'net-destination-nat', 'net-ipv6-slaac', 'net-nat64'],
+  'net-glossary': ['net-ipv4-packet-journey', 'net-source-nat', 'net-ipv6-slaac'],
 };
 
 export function renderLearnIndex(view) {
@@ -152,7 +175,7 @@ export function renderLearnIndex(view) {
       <p class="eyebrow">Written track</p>
       <h1>Learn the whole machine</h1>
       <p class="page-lede">
-        ${DOCS.length} chapters across ${TOPIC_ORDER.length} tracks. Start with OneGate federation, Docker on Linux, Git &amp; GHCR, HAProxy, ESXi performance, BIND DNS, SSH, reverse-shell fundamentals, the full pentest path or the advanced keys and post-quantum track — each track has its own path, but search and progress work across all of them.
+        ${DOCS.length} chapters across ${TOPIC_ORDER.length} tracks. Start with OneGate federation, Docker on Linux, Git &amp; GHCR, HAProxy, ESXi performance, BIND DNS, IPv4/IPv6 networking, SSH, reverse-shell fundamentals, the full pentest path or the advanced keys and post-quantum track — each track has its own path, but search and progress work across all of them.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#/learn/01-architecture">${icon('book', 15)} Start with the big picture</a>

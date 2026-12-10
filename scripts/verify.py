@@ -80,6 +80,7 @@ REQUIRED = [
     "public/assets/js/tokens.js",
     "public/assets/js/version.js",
     "public/assets/js/pages/quiz.js",
+    "public/assets/js/pages/ipcalc.js",
     "public/assets/js/pages/topic.js",
     "public/version.json",
     ".github/workflows/docker-publish.yml",
@@ -103,7 +104,7 @@ doc_files = {p.stem for p in DOCS.glob("*.md")}
 check(len(doc_slugs) == len(set(doc_slugs)), "documentation slugs are unique")
 check(set(doc_slugs) == doc_files, "DOCS and public/docs/*.md agree",
       f"DOCS-only={sorted(set(doc_slugs) - doc_files)} files-only={sorted(doc_files - set(doc_slugs))}")
-check(len(doc_slugs) == 140, "documentation chapter count", f"{len(doc_slugs)} chapters")
+check(len(doc_slugs) == 163, "documentation chapter count", f"{len(doc_slugs)} chapters")
 
 for slug in doc_slugs:
     path = DOCS / f"{slug}.md"
@@ -162,7 +163,7 @@ check(bool(categories), "CATEGORIES are declared")
 topics_block = section(content, "export const TOPICS = {", "\n};")
 topic_ids = set(re.findall(r"^  (\w+): \{", topics_block, re.M))
 topic_order = quoted(section(content, "export const TOPIC_ORDER = [", "];"))
-check({"onegate", "docker", "git", "haproxy", "esxtop", "bind", "ssh", "revshell", "pentest", "keys"} <= topic_ids, "core topics are declared", ", ".join(sorted(topic_ids)))
+check({"onegate", "docker", "git", "haproxy", "esxtop", "bind", "net", "ssh", "revshell", "pentest", "keys"} <= topic_ids, "core topics are declared", ", ".join(sorted(topic_ids)))
 check(set(topic_order) == topic_ids, "TOPIC_ORDER covers TOPICS", f"order={topic_order}")
 check(sum(1 for slug in doc_slugs if slug.startswith("docker-")) >= 7, "Docker track has chapters")
 check(sum(1 for slug in doc_slugs if slug.startswith("git-")) >= 8, "Git track has chapters")
@@ -173,6 +174,7 @@ check(sum(1 for slug in doc_slugs if slug.startswith("ssh-")) >= 11, "SSH track 
 check(sum(1 for slug in doc_slugs if slug.startswith("revshell-")) >= 11, "Reverse-shell track has chapters")
 check(sum(1 for slug in doc_slugs if slug.startswith("pentest-")) >= 27, "Pentest track has chapters")
 check(sum(1 for slug in doc_slugs if slug.startswith("keys-")) >= 23, "Keys/PQC track has chapters")
+check(sum(1 for slug in doc_slugs if slug.startswith("net-")) >= 22, "Network track has chapters")
 
 # ------------------------------------------------------------------- scenarios
 
@@ -197,7 +199,7 @@ for path in scenario_files:
 
 check(len(scenario_ids) == len(set(scenario_ids)), "scenario ids are unique",
       f"duplicates={sorted({x for x in scenario_ids if scenario_ids.count(x) > 1})}")
-check(len(scenario_ids) == 112, "scenario count", f"{len(scenario_ids)} scenarios")
+check(len(scenario_ids) == 127, "scenario count", f"{len(scenario_ids)} scenarios")
 
 for sid, block in scenario_blocks.items():
     tag_match = re.search(r"\n  tags: \[([^\]]*)\]", block)
@@ -209,7 +211,7 @@ for sid, block in scenario_blocks.items():
     check(scenario_topic in topic_ids, f"scenario topic exists: {sid}", scenario_topic)
     layout_match = re.search(r"\n  layout: '([^']+)'", block)
     scenario_layout = layout_match.group(1) if layout_match else "onegate"
-    check(scenario_layout in {"onegate", "docker", "git", "haproxy", "esxtop", "bind", "ssh", "revshell", "pentest", "keys"}, f"scenario layout exists: {sid}", scenario_layout)
+    check(scenario_layout in {"onegate", "docker", "git", "haproxy", "esxtop", "bind", "ssh", "revshell", "pentest", "keys", "net"}, f"scenario layout exists: {sid}", scenario_layout)
     check(topic_match is not None or scenario_layout == "onegate",
           f"scenario declares a topic or stays on onegate: {sid}", scenario_layout)
 
@@ -260,7 +262,8 @@ bind_block = section(layout, "export const BIND_NODES = {", "/* ----------------
 ssh_block = section(layout, "export const SSH_NODES = {", "/* --------------------------------------------------------- Reverse shell */")
 revshell_block = section(layout, "export const REVSHELL_NODES = {", "/* ----------------------------------------------------------------- Pentest */")
 pentest_block = section(layout, "export const PENTEST_NODES = {", "/* ------------------------------------------------------------------- Keys */")
-keys_block = section(layout, "export const KEY_NODES = {", "/* --------------------------------------------------------------- layouts */")
+keys_block = section(layout, "export const KEY_NODES = {", "/* --------------------------------------------------------------------- Net */")
+net_block = section(layout, "export const NET_NODES = {", "/* --------------------------------------------------------------- layouts */")
 node_ids = set(re.findall(r"^  (\w+): \{", nodes_block, re.M))
 subnode_ids = set(re.findall(r"^  '([^']+)':", subnodes_block, re.M))
 docker_ids = set(re.findall(r"^  (\w+): \{", docker_block, re.M))
@@ -278,7 +281,9 @@ pentest_ids = set(re.findall(r"^  (\w+): \{", pentest_block, re.M))
 pentest_sub_ids = set(re.findall(r"^  '([^']+)':", pentest_block, re.M))
 keys_ids = set(re.findall(r"^  (\w+): \{", keys_block, re.M))
 keys_sub_ids = set(re.findall(r"^  '([^']+)':", keys_block, re.M))
-actors = node_ids | subnode_ids | docker_ids | git_ids | haproxy_ids | haproxy_sub_ids | esxtop_ids | esxtop_sub_ids | bind_ids | ssh_ids | ssh_sub_ids | revshell_ids | revshell_sub_ids | pentest_ids | pentest_sub_ids | keys_ids | keys_sub_ids | {"onegate", "haproxy", "esxi", "server", "target", "endpoint"}
+net_ids = set(re.findall(r"^  (\w+): \{", net_block, re.M))
+net_sub_ids = set(re.findall(r"^  '([^']+)':", net_block, re.M))
+actors = node_ids | subnode_ids | docker_ids | git_ids | haproxy_ids | haproxy_sub_ids | esxtop_ids | esxtop_sub_ids | bind_ids | ssh_ids | ssh_sub_ids | revshell_ids | revshell_sub_ids | pentest_ids | pentest_sub_ids | keys_ids | keys_sub_ids | net_ids | net_sub_ids | {"onegate", "haproxy", "esxi", "server", "target", "endpoint", "gw"}
 
 check({"user", "onegate"} <= actors, "core layout actors exist")
 check({"developer", "daemon", "container"} <= docker_ids, "Docker layout actors exist")
@@ -294,6 +299,8 @@ check({"scope", "tester", "recon", "edge", "evidence", "creds", "soc"} <= pentes
 check({"target.web", "target.api", "target.idp", "target.ad", "target.cloud", "target.data"} <= pentest_sub_ids, "Pentest target subnodes exist")
 check({"admin", "entropy", "ca", "agent", "client", "scanner", "monitor", "evidence"} <= keys_ids, "Keys layout actors exist")
 check({"endpoint.config", "endpoint.kex", "endpoint.cert", "endpoint.trust", "endpoint.data"} <= keys_sub_ids, "Keys endpoint subnodes exist")
+check({"admin", "client", "internet", "server", "dns", "monitor", "evidence"} <= net_ids, "Network layout actors exist")
+check({"gw.lan", "gw.wan", "gw.nat", "gw.conntrack", "gw.route", "gw.nd"} <= net_sub_ids, "Network gateway subnodes exist")
 for actor in sorted(set(re.findall(r"\b(?:from|to):\s*'([^']+)'", scenario_text))):
     check(actor in actors, f"step actor exists in layout: {actor}")
 

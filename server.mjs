@@ -59,6 +59,7 @@ const APP_ROUTE_PREFIXES = [
   '/glossary',
   '/quiz',
   '/selftest',
+  '/ipcalc',
 ];
 
 const isAppRoute = (pathname) =>

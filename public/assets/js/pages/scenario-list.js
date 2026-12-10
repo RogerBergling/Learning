@@ -46,7 +46,7 @@ export function renderScenarioList(view) {
         </div>
         <label class="search">
           <span class="sr-only">Search simulations</span>
-          <input type="search" placeholder="Search: pentest, SSH, certificates, post-quantum, Docker, Git…" data-search autocomplete="off">
+          <input type="search" placeholder="Search: IPv6, subnet, NAT, SSH, pentest, certificates…" data-search autocomplete="off">
         </label>
       </div>
     </div>
@@ -63,8 +63,9 @@ export function renderScenarioList(view) {
     <div class="callout" style="margin-top:2rem">
       <strong>Not sure where to start?</strong> Choose a topic above, then open its track page.
       <a href="#/topic/onegate">OneGate federation</a>, <a href="#/topic/docker">Docker on Linux</a>,
-      <a href="#/topic/git">Git &amp; GHCR</a>, <a href="#/topic/ssh">SSH</a>, <a href="#/topic/revshell">reverse shells</a>,
-      <a href="#/topic/pentest">pentesting</a> and <a href="#/topic/keys">keys &amp; post-quantum</a> each have a guided path.
+      <a href="#/topic/git">Git &amp; GHCR</a>, <a href="#/topic/net">IPv4 &amp; IPv6</a>, <a href="#/topic/ssh">SSH</a>,
+      <a href="#/topic/revshell">reverse shells</a>, <a href="#/topic/pentest">pentesting</a> and
+      <a href="#/topic/keys">keys &amp; post-quantum</a> each have a guided path.
       The <a href="#/learn/09-scenario-catalog">scenario catalog</a> explains every OneGate flow.
     </div>
   `;

@@ -158,6 +158,17 @@ export const KINDS = {
   cryptopolicy: { label: 'Cryptographic policy',   chip: 'policy',   cls: 'k-config' },
   ctlog: { label: 'Certificate Transparency log',  chip: 'CT',       cls: 'k-log' },
   ocsp: { label: 'OCSP / CRL status',              chip: 'revocation', cls: 'k-finding' },
+  ipv4addr: { label: 'IPv4 address / prefix',      chip: 'IPv4',     cls: 'k-host' },
+  ipv6addr: { label: 'IPv6 address / prefix',      chip: 'IPv6',     cls: 'k-host' },
+  packet: { label: 'Packet / frame',               chip: 'packet',   cls: 'k-request' },
+  route: { label: 'Route / FIB entry',             chip: 'route',    cls: 'k-workflow' },
+  arp: { label: 'ARP / neighbour entry',           chip: 'ARP',      cls: 'k-network' },
+  natrule: { label: 'NAT rule',                    chip: 'NAT',      cls: 'k-acl' },
+  conntrack: { label: 'Conntrack flow',            chip: 'flow',     cls: 'k-session' },
+  subnet: { label: 'Subnet allocation',            chip: 'subnet',   cls: 'k-layers' },
+  nd: { label: 'Neighbor discovery state',         chip: 'ND',       cls: 'k-network' },
+  ra: { label: 'Router advertisement',             chip: 'RA',       cls: 'k-network' },
+  dnsrecord: { label: 'DNS A/AAAA record',         chip: 'DNS',      cls: 'k-jwk' },
 };
 
 export const STORES = {
@@ -236,6 +247,16 @@ export const STORES = {
   monitor: { label: 'Logs & alerts',           hint: 'CT, OCSP, handshake and configuration drift' },
   hsm: { label: 'HSM / secure store',           hint: 'non-exportable keys, PKCS#11 and attestation' },
   cryptopolicy: { label: 'Crypto policy',       hint: 'TLS/SSH versions, algorithms and PQC groups' },
+  netlab: { label: 'Network lab',               hint: 'address plan, commands and calculator' },
+  lan: { label: 'LAN segment',                  hint: 'client subnet, gateway, on-link state' },
+  wan: { label: 'WAN / public edge',            hint: 'public addresses, upstream and return path' },
+  nat: { label: 'NAT policy & state',           hint: 'SNAT, DNAT, PAT and translations' },
+  conntrack: { label: 'Conntrack table',        hint: 'five-tuple flows, states and timeouts' },
+  subnets: { label: 'Subnet plan / IPAM',       hint: 'prefixes, allocations and growth reserve' },
+  nd: { label: 'Neighbor / NDP state',          hint: 'ARP and IPv6 neighbor cache' },
+  routes: { label: 'Routing table',             hint: 'FIB, next hops and preferences' },
+  firewall: { label: 'Firewall policy',         hint: 'ICMP, extension headers and first-hop security' },
+  dns: { label: 'DNS records',                  hint: 'A, AAAA, PTR and split horizon' },
 };
 
 /** Turn a scenario token definition into a concrete, displayable token. */
@@ -541,6 +562,39 @@ export function materialize(item, ctx = {}) {
       break;
     case 'cache':
       out.value = item.value || 'RRset cache entry\nqname · qtype · TTL remaining\nsource: authoritative answer';
+      break;
+    case 'ipv4addr':
+      out.value = item.value || '192.0.2.10/24\nnetwork 192.0.2.0 · broadcast 192.0.2.255';
+      break;
+    case 'ipv6addr':
+      out.value = item.value || '2001:db8:1::10/64\nnetwork 2001:db8:1:: · last 2001:db8:1:0:ffff:ffff:ffff:ffff';
+      break;
+    case 'packet':
+      out.value = item.value || 'IPv4 192.0.2.10 -> 198.51.100.20\nTCP 51514 -> 443 · TTL 64 · DF';
+      break;
+    case 'route':
+      out.value = item.value || '10.1.2.0/24 via 192.0.2.1 dev eth0\nlongest-prefix match · metric 100';
+      break;
+    case 'arp':
+      out.value = item.value || '192.0.2.1 -> aa:bb:cc:dd:ee:01\nstate REACHABLE · dev eth0';
+      break;
+    case 'natrule':
+      out.value = item.value || 'snat 10.0.0.0/24 to 203.0.113.5\nsnat · postrouting · oifname wan0';
+      break;
+    case 'conntrack':
+      out.value = item.value || 'tcp 10.0.0.10:51514 -> 203.0.113.5:62001\npeer 198.51.100.20:443 · ESTABLISHED';
+      break;
+    case 'subnet':
+      out.value = item.value || '10.20.4.0/22\nhosts 10.20.4.1 - 10.20.7.254 · 1022 usable';
+      break;
+    case 'nd':
+      out.value = item.value || '2001:db8:1::1 -> aa:bb:cc:dd:ee:01\nstate REACHABLE · dev eth0';
+      break;
+    case 'ra':
+      out.value = item.value || 'RA from fe80::1\nprefix 2001:db8:1::/64 · A=1 L=1 · lifetime 1800s';
+      break;
+    case 'dnsrecord':
+      out.value = item.value || 'app.example.com. 300 IN A 192.0.2.20\napp.example.com. 300 IN AAAA 2001:db8:2::20';
       break;
     default:
       out.value = String(item.value ?? pseudo(seed, 32));

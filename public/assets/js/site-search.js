@@ -13,7 +13,7 @@ const GROUP_ICONS = {
   pages: 'arrow',
 };
 
-const SUGGESTIONS = ['Pentest', 'SSH', 'Post-quantum', 'Certificates', 'Reverse shell', 'Docker', 'Git', 'HAProxy', 'ESXtop', 'DNSSEC'];
+const SUGGESTIONS = ['IPv6', 'Subnetting', 'NAT', 'Pentest', 'SSH', 'Post-quantum', 'Certificates', 'Docker', 'DNSSEC'];
 
 let searchModulePromise = null;
 const getSearchModule = () => {

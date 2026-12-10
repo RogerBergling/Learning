@@ -49,6 +49,12 @@ import {
   keysRotationRevocation, keysHsmAgent, keysAcme, keysExpiryOutage,
   keysHardeningScan, keysPqCertificates,
 } from './keys.js';
+import {
+  netIpv4PacketJourney, netSubnettingVlsm, netArp, netSourceNat,
+  netDestinationNat, netHairpinNat, netNatTroubleshoot, netIpv6PacketJourney,
+  netIpv6Slaac, netIpv6Subnetting, netDualStack, netNat64, netPmtu,
+  netIpv6Firewall, netRoutingLpm,
+} from './net.js';
 
 const FLOW = {
   'client-credentials': 'Service → token endpoint → API',
@@ -163,6 +169,21 @@ const FLOW = {
   'keys-expiry-outage': 'Alert → diagnose → reissue → deploy → postmortem',
   'keys-hardening-scan': 'Scan → findings → policy → reload → rescan',
   'keys-pq-certificates': 'ML-DSA pilot → dual chain → trust anchor → status',
+  'net-ipv4-packet-journey': 'Client → ARP → router → TTL/frame → server → return',
+  'net-subnetting-vlsm': 'Requirements → prefixes → allocation → summary',
+  'net-arp': 'ARP request → reply → cache → stale → diagnose',
+  'net-source-nat': 'Client → SNAT/PAT → conntrack → server → reverse',
+  'net-destination-nat': 'VIP → DNAT → firewall → backend → reply',
+  'net-hairpin-nat': 'Internal client → VIP → DNAT+SNAT → backend → return',
+  'net-nat-troubleshoot': 'Alert → conntrack → return route → MTU → retest',
+  'net-ipv6-packet-journey': 'Host → RA/NDP → router → server → return',
+  'net-ipv6-slaac': 'RS → RA → address → DAD → default route',
+  'net-ipv6-subnetting': '/48 → /56 → /64 → summary → IPAM',
+  'net-dual-stack': 'A/AAAA → IPv6 attempt → fallback → fix → verify',
+  'net-nat64': 'AAAA → DNS64 → NAT64 → IPv4 server → reverse',
+  'net-pmtu': 'Large packet → tunnel MTU → ICMP → MSS → retest',
+  'net-ipv6-firewall': 'Audit → ICMPv6 → RA Guard → SLAAC → verify',
+  'net-routing-lpm': 'Candidates → longest prefix → next hop → asymmetry',
 };
 
 const ALL = [
@@ -278,6 +299,21 @@ const ALL = [
   keysExpiryOutage,
   keysHardeningScan,
   keysPqCertificates,
+  netIpv4PacketJourney,
+  netSubnettingVlsm,
+  netArp,
+  netSourceNat,
+  netDestinationNat,
+  netHairpinNat,
+  netNatTroubleshoot,
+  netIpv6PacketJourney,
+  netIpv6Slaac,
+  netIpv6Subnetting,
+  netDualStack,
+  netNat64,
+  netPmtu,
+  netIpv6Firewall,
+  netRoutingLpm,
 ];
 
 const FEATURED = new Set([
@@ -291,6 +327,8 @@ const FEATURED = new Set([
   'pentest-engagement-scope', 'pentest-ad-enum', 'pentest-api-bola', 'pentest-graphql',
   'pentest-cloud-tenant', 'pentest-report-retest',
   'keys-entropy-keygen', 'keys-ssh-auth', 'keys-x509-chain', 'keys-tls-pq', 'keys-ssh-pq',
+  'net-ipv4-packet-journey', 'net-source-nat', 'net-destination-nat',
+  'net-ipv6-packet-journey', 'net-ipv6-slaac', 'net-nat64',
 ]);
 
 export const SCENARIOS = ALL.map((s, i) => {

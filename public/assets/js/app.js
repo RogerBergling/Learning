@@ -26,6 +26,7 @@ const TITLES = {
   topic: 'Topic · Learning Lab',
   scenarios: 'Simulations · Learning Lab',
   sim: 'Simulation · Learning Lab',
+  ipcalc: 'IP calculator · Learning Lab',
   compare: 'Compare · Learning Lab',
   glossary: 'Glossary · Learning Lab',
   quiz: 'Quiz · Learning Lab',
@@ -66,6 +67,7 @@ function navItems(page, param, topic) {
     { key: 'home', label: 'Topics', href: '#/', active: page === 'home' || page === 'topic' },
     { key: 'learn', label: 'Learn', href: '#/learn', active: page === 'learn' && !glossaryActive },
     { key: 'scenarios', label: 'Simulations', href: '#/scenarios', active: page === 'scenarios' || page === 'sim' },
+    { key: 'ipcalc', label: 'IP calc', href: '#/ipcalc', active: page === 'ipcalc' },
   ];
 
   if (topic === 'onegate') {
@@ -172,6 +174,12 @@ async function render() {
         const { renderCompare } = await import('./pages/compare.js');
         if (!isCurrent()) return;
         renderCompare(view);
+        break;
+      }
+      case 'ipcalc': {
+        const { renderIpcalc } = await import('./pages/ipcalc.js');
+        if (!isCurrent()) return;
+        renderIpcalc(view);
         break;
       }
       case 'glossary': {

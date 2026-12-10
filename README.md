@@ -2,13 +2,13 @@
 
 > **Live demos and hosted apps:** <https://blog.bergling.net/apps/>
 
-**Project facts (2026-12-10):** version **2.9.0** · browser SPA + Python/Node static server · 6137 static checks, 69 smoke tests · MIT licensed.
+**Project facts (2026-12-10):** version **2.10.0** · browser SPA + Python/Node static server · 7101 static checks, 78 smoke tests · MIT licensed.
 
 [![CI](https://github.com/RogerBergling/Learning/actions/workflows/ci.yml/badge.svg)](https://github.com/RogerBergling/Learning/actions/workflows/ci.yml)
 
-An interactive, offline learning platform for **OneGate federation, Docker on Linux, Git & GHCR, HAProxy, ESXi performance, BIND DNS, SSH, reverse shells, ethical pentesting and advanced keys, certificates and post-quantum cryptography**. Choose a track, read the chapters, run the animated simulations and verify each flow step by step.
+An interactive, offline learning platform for **OneGate federation, Docker on Linux, Git & GHCR, HAProxy, ESXi performance, BIND DNS, IPv4/IPv6 networking, SSH, reverse shells, ethical pentesting and advanced keys, certificates and post-quantum cryptography**. Choose a track, read the chapters, run the animated simulations, use the IP calculator and verify each flow step by step.
 
-**Ten learning tracks. One hundred and forty written chapters. One hundred and twelve animated simulations. A 105-question quiz with local progress and site-wide search in the header.** No build step, no runtime dependencies; once the image or files are present, the lab runs offline.
+**Eleven learning tracks. One hundred and sixty-three written chapters. One hundred and twenty-seven animated simulations. A 127-question quiz, an interactive IPv4/IPv6 calculator, local progress and site-wide search in the header.** No build step, no runtime dependencies; once the image or files are present, the lab runs offline.
 
 ```text
 Topics → chapters → simulations → live artifact vault → quiz
@@ -46,7 +46,7 @@ Topics → chapters → simulations → live artifact vault → quiz
 
 More screenshots: [Git & GHCR track](docs/screenshots/git-topic.png) · [Docker quiz](docs/screenshots/docker-quiz.png).
 
-All screenshots are captured from the running site with simulated data. The screenshot grid predates the SSH, reverse-shell, pentest and keys/PQC tracks; those tracks reuse the same design system.
+All screenshots are captured from the running site with simulated data. The screenshot grid predates the SSH, reverse-shell, pentest, keys/PQC and IPv4/IPv6 tracks; those tracks reuse the same design system.
 
 ---
 
@@ -252,7 +252,7 @@ Local development serves the committed fallback:
 
 ```json
 {
-  "version": "2.9.0",
+  "version": "2.10.0",
   "imageTag": "local",
   "commit": "local",
   "buildDate": null
@@ -280,7 +280,7 @@ For a manual Docker build, stamp it explicitly:
 
 ```bash
 docker build \
-  --build-arg APP_VERSION=2.9.0 \
+  --build-arg APP_VERSION=2.10.0 \
   --build-arg IMAGE_TAG=manual \
   --build-arg GIT_SHA="$(git rev-parse --short HEAD)" \
   --build-arg BUILD_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
@@ -342,15 +342,16 @@ These controls complement the application hardening already present: read-only c
 
 | Page | What it does |
 |---|---|
-| **Topics** (`#/`) | Choose OneGate federation, Docker on Linux, Git & GHCR, HAProxy, ESXtop, BIND & DNS, SSH, reverse shells, pentesting or keys & PQC |
+| **Topics** (`#/`) | Choose OneGate federation, Docker on Linux, Git & GHCR, HAProxy, ESXtop, BIND & DNS, IPv4 & IPv6, SSH, reverse shells, pentesting or keys & PQC |
 | **Search** (`Ctrl/⌘ K`) | Search every chapter section, simulation, learning track, quiz question and site page from the header |
 | **Topic pages** (`#/topic/{id}`) | A guided path, chapter groups, simulations, progress and glossary for one track |
-| **Learn** (`#/learn`) | One hundred and forty chapters across ten tracks, full-text search, TOC and completion tracking |
-| **Simulations** (`#/scenarios`) | Filter/search all 112 flows by topic, category, level, tag or keyword |
+| **Learn** (`#/learn`) | One hundred and sixty-three chapters across eleven tracks, full-text search, TOC and completion tracking |
+| **Simulations** (`#/scenarios`) | Filter/search all 127 flows by topic, category, level, tag or keyword |
 | **Simulator** (`#/sim/{id}`) | Animated stage, live artifact vault, HTTP/CLI wire view, config and pitfalls |
+| **IP calculator** (`#/ipcalc`) | Client-side IPv4/IPv6 network, mask, range, binary/expanded view and subnet split tables |
 | **Compare** (`#/compare`) | JWT vs opaque, the storage matrix and a decision helper (OneGate context only) |
-| **Glossary** (`#/glossary`) | OneGate terms; Docker, Git, HAProxy, ESXtop, BIND, SSH, reverse-shell, pentest and keys/PQC tracks have their own glossaries |
-| **Quiz** (`#/quiz`) | A 105-question knowledge check across the tracks, with saved progress |
+| **Glossary** (`#/glossary`) | OneGate terms; Docker, Git, HAProxy, ESXtop, BIND, IPv4/IPv6, SSH, reverse-shell, pentest and keys/PQC tracks have their own glossaries |
+| **Quiz** (`#/quiz`) | A 127-question knowledge check across the tracks, with saved progress |
 | **Self-check** (`#/selftest`) | Runtime validation of topics, scenarios, tokens, quizzes and all docs |
 
 The header search opens with `Ctrl+K` (or `⌘K` on macOS) and searches the full Markdown chapter text plus simulations, learning tracks, quiz questions and site pages. The Learn page keeps its own inline chapter search; both use the same Markdown index.
@@ -557,7 +558,27 @@ Keyboard: `Space` play/pause, `←` `→` step, `R` restart. Click any vault chi
 | 111 | Hardening and scan | Advanced | 6 | key-scanner findings, policy, reload, rescan, evidence |
 | 112 | Post-quantum certificates | Advanced | 6 | ML-DSA pilot, dual chain, trust anchors, residual gap |
 
-Every scenario is reachable from the Simulations page and from the written chapters. The OneGate catalog with “start here if…” guidance is in [chapter 9](public/docs/09-scenario-catalog.md). The HAProxy track is a learning path only — there is no config editor or active debug console. The ESXtop track is simulation-only: it does not connect to an ESXi host, run esxtop, or change a real VM. The BIND track is simulation-only: it does not bind port 53, run `named`, contact a resolver or change real DNS. All zone data, keys, TSIG secrets and answers are documentation values. The SSH track is simulation-only: it does not contact sshd, load a key, open a tunnel or change a server. The reverse-shell track is simulation-only and defensive: it does not generate or execute a payload, open a listener or contact a target; every address is documentation-only and every example is for an isolated, authorized lab. The pentest track is simulation-only and defensive: it does not scan, exploit, pivot or contact a target. Its scope, hosts, credentials, findings and cloud tenants are fictional, and every technique is framed for written-authorization testing, evidence and remediation. The keys/PQC track is simulation-only: it does not generate real keys, issue certificates, contact a CA, load an HSM or scan an endpoint; every key, fingerprint, certificate and handshake is documentation data.
+### IPv4, IPv6 and NAT
+
+| # | Scenario | Level | Steps | Teaches |
+|---|---|---|---|---|
+| 113 | IPv4 packet journey | Core | 7 | On-link decision, ARP, route lookup, TTL, frame rewrite, return path |
+| 114 | Subnetting and VLSM | Core | 6 | Prefix sizing, largest-first allocation, alignment, summarisation |
+| 115 | ARP resolution | Core | 6 | ARP request/reply, cache states, stale entries, L2 diagnosis |
+| 116 | Source NAT | Advanced | 7 | SNAT/PAT, conntrack, public source, reverse translation, logging |
+| 117 | Destination NAT | Advanced | 7 | VIP, DNAT before routing, post-NAT firewall tuple, backend reply |
+| 118 | Hairpin NAT | Advanced | 6 | Internal client to VIP, DNAT+SNAT, hairpin return path |
+| 119 | NAT troubleshooting | Advanced | 7 | Conntrack states, asymmetric return, MTU/PMTUD, ICMP policy |
+| 120 | IPv6 packet journey | Core | 7 | RA/NDP, global addresses, hop limit, no NAT, stateful firewall |
+| 121 | IPv6 SLAAC | Advanced | 6 | RS/RA, prefix/IID, DAD, default route, RA lifetime |
+| 122 | IPv6 subnetting | Core | 6 | /48 to /56 to /64, summarisation, reserve, IPAM |
+| 123 | Dual stack | Advanced | 6 | A/AAAA, address selection, Happy Eyeballs, fallback diagnosis |
+| 124 | NAT64 and DNS64 | Advanced | 7 | AAAA synthesis, NAT64 state, return path, DNSSEC caveat |
+| 125 | Path MTU | Advanced | 6 | DF, tunnel MTU, ICMP/ICMPv6 PTB, MSS clamping |
+| 126 | IPv6 firewalling | Advanced | 6 | Essential ICMPv6, RA Guard, ND inspection, extension headers |
+| 127 | Longest-prefix match | Advanced | 6 | Candidate routes, longest match, next hop, asymmetric return |
+
+Every scenario is reachable from the Simulations page and from the written chapters. The OneGate catalog with “start here if…” guidance is in [chapter 9](public/docs/09-scenario-catalog.md). The HAProxy track is a learning path only — there is no config editor or active debug console. The ESXtop track is simulation-only: it does not connect to an ESXi host, run esxtop, or change a real VM. The BIND track is simulation-only: it does not bind port 53, run `named`, contact a resolver or change real DNS. All zone data, keys, TSIG secrets and answers are documentation values. The SSH track is simulation-only: it does not contact sshd, load a key, open a tunnel or change a server. The reverse-shell track is simulation-only and defensive: it does not generate or execute a payload, open a listener or contact a target; every address is documentation-only and every example is for an isolated, authorized lab. The pentest track is simulation-only and defensive: it does not scan, exploit, pivot or contact a target. Its scope, hosts, credentials, findings and cloud tenants are fictional, and every technique is framed for written-authorization testing, evidence and remediation. The keys/PQC track is simulation-only: it does not generate real keys, issue certificates, contact a CA, load an HSM or scan an endpoint; every key, fingerprint, certificate and handshake is documentation data. The IPv4/IPv6 track is simulation-only: it does not send packets, query devices, change routes/NAT or scan networks; every route, NAT state, capture and address is documentation data. The IP calculator runs locally in the browser.
 
 ---
 
@@ -838,6 +859,38 @@ Primary sources: [PTES](http://www.pentest-standard.org/) · [OWASP WSTG](https:
 
 Primary sources: [NIST SP 800-57](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final) · [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/ipd) · [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) · [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) · [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) · [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280) · [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446) · [RFC 4253](https://www.rfc-editor.org/rfc/rfc4253) · [RFC 8555](https://www.rfc-editor.org/rfc/rfc8555) · [OpenSSH post-quantum](https://www.openssh.com/pq.html) · [key-scanner](https://github.com/RogerBergling/key-scanner).
 
+### IPv4 & IPv6 track
+
+| Chapter | What it covers |
+|---|---|
+| [The network model](public/docs/net-01-mental-model.md) | Layers, encapsulation, frames versus packets, control/data plane, MTU and failure domains |
+| [IPv4 header](public/docs/net-02-ipv4-header.md) | Fields, TTL, options, fragmentation, DF/PMTUD, MSS and capture reading |
+| [IPv4 addressing](public/docs/net-03-ipv4-addressing.md) | CIDR, masks, wildcards, private/special ranges, /31, /32 and on-link decisions |
+| [IPv4 subnetting](public/docs/net-04-subnetting.md) | Block sizes, worked examples, VLSM, summarisation and allocation policy |
+| [Routing and longest prefix](public/docs/net-05-routing.md) | RIB/FIB, connected/static/dynamic, metrics, policy routing, VRF, ECMP and asymmetry |
+| [ARP and neighbour discovery](public/docs/net-06-arp.md) | ARP cache, gratuitous/proxy ARP, NDP, DAD, RAs and L2 troubleshooting |
+| [NAT foundations](public/docs/net-07-nat-foundations.md) | SNAT, DNAT, PAT, conntrack, hook order and what NAT breaks |
+| [Source NAT](public/docs/net-08-source-nat.md) | SNAT/masquerade, port allocation, return paths, CGNAT, hairpin and logging |
+| [Destination NAT](public/docs/net-09-destination-nat.md) | Port forwarding, VIPs, firewall tuples, hairpin, ALGs and DNAT troubleshooting |
+| [NAT troubleshooting](public/docs/net-10-nat-troubleshooting.md) | Conntrack, asymmetry, MTU/PMTUD, checksums, ALGs, port exhaustion and captures |
+| [IPv6 header](public/docs/net-11-ipv6-header.md) | Fixed header, extension chain, flow label, source-only fragmentation and 1280 MTU |
+| [IPv6 addressing](public/docs/net-12-ipv6-addressing.md) | Notation, GUA/ULA/link-local/multicast, IIDs, SLAAC versus DHCPv6 and anycast |
+| [IPv6 subnetting](public/docs/net-13-ipv6-subnetting.md) | Nibble boundaries, /48-/56-/64 plans, /127, summarisation and renumbering |
+| [IPv6 NDP and SLAAC](public/docs/net-14-ipv6-ndp.md) | RS/RA/NS/NA, flags, timers, DAD, first-hop selection and first-hop security |
+| [IPv6 routing](public/docs/net-15-ipv6-routing.md) | Link-local next hops, OSPFv3/IS-IS/BGP, anycast, ECMP and source selection |
+| [IPv6 firewalling](public/docs/net-16-ipv6-firewalling.md) | Essential ICMPv6, extension headers, RA Guard, ND inspection and policy |
+| [Dual stack](public/docs/net-17-dual-stack.md) | RFC 6724, Happy Eyeballs, A/AAAA steering, service parity and migration |
+| [IPv6 transition](public/docs/net-18-ipv6-transition.md) | NAT64/DNS64, 464XLAT, DS-Lite, 6rd, deprecated tunnels and troubleshooting |
+| [IPv4 versus IPv6](public/docs/net-19-ipv4-vs-ipv6.md) | Side-by-side differences across headers, discovery, NAT, routing and operations |
+| [Using the IP calculator](public/docs/net-20-ip-calculator.md) | Worked IPv4/IPv6 examples, verification tools and calculator limits |
+| [Packet-level troubleshooting](public/docs/net-21-troubleshooting.md) | Evidence ladder, dual-side captures, MTU, NAT, DNS and change control |
+| [Network reference](public/docs/net-22-reference.md) | Special ranges, prefix tables, protocol/ICMP types, commands and RFC index |
+| [IPv4 and IPv6 glossary](public/docs/net-glossary.md) | Every addressing, routing, NAT, security and operational term used in the track |
+
+The interactive [IPv4/IPv6 calculator](public/docs/net-20-ip-calculator.md) is at [`#/ipcalc`](#/ipcalc): network/broadcast, usable range, mask/wildcard, special-range classification, binary/expanded view and subnet split tables.
+
+Primary sources: [RFC 791](https://www.rfc-editor.org/rfc/rfc791) · [RFC 8200](https://www.rfc-editor.org/rfc/rfc8200) · [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291) · [RFC 4861](https://www.rfc-editor.org/rfc/rfc4861) · [RFC 3022](https://www.rfc-editor.org/rfc/rfc3022) · [RFC 4787](https://www.rfc-editor.org/rfc/rfc4787) · [RFC 4890](https://www.rfc-editor.org/rfc/rfc4890) · [RFC 6146](https://www.rfc-editor.org/rfc/rfc6146) · [RFC 8305](https://www.rfc-editor.org/rfc/rfc8305).
+
 The Markdown is the single source of truth: the site fetches and renders the same files you read on GitHub.
 
 ---
@@ -865,11 +918,11 @@ Learning/
 │   │       ├── tokens.js         Simulated JWTs, stores, token kinds
 │   │       ├── ui.js             Icons, toast, helpers
 │   │       ├── version.js        Build metadata + local clock formatting
-│   │       ├── pages/            Home, topic, learn, list, simulator, quiz, compare, selftest
-│   │       ├── scenarios/        112 scenario definitions + helpers
+│   │       ├── pages/            Home, topic, learn, list, simulator, quiz, IP calculator, compare, selftest
+│   │       ├── scenarios/        127 scenario definitions + helpers
 │   │       └── sim/              Layout geometry + the animation player
 │   ├── version.json              Local fallback; overwritten by Docker build
-│   └── docs/                     One hundred and forty Markdown chapters across ten tracks
+│   └── docs/                     One hundred and sixty-three Markdown chapters across eleven tracks
 ├── scripts/
 │   ├── verify.py                 Dependency-free static registry/link checks
 │   └── smoke.py                  Starts start.py and checks real HTTP responses
@@ -893,7 +946,7 @@ No bundler, no framework, no runtime dependency. The browser loads ES modules di
 
 ## How the simulation works
 
-- A fixed **1000 × 600** virtual topology per scenario layout (`onegate`, `docker`, `git`, `haproxy`, `esxtop`, `bind`, `ssh`, `revshell`, `pentest`, `keys`). Nodes are HTML positioned in percentages; wires are SVG paths in the same coordinate space.
+- A fixed **1000 × 600** virtual topology per scenario layout (`onegate`, `docker`, `git`, `haproxy`, `esxtop`, `bind`, `net`, `ssh`, `revshell`, `pentest`, `keys`). Nodes are HTML positioned in percentages; wires are SVG paths in the same coordinate space.
 - A scenario is plain data: `{ id, topic, layout, title, category, level, minutes, summary, nodes, nodeLabels, initial, variants, steps, notes, config, pitfalls }`.
 - A step is `{ from, to, badge, detail, channel, http, vault, tags }`.
 - The vault is recomputed from `initial` plus every step's `vault` operations (`add`, `del`, `clearStore`), so it is always consistent with the current step.
@@ -910,7 +963,7 @@ To add a scenario, create a file in `public/assets/js/scenarios/`, export the ob
 - **Smoke test** (`python3 scripts/smoke.py`) starts the real `start.py` launcher on a free port and checks the app shell, ES modules, Markdown, known SPA routes, unknown-path 404s, dot-segment traversal paths, `HEAD`, `OPTIONS`, `POST`, the `Server` header and security headers.
 - **Self-check** (`#/selftest`) validates scenario shape, actor IDs, channels, vault operations, token kinds, Markdown rendering and every doc fetch at runtime. It should report 100%.
 - **curl** the routes: `/`, `/assets/js/app.js`, `/docs/01-architecture.md`, `/version.json`, `/sim/bff-login` should be 200; `/.git/config`, `/admin` and `/server` should be 404.
-- Browser check: open `#/`, `#/topic/onegate`, `#/topic/docker`, `#/topic/git`, `#/topic/haproxy`, `#/topic/esxtop`, `#/topic/bind`, `#/topic/ssh`, `#/topic/revshell`, `#/topic/pentest`, `#/topic/keys`, `#/learn/haproxy-07-operations-upgrades`, `#/learn/esxtop-08-triage-reporting`, `#/learn/ssh-10-troubleshooting`, `#/learn/revshell-10-troubleshooting`, `#/learn/pentest-25-reporting-retest`, `#/learn/keys-21-hardening`, `#/sim/haproxy-https-request`, `#/sim/esxtop-batch-capture`, `#/sim/ssh-first-connection`, `#/sim/ssh-reverse-tunnel`, `#/sim/revshell-reverse-callback`, `#/sim/revshell-detect-respond`, `#/sim/pentest-engagement-scope`, `#/sim/pentest-ad-enum`, `#/sim/pentest-api-bola`, `#/sim/keys-entropy-keygen`, `#/sim/keys-tls-pq`, `#/sim/keys-ssh-pq`, `#/compare`, `#/quiz/haproxy`, `#/quiz/esxtop`, `#/quiz/ssh`, `#/quiz/revshell`, `#/quiz/pentest`, `#/quiz/keys`, `#/glossary`, `#/selftest`.
+- Browser check: open `#/`, `#/topic/onegate`, `#/topic/docker`, `#/topic/git`, `#/topic/haproxy`, `#/topic/esxtop`, `#/topic/bind`, `#/topic/net`, `#/topic/ssh`, `#/topic/revshell`, `#/topic/pentest`, `#/topic/keys`, `#/learn/haproxy-07-operations-upgrades`, `#/learn/esxtop-08-triage-reporting`, `#/learn/ssh-10-troubleshooting`, `#/learn/revshell-10-troubleshooting`, `#/learn/pentest-25-reporting-retest`, `#/learn/keys-21-hardening`, `#/learn/net-21-troubleshooting`, `#/sim/haproxy-https-request`, `#/sim/esxtop-batch-capture`, `#/sim/ssh-first-connection`, `#/sim/ssh-reverse-tunnel`, `#/sim/revshell-reverse-callback`, `#/sim/revshell-detect-respond`, `#/sim/pentest-engagement-scope`, `#/sim/pentest-ad-enum`, `#/sim/pentest-api-bola`, `#/sim/keys-entropy-keygen`, `#/sim/keys-tls-pq`, `#/sim/keys-ssh-pq`, `#/sim/net-ipv4-packet-journey`, `#/sim/net-source-nat`, `#/sim/net-ipv6-slaac`, `#/sim/net-nat64`, `#/ipcalc`, `#/compare`, `#/quiz/haproxy`, `#/quiz/esxtop`, `#/quiz/ssh`, `#/quiz/revshell`, `#/quiz/pentest`, `#/quiz/keys`, `#/quiz/net`, `#/glossary`, `#/selftest`.
 
 Both checks use only the Python standard library and run in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) on every push and pull request. The optional Node launcher is syntax-checked and smoke-tested separately.
 
@@ -920,7 +973,7 @@ If a chapter 404s, make sure you are serving `public/` (the launcher does) rathe
 
 ## Notes and disclaimers
 
-- **Everything is simulated.** Tokens, images, commits, container IDs, registry digests, hosts, captures, performance counters, SSH keys, certificates, handshakes, shells, listeners and network flows are illustrative. There are no third-party requests and no real infrastructure is touched; the app only fetches its own same-origin docs and `version.json`.
+- **Everything is simulated.** Tokens, images, commits, container IDs, registry digests, hosts, captures, performance counters, SSH keys, certificates, handshakes, IP packets, routes, NAT state, shells, listeners and network flows are illustrative. There are no third-party requests and no real infrastructure is touched; the app only fetches its own same-origin docs and `version.json`.
 - **Docker, Git and ESXtop examples are teaching paths.** Container names, ports, images, commits, hosts, captures and counter values are deliberately simple. Verify commands against your Docker/Compose, Git and ESXi versions before running them on a real host.
 - **The Git track scope is informed by [`RogerBergling/git-create`](https://github.com/RogerBergling/git-create)**, a safe menu-driven Git/GitHub assistant. This lab teaches the concepts and safety decisions; the tool itself is not required.
 - **Endpoint paths are illustrative.** Examples use `/mg-local/portal/...`, `/bff/login`, `/rp/callback`, `ONEGATE_BFF` and `X-CSRFTOKEN`. The Administration Manual names only `/mg-local/(realm)/bff/logout` and `/mg-local/(realm)/bff/accessToken`; the rest are examples. Real deployments generate their own paths, cookie names and menu labels; confirm them in your environment.
@@ -944,6 +997,7 @@ If a chapter 404s, make sure you are serving `public/` (the launcher does) rathe
 - **The keys/PQC track is simulation-only.** It does not generate real keys, create or sign certificates, contact a CA, load an HSM, run a handshake or scan an endpoint. Every key, fingerprint, certificate, serial, handshake and scan result is documentation data. Validate real deployments with the exact OpenSSL/OpenSSH versions (`openssl version`, `ssh -V`, `sshd -t`, `openssl s_client`, `openssl verify`) and a tested rollback.
 - **The keys/PQC track scope is informed by [`RogerBergling/key-scanner`](https://github.com/RogerBergling/key-scanner)**, an offline-first TLS/SSH future-readiness scanner with hybrid post-quantum checks and remediation guidance. This lab teaches the concepts and simulations; the scanner is not required, and no private key or scan target is imported into the site.
 - **Post-quantum support changes quickly.** Hybrid group names, OpenSSH versions, CA support and the CA/Browser Forum lifetime schedule are stated as of the track’s sources; verify the current standards, library and CA documentation before deployment.
+- **The IPv4/IPv6 track is simulation-only.** It does not send packets, query devices, change routes/NAT or scan networks. Every address, route, NAT state, capture and counter is documentation data. The IP calculator runs entirely in the browser and never transmits the input.
 - Reverse-shell and SSH techniques can be dual-use. The lab presents them for education, defensive engineering and authorized testing. It is not a C2, exploitation framework, evasion suite or persistence tool, and it is not a substitute for a professional penetration test and written authorization.
 - The lab is an unofficial study aid, not affiliated with the vendor. It is not a substitute for the product documentation or a security review.
 - No analytics, no external fonts, no CDN, no cookies. Chapter and quiz progress is stored in this browser's `localStorage` and never leaves the machine.

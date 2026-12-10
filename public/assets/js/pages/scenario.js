@@ -55,6 +55,11 @@ const DOCS_FOR = {
   'keys-tls': ['keys-08-x509-anatomy', 'keys-09-tls-handshake', 'keys-10-pki-operations', 'keys-11-certificate-creation', 'keys-12-key-algorithms'],
   'keys-pq': ['keys-14-quantum-threat', 'keys-15-pqc-algorithms', 'keys-16-pq-tls', 'keys-17-pq-ssh', 'keys-18-pq-certificates'],
   'keys-ops': ['keys-13-hardware-keys', 'keys-19-rotation-revocation', 'keys-20-monitoring-inventory', 'keys-21-hardening', 'keys-22-troubleshooting'],
+  'net-foundations': ['net-01-mental-model', 'net-02-ipv4-header', 'net-06-arp'],
+  'net-ipv4': ['net-03-ipv4-addressing', 'net-04-subnetting', 'net-05-routing'],
+  'net-nat': ['net-07-nat-foundations', 'net-08-source-nat', 'net-09-destination-nat', 'net-10-nat-troubleshooting'],
+  'net-ipv6': ['net-11-ipv6-header', 'net-12-ipv6-addressing', 'net-13-ipv6-subnetting', 'net-14-ipv6-ndp', 'net-15-ipv6-routing', 'net-16-ipv6-firewalling', 'net-17-dual-stack', 'net-18-ipv6-transition', 'net-19-ipv4-vs-ipv6'],
+  'net-ops': ['net-20-ip-calculator', 'net-21-troubleshooting', 'net-22-reference'],
 };
 
 const DOC_TITLES = {
@@ -177,6 +182,29 @@ const DOC_TITLES = {
   'keys-22-troubleshooting': 'Troubleshooting keys and handshakes',
   'keys-23-reference': 'Key, certificate and PQC reference',
   'keys-glossary': 'Keys and PQC glossary',
+  'net-01-mental-model': 'The network model',
+  'net-02-ipv4-header': 'IPv4 header',
+  'net-03-ipv4-addressing': 'IPv4 addressing',
+  'net-04-subnetting': 'IPv4 subnetting and VLSM',
+  'net-05-routing': 'Routing and longest prefix',
+  'net-06-arp': 'ARP and neighbour discovery',
+  'net-07-nat-foundations': 'NAT foundations',
+  'net-08-source-nat': 'Source NAT',
+  'net-09-destination-nat': 'Destination NAT',
+  'net-10-nat-troubleshooting': 'NAT troubleshooting',
+  'net-11-ipv6-header': 'IPv6 header',
+  'net-12-ipv6-addressing': 'IPv6 addressing',
+  'net-13-ipv6-subnetting': 'IPv6 subnetting',
+  'net-14-ipv6-ndp': 'IPv6 NDP and SLAAC',
+  'net-15-ipv6-routing': 'IPv6 routing',
+  'net-16-ipv6-firewalling': 'IPv6 firewalling',
+  'net-17-dual-stack': 'Dual stack',
+  'net-18-ipv6-transition': 'IPv6 transition',
+  'net-19-ipv4-vs-ipv6': 'IPv4 versus IPv6',
+  'net-20-ip-calculator': 'IP calculator',
+  'net-21-troubleshooting': 'Packet-level troubleshooting',
+  'net-22-reference': 'Network reference',
+  'net-glossary': 'IPv4 and IPv6 glossary',
 };
 
 export async function renderScenarioPage(view, id) {
