@@ -8,7 +8,7 @@ Key exchange is only half of TLS/SSH. Authentication depends on signatures: the 
 
 | Layer | Change | Difficulty |
 |---|---|---|
-| TLS KEX | Add hybrid group | Moderate; library/termintor support |
+| TLS KEX | Add hybrid group | Moderate; library/terminator support |
 | SSH KEX | Add hybrid KEX | Moderate; OpenSSH version |
 | TLS certificate | ML-DSA/composite chain | Hard; CA/client support |
 | SSH host key | ML-DSA host key | Not yet shipped by OpenSSH |

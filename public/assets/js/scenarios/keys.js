@@ -150,7 +150,7 @@ export const keysSshAuth = {
       detail:
         'Both sides exchange `SSH-2.0-...` and KEXINIT algorithm lists. The first mutually supported KEX, host-key, cipher and MAC choices win.\n\nA mismatch is a negotiation failure, not a user-auth failure.',
       http: {
-        req: 'SSH-2.0-OpenSSH_9.8\nKEXINIT: kex=mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256',
+        req: 'SSH-2.0-OpenSSH_9.9\nKEXINIT: kex=mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com,curve25519-sha256',
         res: 'KEXINIT accepted\nkex: mlkem768x25519-sha256',
       },
       vault: [
@@ -306,7 +306,7 @@ export const keysSshCertificates = {
       detail:
         'Add the compromised serial/key to a KRL, configure `RevokedKeys`, reload and verify the certificate is rejected. A KRL that is not loaded is false confidence.',
       http: {
-        req: '# ssh-keygen -k -f /etc/ssh/ca/revoked.krl "serial: 4211"\n# sshd -T | grep revokedkeys',
+        req: '# echo "serial: 4211" > /etc/ssh/ca/krl-spec\n# ssh-keygen -k -f /etc/ssh/ca/revoked.krl -s /etc/ssh/ca/user_ca.pub /etc/ssh/ca/krl-spec\n# sshd -T | grep revokedkeys',
         res: 'RevokedKeys /etc/ssh/ca/revoked.krl\nserial 4211 rejected',
       },
       vault: [
@@ -809,7 +809,7 @@ export const keysSshPq = {
       detail:
         'The client and server exchange KEXINIT lists. The first mutually supported algorithm wins. A modern client will offer both ML-KEM and sntrup if built with support.\n\nNegotiation happens before user authentication.',
       http: {
-        req: 'client KEXINIT: mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256\nserver KEXINIT: same',
+        req: 'client KEXINIT: mlkem768x25519-sha256,sntrup761x25519-sha512@openssh.com,curve25519-sha256\nserver KEXINIT: same',
         res: 'kex: mlkem768x25519-sha256',
       },
       tags: ['KEXINIT', 'negotiation', 'client support'],

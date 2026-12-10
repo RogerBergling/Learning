@@ -77,7 +77,7 @@ RRSIG expiration is an outage timer. Monitor it like a certificate:
 - Check `rndc dnssec -status` regularly.
 - Check disk space for the key directory and journal.
 
-A signer can stop for reasons unrelated to DNSSEC: a full disk, a read-only mount, a clock jump, a permissions change or a broken key directory. The zone may still answer unsigned data until the signatures expire.
+A signer can stop for reasons unrelated to DNSSEC: a full disk, a read-only mount, a clock jump, a permissions change or a broken key directory. With inline-signing the zone may still answer with the existing signed data and aging signatures until they expire.
 
 ## Algorithms and key sizes
 

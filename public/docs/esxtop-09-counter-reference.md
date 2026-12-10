@@ -9,13 +9,14 @@ This is the reference page for the counters used throughout the track. Use it af
 ### Scheduling equation
 
 ```text
-100% = %RUN + %RDY + %CSTP + %WAIT
+100% = %RUN + %RDY + %WAIT
 %USED ≈ %RUN + %SYS - %OVRLP
+%RDY includes %MLMTD and %CSTP
+%WAIT includes %IDLE and %SWPWT
 ```
 
 - `%RUN` is scheduled time.
-- `%RDY` is ready but not scheduled.
-- `%CSTP` is ready but waiting for co-scheduling.
+- `%RDY` is ready but not scheduled; `%MLMTD` (limit) and `%CSTP` (co-stop) are parts of it.
 - `%WAIT` is blocked or idle; it includes `%IDLE` and `%SWPWT`.
 
 ### Per-world counters

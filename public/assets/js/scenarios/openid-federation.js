@@ -137,7 +137,7 @@ Accept: application/entity-statement+jwt`,
       res: `HTTP/1.1 200 OK
 Content-Type: application/entity-statement+jwt
 
-eyJhbGciOiJSUzI1NiIsImtpZCI6ImZlZC1rZXktMSIsInR5cCI6ImVudGl0eS1zdGF0ZW1lbnQranD1...`,
+eyJhbGciOiJSUzI1NiIsImtpZCI6Im9wLWZlZC0xIiwidHlwIjoiZW50aXR5LXN0YXRlbWVudCtqd3QifQ...`,
     },
     vault: [add('frontend', opEntityConfiguration)],
     tags: ['entity configuration', 'well-known'],

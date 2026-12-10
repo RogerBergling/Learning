@@ -53,7 +53,7 @@ Content-Type: application/json
 {
   "realm": "corp",
   "subject": "roger.lind",
-  "requested_attributes": ["department", "roles", "costCentre"]
+  "requested_attributes": ["department", "roles", "costCentre", "mail"]
 }`,
         res: `HTTP/1.1 200 OK
 Content-Type: application/json

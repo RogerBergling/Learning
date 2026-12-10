@@ -242,6 +242,7 @@ function initTheme() {
   toggle.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
+    document.documentElement.style.colorScheme = next;
     syncToggleLabel();
     try {
       localStorage.setItem('og-theme', next);

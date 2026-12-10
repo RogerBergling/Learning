@@ -1,4 +1,4 @@
-import { add, ITEM, CFG, cfg } from './helpers.js';
+import { add, del, ITEM, CFG, cfg } from './helpers.js';
 
 export const legacyProxySso = {
   id: 'legacy-proxy-sso',
@@ -81,6 +81,7 @@ X-USERID: roger.lind`,
     {
       from: 'user', to: 'og.proxy', badge: 'logout',
       detail: 'Logout clears the OneGate session. The legacy app never had a session of its own — the proxy simply stops forwarding an identity.',
+      vault: [del('onegate', 'sess')],
       tags: ['central logout'],
     },
   ],

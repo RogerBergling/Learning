@@ -1,4 +1,4 @@
-import { add, ITEM, CFG, cfg } from './helpers.js';
+import { add, del, ITEM, CFG, cfg } from './helpers.js';
 
 export const fedOidcInbound = {
   id: 'fed-oidc-inbound',
@@ -34,7 +34,8 @@ export const fedOidcInbound = {
 Location: https://login.partner.com/authorize?
   client_id=og-federation&response_type=code
   &redirect_uri=https%3A%2F%2Flogin.example.com%2Fmg-local%2Fportal%2Frp%2Fcallback
-  &scope=openid%20profile%20email&state=2f91…&nonce=77ab…`,
+  &scope=openid%20profile%20email&state=2f91…&nonce=77ab…
+  &code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256`,
       },
       tags: ['front channel'],
     },
@@ -59,6 +60,7 @@ Location: https://login.partner.com/authorize?
       from: 'og.rp', to: 'idp', badge: 'POST /token',
       detail: 'Back channel exchange at the partner: code + verifier + OneGate\'s client credentials. The partner tokens arrive server-to-server and never touch the browser.',
       channel: 'back',
+      vault: [del('browser', 'code')],
       http: {
         req: `POST /token HTTP/1.1
 Host: login.partner.com
@@ -376,8 +378,7 @@ Content-Type: text/html
 const SAML_SP_RESPONSE = `<?xml version="1.0"?>
 <samlp:Response xmlns:samlp="urn:oasis:names:tc:SAML:2.0:protocol"
   ID="_p991" Version="2.0" IssueInstant="2026-10-28T21:20:11Z"
-  Destination="https://login.example.com/mg-local/portal/saml/acs"
-  InResponseTo="_og-4421">
+  Destination="https://login.example.com/mg-local/portal/saml/acs">
   <saml:Issuer xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion">
     https://idp.partner.com/saml
   </saml:Issuer>
@@ -390,6 +391,11 @@ const SAML_SP_RESPONSE = `<?xml version="1.0"?>
         anna@partner.com
       </saml:NameID>
     </saml:Subject>
+    <saml:AuthnStatement AuthnInstant="2026-10-28T21:14:03Z">
+      <saml:AuthnContext>
+        <saml:AuthnContextClassRef>urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport</saml:AuthnContextClassRef>
+      </saml:AuthnContext>
+    </saml:AuthnStatement>
     <saml:Conditions NotBefore="2026-10-28T21:19:41Z"
       NotOnOrAfter="2026-10-28T21:25:41Z">
       <saml:AudienceRestriction>

@@ -22,6 +22,12 @@ LICENSE
 docs
 start.sh
 start.bat
+server.mjs
+package.json
+.editorconfig
+.gitattributes
+.gitleaks.toml
+.env.example
 OneGate Administration Manual.pdf
 
 # git-create: Docker context safety patterns

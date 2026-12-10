@@ -90,7 +90,7 @@ Location: https://login.example.com/mg-local/portal/authorize?
       http: {
         req: `POST /mg-local/portal/token HTTP/1.1
 Host: login.example.com
-Authorization: Basic YsZmZi1wb3J0YWw6…
+Authorization: Basic YmZmLXBvcnRhbDo=
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=authorization_code
@@ -264,7 +264,8 @@ Location: https://login.partner.com/oauth2/v2.0/authorize?
   &response_type=code
   &redirect_uri=https%3A%2F%2Flogin.example.com%2Fmg-local%2Fportal%2Frp%2Fcallback
   &scope=openid%20profile%20email
-  &state=8f2c1d…&nonce=3b91ae…`,
+  &state=8f2c1d…&nonce=3b91ae…
+  &code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256`,
       },
       tags: ['front channel'],
     },
@@ -325,6 +326,7 @@ grant_type=authorization_code&code=…&redirect_uri=…
     {
       from: 'og.rp', to: 'og.bff', badge: 'authenticated session', channel: 'internal',
       detail: 'The RP now has a verified federated identity and a local session. The BFF completes its own login transaction and reads the identity/tokens from the RP context. The SPA still has nothing but a cookie.',
+      vault: [del('onegate', 'tx')],
       tags: ['RP → BFF', 'local session'],
     },
     {
@@ -630,7 +632,7 @@ X-CSRFTOKEN: 7d1c…`,
       http: {
         req: `POST /mg-local/portal/revoke HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
-Authorization: Basic YsZmZi1wb3J0YWw6…
+Authorization: Basic YmZmLXBvcnRhbDo=
 
 token=rt_9Kd2…&token_type_hint=refresh_token`,
       },

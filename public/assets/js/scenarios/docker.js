@@ -24,8 +24,8 @@ export const dockerRun = {
         '`docker run` is a client command. The CLI reads your current context, sends an API request to the Docker Engine, and the Engine does the work.\n\nThe `-d` means detached: start the process in the background. `-p 8003:8080` maps host port 8003 to container port 8080. The container port must be the port the process actually listens on inside the container.',
       channel: 'cli',
       http: {
-        req: `$ docker run -d \\\n    --name learning-lab \\\n    -p 8003:8080 \\\n    ghcr.io/rogerbergling/learning:latest`,
-        res: `Unable to find image locally\ndocker: pulling from ghcr.io/rogerbergling/learning...\n<container id>`,
+        req: `$ docker run -d \\\n    --name learning-lab \\\n    -p 8003:8080 \\\n    -v learning-lab-data:/data \\\n    ghcr.io/rogerbergling/learning:latest`,
+        res: `Unable to find image locally\nlatest: Pulling from rogerbergling/learning\n<container id>`,
       },
       tags: ['CLI → daemon', 'published port', 'detached'],
     },
@@ -67,7 +67,7 @@ export const dockerRun = {
     {
       from: 'container', to: 'volume', badge: 'mount data', channel: 'network',
       detail:
-        'A named volume is the right place for data that must survive a container replacement. The container filesystem is disposable; volumes and bind mounts are how you separate state from the process.\n\nUse a bind mount when you deliberately want a host path visible in the container. Use a named volume for database and application state that Docker should manage.',
+        'A named volume is the right place for data that must survive a container replacement. The `-v learning-lab-data:/data` flag creates the volume on first use and mounts it at `/data`. The container filesystem is disposable; volumes and bind mounts are how you separate state from the process.\n\nUse a bind mount when you deliberately want a host path visible in the container. Use a named volume for database and application state that Docker should manage.',
       vault: [add('volume', ITEM.volume({ id: 'data', name: 'learning-lab data', meta: 'survives docker rm' }))],
       tags: ['volume', 'persistence', 'state'],
     },
@@ -303,9 +303,16 @@ services:
     mem_reservation: 32m
     memswap_limit: 100m
     ports:
-      - "8003:8080"
+      - "127.0.0.1:8003:8080"
     restart: unless-stopped
-    pull_policy: always
+    pull_policy: if_not_present
+    read_only: true
+    environment:
+      APP_THEME: \${APP_THEME:-dark}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
 `,
       }))],
       tags: ['compose project', 'declarative', 'name'],
@@ -313,7 +320,7 @@ services:
     {
       from: 'project', to: 'daemon', badge: 'docker compose up -d', channel: 'cli',
       detail:
-        'Compose parses the file, checks the project name and creates the missing network, volume, containers and image if necessary. `-d` means detached.\n\nIf `image:` is present, Compose uses that image. If `build:` is present, it builds first. `pull_policy: always` asks Compose to pull before starting; it does not make an already-running container change image by itself.',
+        'Compose parses the file, checks the project name and creates the missing network, volume, containers and image if necessary. `-d` means detached.\n\nIf `image:` is present, Compose uses that image. If `build:` is present, it builds first. `pull_policy: if_not_present` keeps an already-pulled image; updates stay explicit with `docker compose pull`.',
       http: {
         req: `$ docker compose up -d\n[+] Running 3/3\n ✔ Network learning-lab_default  Created\n ✔ Container learning-lab        Started`,
       },
@@ -392,7 +399,7 @@ services:
       '`memswap_limit: 100m` — same as memory means no swap; choose deliberately for latency-sensitive services.',
       '`ports: "8003:8080"` — host port 8003 to container port 8080. Bind `127.0.0.1:8003:8080` for local-only access.',
       '`restart: unless-stopped` — restart on crash and boot, except when an operator deliberately stopped it.',
-      '`pull_policy: always` — pull before starting; use a pinned tag/digest for reproducible deployments.',
+      '`pull_policy: if_not_present` — keep the local image; update explicitly with `docker compose pull` and a digest review.',
       '`read_only: true` — the container filesystem is read-only; use tmpfs or a volume for writable paths.',
       '`security_opt: no-new-privileges:true` — prevents privilege escalation through setuid binaries.',
       '`cap_drop: ALL` — drops Linux capabilities the static server does not need.',

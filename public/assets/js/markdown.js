@@ -33,8 +33,8 @@ function inline(text) {
     codes.push(c);
     return `\u0000${codes.length - 1}\u0000`;
   });
-  t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, url) => `<img alt="${alt}" src="${safeUrl(url)}">`);
-  t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => `<a href="${safeUrl(url)}">${label}</a>`);
+  t = t.replace(/!\[([^\]]*)\]\(((?:[^()\s]|\([^()]*\))*)\)/g, (_, alt, url) => `<img alt="${alt}" src="${safeUrl(url)}">`);
+  t = t.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()]*\))*)\)/g, (_, label, url) => `<a href="${safeUrl(url)}">${label}</a>`);
   t = t.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
   t = t.replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>');
   t = t.replace(/(^|[\s(])_([^_\n]+)_/g, '$1<em>$2</em>');
@@ -43,7 +43,7 @@ function inline(text) {
   return t;
 }
 
-const isTableSep = (line) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(line);
+const isTableSep = (line) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line);
 const splitRow = (line) => line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
 
 function buildList(items, idx, indent) {

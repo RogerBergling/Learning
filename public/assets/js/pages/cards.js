@@ -8,7 +8,7 @@ export function scenarioCard(s) {
     <div class="card-meta">
       <span class="pill ${s.level === 'advanced' ? 'violet' : 'accent'}">${level}</span>
       <span class="pill">${esc(cat)}</span>
-      ${s.modes ? '<span class="pill ok">JWT / opaque</span>' : ''}
+      ${s.modes ? `<span class="pill ok">${esc(s.modeLabel || 'Two modes')}</span>` : ''}
     </div>
     <h3>${esc(s.title)}</h3>
     <p>${esc(s.summary)}</p>

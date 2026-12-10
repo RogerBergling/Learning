@@ -297,7 +297,8 @@ function checkVault(initial = {}, prefix, ops = null) {
   return { errors };
 }
 
-function paint(view, rows) {
+function paint(view, rows, isCurrent) {
+  if (isCurrent && !isCurrent()) return;
   const failed = rows.filter((r) => !r.ok);
   const passed = rows.length - failed.length;
   const pct = rows.length ? Math.round((passed / rows.length) * 100) : 0;

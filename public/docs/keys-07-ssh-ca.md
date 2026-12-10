@@ -111,7 +111,7 @@ Host certificates scale host-key rotation: clients trust the CA, not every host 
 
 ## Revocation
 
-- **KRL:** `ssh-keygen -k -f revoked.krl key.pub` or `ssh-keygen -k -f revoked.krl "serial: 4211"` creates a Key Revocation List; server `RevokedKeys`.
+- **KRL:** revoke by public key (`ssh-keygen -k -f revoked.krl key.pub`) or by serial with a spec file: `echo "serial: 4211" > krl-spec && ssh-keygen -k -f revoked.krl -s user_ca.pub krl-spec`. The server loads it with `RevokedKeys`.
 - **Remove from authorized_keys** if the key is also static.
 - **Short validity** reduces the window.
 - **Serial tracking** lets you identify and revoke a specific certificate.

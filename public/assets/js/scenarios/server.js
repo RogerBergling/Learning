@@ -108,7 +108,7 @@ Cache-Control: no-store
         add('frontend', ITEM.access()),
         add('frontend', ITEM.id()),
         add('frontend', ITEM.refresh()),
-        del('frontend', 'code'),
+        del('frontend', 'tx'),
         del('browser', 'code'),
       ],
       tags: ['tokens server-side'],

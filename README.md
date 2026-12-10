@@ -2,7 +2,7 @@
 
 # Learning Lab
 
-**Project facts (2026-12-09):** version **2.9.0** · browser SPA + Python/Node static server · 6024 static checks, 60 smoke tests · MIT licensed.
+**Project facts (2026-12-10):** version **2.9.0** · browser SPA + Python/Node static server · 6137 static checks, 69 smoke tests · MIT licensed.
 
 [![CI](https://github.com/RogerBergling/Learning/actions/workflows/ci.yml/badge.svg)](https://github.com/RogerBergling/Learning/actions/workflows/ci.yml)
 
@@ -903,7 +903,7 @@ To add a scenario, create a file in `public/assets/js/scenarios/`, export the ob
 ## Verification
 
 - **Static checks** (`python3 scripts/verify.py`) validate the document and scenario registries, quiz data, internal links, actors, token stores, assets, search wiring, packaging metadata and server headers without a browser.
-- **Smoke test** (`python3 scripts/smoke.py`) starts the real `start.py` launcher on a free port and checks the app shell, ES modules, Markdown, known SPA routes, unknown-path 404s, `HEAD`, the `Server` header and security headers.
+- **Smoke test** (`python3 scripts/smoke.py`) starts the real `start.py` launcher on a free port and checks the app shell, ES modules, Markdown, known SPA routes, unknown-path 404s, dot-segment traversal paths, `HEAD`, `OPTIONS`, `POST`, the `Server` header and security headers.
 - **Self-check** (`#/selftest`) validates scenario shape, actor IDs, channels, vault operations, token kinds, Markdown rendering and every doc fetch at runtime. It should report 100%.
 - **curl** the routes: `/`, `/assets/js/app.js`, `/docs/01-architecture.md`, `/version.json`, `/sim/bff-login` should be 200; `/.git/config`, `/admin` and `/server` should be 404.
 - Browser check: open `#/`, `#/topic/onegate`, `#/topic/docker`, `#/topic/git`, `#/topic/haproxy`, `#/topic/esxtop`, `#/topic/bind`, `#/topic/ssh`, `#/topic/revshell`, `#/topic/pentest`, `#/topic/keys`, `#/learn/haproxy-07-operations-upgrades`, `#/learn/esxtop-08-triage-reporting`, `#/learn/ssh-10-troubleshooting`, `#/learn/revshell-10-troubleshooting`, `#/learn/pentest-25-reporting-retest`, `#/learn/keys-21-hardening`, `#/sim/haproxy-https-request`, `#/sim/esxtop-batch-capture`, `#/sim/ssh-first-connection`, `#/sim/ssh-reverse-tunnel`, `#/sim/revshell-reverse-callback`, `#/sim/revshell-detect-respond`, `#/sim/pentest-engagement-scope`, `#/sim/pentest-ad-enum`, `#/sim/pentest-api-bola`, `#/sim/keys-entropy-keygen`, `#/sim/keys-tls-pq`, `#/sim/keys-ssh-pq`, `#/compare`, `#/quiz/haproxy`, `#/quiz/esxtop`, `#/quiz/ssh`, `#/quiz/revshell`, `#/quiz/pentest`, `#/quiz/keys`, `#/glossary`, `#/selftest`.

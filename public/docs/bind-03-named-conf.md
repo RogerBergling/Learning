@@ -179,7 +179,7 @@ Dynamic updates belong in `update-policy`, not a broad `allow-update`:
 
 ```text
 update-policy {
-    grant "dhcp-key" self *.dhcp.example.com. A AAAA PTR;
+    grant "dhcp-key" wildcard *.dhcp.example.com. A AAAA PTR;
 };
 ```
 

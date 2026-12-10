@@ -481,6 +481,6 @@ function notFound(slug) {
       <h1>No chapter called “${esc(slug)}”</h1>
       <p class="page-lede">The address may be from an older version of the site. Here is the full table of contents.</p>
     </div>
-    <div class="cards">${DOCS.map(docCard).join('')}</div>
+    <div class="cards">${DOCS.map((d) => docCard(d, false)).join('')}</div>
     <p style="margin-top:1.4rem"><a href="#/learn">← All chapters</a></p>`;
 }

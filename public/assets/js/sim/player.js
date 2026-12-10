@@ -12,14 +12,14 @@ const CHANNELS = {
   saml: 'SAML',
   cli: 'local CLI',
   engine: 'Docker engine',
-  network: 'container network',
+  network: 'network path',
   registry: 'registry',
   git: 'Git transport',
   ci: 'CI runner',
   deploy: 'deployment',
-  host: 'ESXi host',
+  host: 'host / control plane',
   storage: 'storage path',
-  guest: 'guest I/O',
+  guest: 'process context',
   report: 'analysis',
   dns: 'DNS query',
   dnssec: 'DNSSEC',
@@ -630,10 +630,11 @@ export class SimPlayer {
   updateNodes(step) {
     const active = new Set([step.from, step.to]);
     if (step.channel === 'internal' && step.from === step.to) active.add(step.from);
-    const ogActive = [...active].some((a) => a.startsWith('og.'));
+    const groupIds = (this.layout.groups || []).map((g) => g.id);
+    const groupActive = (id) => [...active].some((a) => a === id || a.startsWith(`${id}.`));
     this.qa('[data-node]').forEach((el) => {
       const id = el.dataset.node;
-      const isActive = active.has(id) || (id === 'onegate' && ogActive);
+      const isActive = active.has(id) || groupIds.some((gid) => id === gid && groupActive(gid));
       const isTarget = step.to === id;
       el.classList.toggle('is-active', isActive);
       el.classList.toggle('is-target', isTarget && isActive);
@@ -1043,6 +1044,22 @@ function explainKind(kind) {
     cryptopolicy: 'A crypto policy is an allow-list of protocol versions, KEX, ciphers, MACs, keys and certificate profiles. It is only effective when deployed and verified.',
     ctlog: 'Certificate Transparency logs make certificate issuance publicly auditable. Monitor for unexpected names, CAs and issuance patterns.',
     ocsp: 'OCSP, CRLs and KRLs communicate revocation. A status is only useful if the verifier checks it and the response is fresh.',
+    dnsquery: 'A DNS query is a name, type and flags (RD, DO) sent to a resolver or server. The response is an answer, referral or negative result — read the RCODE and sections before acting.',
+    dnsanswer: 'A DNS answer has ANSWER, AUTHORITY and ADDITIONAL sections. AA means authoritative, RA means recursion available, AD means validated by the resolver. TTL governs caching, not freshness of truth.',
+    bindconf: 'named.conf is the configuration contract: options, zones, keys, ACLs and logging. It is only effective after `named-checkconf` passes and BIND is reloaded.',
+    zone: 'A zone is the authoritative dataset for a name space. Check the SOA serial, the master file, the journal and the replication state before editing.',
+    record: 'A DNS record maps a name to data of one type (A, AAAA, CNAME, MX, TXT…). CNAME cannot share a name with other data, and delegation lives in the parent zone.',
+    rrset: 'An RRset is all records with the same name, type and class. DNSSEC signs RRSets as a unit — any single change changes the signature set.',
+    dnskey: 'A DNSKEY publishes the public keys of a zone. KSK flags (257) mark key-signing keys; ZSK flags (256) sign the zone data.',
+    ds: 'A DS record in the parent zone binds a child KSK by key tag, algorithm and digest. It is the link in the chain of trust.',
+    rrsig: 'An RRSIG proves an RRset with a zone key. Check the signer, key tag, algorithm, inception/expiry and the original TTL.',
+    nsec: 'NSEC/NSEC3 prove that a name or type does not exist. They also enable zone walking unless NSEC3 opt-out and random salt are used.',
+    tsig: 'TSIG authenticates a transaction (transfer, update, notify) with a shared key. Check the key name, algorithm, secret and the clock on both sides.',
+    journal: 'The journal holds unmerged IXFR/dynamic-update state. It is part of the zone data and must be backed up and kept writable.',
+    cache: 'The resolver cache is a TTL-limited copy of earlier answers. It can serve stale, negative or lame data — clear it deliberately and confirm the source before trusting it.',
+    dnsacl: 'A BIND ACL names address prefixes for allow-query, allow-recursion, allow-transfer and friends. Recursion open to the internet is an abuse magnet.',
+    bindpolicy: 'BIND policy is the effective allow/deny state for query, recursion, transfer, update and RPZ. Check `named-checkconf` and the running view, not just the intended one.',
+    dnserror: 'A DNS error is an RCODE (SERVFAIL, REFUSED, NXDOMAIN…) plus context. Separate resolver-side failure from authoritative NODATA and from DNSSEC bogus.',
   };
   return map[kind] || 'Simulated credential.';
 }
@@ -1071,6 +1088,7 @@ function channelRule(step, topic = 'onegate') {
     const rules = {
       front: 'The client sends a DNS query with RD=1 and receives the resolver response. Check qname, qtype, flags, RCODE and whether the answer came from cache.',
       back: 'This is a DNS response on its way back. Check AA, RA, AD, TTL, the answer and authority sections, and whether a negative answer was cached.',
+      network: 'This is a hop between hosts on the wire: a client-to-server query, a DHCP lease, a router forward or a firewall decision. Check addresses, ports and whether the packet is actually allowed through.',
       dns: 'This is an iterative DNS query on port 53. Check the referral path, glue, whether the target is authoritative or recursive, and the actual RCODE.',
       dnssec: 'This is a DNSSEC validation step. Check DS↔DNSKEY match, RRSIG validity, signer, key tag, algorithm and the trust anchor.',
       xfer: 'This is zone replication over TCP/53. Check SOA serial, NOTIFY, AXFR/IXFR, TSIG and the journal.',
@@ -1200,6 +1218,11 @@ function channelChecks(step, topic = 'onegate') {
         'Write down the exact qname, qtype, resolver and flags (RD, DO).',
         'Read the RCODE and the ANSWER/AUTHORITY sections before changing anything.',
         'Check whether the answer came from cache or from an authoritative server.',
+      ],
+      network: [
+        'Confirm the addresses, ports and interfaces on both ends of the hop.',
+        'Check DHCP leases, router forwarding and firewall rules that can block the packet.',
+        'A client problem can look like a server problem when the path is broken.',
       ],
       back: [
         'Confirm AA, RA and AD; each means something different.',

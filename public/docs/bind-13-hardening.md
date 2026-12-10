@@ -85,7 +85,7 @@ zone "example.com" {
 zone "dhcp.example.com" {
     type primary;
     update-policy {
-        grant "dhcp-key" self *.dhcp.example.com. A AAAA PTR;
+        grant "dhcp-key" wildcard *.dhcp.example.com. A AAAA PTR;
     };
 };
 ```

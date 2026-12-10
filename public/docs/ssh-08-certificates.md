@@ -40,7 +40,7 @@ ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519_lab -C "lab@example.com"
 ssh-keygen -s /etc/ssh/ca/user_ca \
     -I deploy-2026-12-03 \
     -n deploy \
-    -V 08:00:00:09:00:00 \
+    -V 202612030800:202612030900 \
     ~/.ssh/id_ed25519_lab.pub
 ```
 
@@ -86,7 +86,7 @@ Critical options are enforced by the server:
 ssh-keygen -s user_ca \
     -I deploy-2026-12-03 \
     -n deploy \
-    -V 08:00:00:09:00:00 \
+    -V 202612030800:202612030900 \
     -O force-command=/usr/local/bin/deploy \
     -O source-address=198.51.100.0/24 \
     -O no-pty \
@@ -153,8 +153,11 @@ Short validity plus a signing service is the core of modern SSH access platforms
 When a key or certificate is compromised, use a Key Revocation List:
 
 ```bash
-ssh-keygen -k -f /etc/ssh/ca/revoked.krl
-ssh-keygen -k -f /etc/ssh/ca/revoked.krl -s /etc/ssh/ca/user_ca.pub <serial-or-key>
+# Revoke a public key directly:
+ssh-keygen -k -f /etc/ssh/ca/revoked.krl /path/to/stolen-key.pub
+# Or revoke a certificate serial through a spec file:
+echo "serial: 4211" > /etc/ssh/ca/krl-spec
+ssh-keygen -k -f /etc/ssh/ca/revoked.krl -s /etc/ssh/ca/user_ca.pub /etc/ssh/ca/krl-spec
 ```
 
 Server configuration:

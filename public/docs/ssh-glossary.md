@@ -144,7 +144,7 @@ Every term used in the SSH track, in one place. Each entry is a short operationa
 
 **Algorithm policy** — The allow-list of KEX, host-key, cipher and MAC algorithms.
 
-**Post-quantum KEX** — A hybrid key exchange such as `sntrup761x25519-sha512` that combines classical and post-quantum secrecy.
+**Post-quantum KEX** — A hybrid key exchange such as `sntrup761x25519-sha512@openssh.com` that combines classical and post-quantum secrecy.
 
 **SSH over TLS** — Carrying SSH inside a TLS connection, often through `sslh`, `stunnel`, HAProxy or `openssl s_client`. It does not replace SSH authentication or authorization.
 

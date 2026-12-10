@@ -50,7 +50,7 @@ Modern ciphers such as `chacha20-poly1305@openssh.com` and `aes256-gcm@openssh.c
 
 The client and server each send `SSH_MSG_KEXINIT` with ordered lists:
 
-- key exchange algorithms (`curve25519-sha256`, `sntrup761x25519-sha512`, …)
+- key exchange algorithms (`curve25519-sha256`, `sntrup761x25519-sha512@openssh.com`, …)
 - host key algorithms (`ssh-ed25519`, `rsa-sha2-512`, …)
 - encryption ciphers (`chacha20-poly1305@openssh.com`, `aes256-gcm@openssh.com`, …)
 - MAC algorithms (for non-AEAD ciphers)

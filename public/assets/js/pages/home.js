@@ -26,7 +26,7 @@ function topicCard(topic) {
     </a>` : `<div class="topic-project-mini is-note">
       <span class="topic-project-mini-head">${icon('book', 13)} Learning-only track</span>
       <strong>No companion tool</strong>
-      <p>Every OneGate role is simulated inside this lab; no external project is required.</p>
+      <p>Every ${esc(topic.shortTitle)} role is simulated inside this lab; no external project is required.</p>
     </div>`}
   </article>`;
 }
@@ -80,7 +80,7 @@ export function renderHome(view) {
     <section class="section-head">
       <div>
         <h2>Choose your track</h2>
-        <p>Ten independent curricula. Each one has chapters, simulations, a glossary and production checklists.</p>
+        <p>${TOPIC_ORDER.length} independent curricula. Each one has chapters, simulations, a glossary and production checklists.</p>
       </div>
     </section>
     <div class="topic-grid">

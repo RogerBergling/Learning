@@ -539,6 +539,9 @@ export function materialize(item, ctx = {}) {
     case 'ocsp':
       out.value = item.value || 'OCSP: good\nCRL: not revoked\nKRL: serial 4211 not listed';
       break;
+    case 'cache':
+      out.value = item.value || 'RRset cache entry\nqname · qtype · TTL remaining\nsource: authoritative answer';
+      break;
     default:
       out.value = String(item.value ?? pseudo(seed, 32));
   }

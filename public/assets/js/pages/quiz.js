@@ -33,7 +33,7 @@ function questionMarkup(question, index, savedAnswers) {
     <legend>
       <span class="quiz-num">${String(index + 1).padStart(2, '0')}</span>
       <span class="quiz-question">${esc(question.question)}</span>
-      <span class="pill">${esc(question.topic)}</span>
+      <span class="pill">${esc(question.area || TOPICS[question.track]?.shortTitle || '')}</span>
     </legend>
     <div class="quiz-options">
       ${question.options.map((option, optionIndex) => `<label class="quiz-option">

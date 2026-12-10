@@ -152,12 +152,12 @@ export const HAPROXY_NODES = {
 };
 
 export const HAPROXY_SUBNODES = {
-  'haproxy.fe': { name: 'Frontend', sub: 'bind · TLS', x: 400, y: 210 },
+  'haproxy.fe': { name: 'Frontend', sub: 'bind · TLS', x: 372, y: 210 },
   'haproxy.acl': { name: 'ACL router', sub: 'use_backend order', x: 500, y: 210 },
-  'haproxy.be': { name: 'Backend', sub: 'servers · checks', x: 600, y: 210 },
-  'haproxy.tls': { name: 'TLS terminator', sub: 'loopback / SNI', x: 400, y: 330 },
+  'haproxy.be': { name: 'Backend', sub: 'servers · checks', x: 628, y: 210 },
+  'haproxy.tls': { name: 'TLS terminator', sub: 'loopback / SNI', x: 372, y: 330 },
   'haproxy.health': { name: 'Health checks', sub: 'rise · fall · backup', x: 500, y: 330 },
-  'haproxy.logs': { name: 'Logs & stats', sub: 'timeouts · errors', x: 600, y: 330 },
+  'haproxy.logs': { name: 'Logs & stats', sub: 'timeouts · errors', x: 628, y: 330 },
 };
 
 /* ----------------------------------------------------------------- ESXtop */

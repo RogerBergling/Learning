@@ -94,7 +94,7 @@ export const bindRecursiveQuery = {
       detail:
         'The resolver receives the answer, validates DNSSEC if DO was set and validation is enabled, then caches the RRset for its TTL (3600 seconds here).\n\nThe cache entry is keyed by name, type and class, with the validated state. A later query for the same RRset can be answered without touching the authoritative server.',
       http: {
-        res: ';; flags: qr aa rd ra ad\n;; ANSWER SECTION:\nwww.example.com. 3600 IN A 192.0.2.80',
+        res: ';; flags: qr aa\n;; ANSWER SECTION:\nwww.example.com. 3600 IN A 192.0.2.80',
       },
       vault: [
         add('resolver', ITEM.cache({ id: 'hit', name: 'Validated cache entry', meta: 'www.example.com A · TTL 3600', value: 'www.example.com. 3600 IN A 192.0.2.80\nvalidation: secure (AD=1)' })),
@@ -353,7 +353,7 @@ export const bindZoneDelegation = {
       detail:
         'If the parent removes the glue for ns1.child.example.com, a resolver that has no cached address cannot resolve the child name server. The lookup fails or times out, often as SERVFAIL.\n\nWrong glue is worse than missing glue: it can send resolvers to the wrong host and produce intermittent failures that depend on cache state.',
       http: {
-        res: ';; ->>HEADER<<- status: SERVFAIL\n;; WARNING: recursion requested but not available',
+        res: ';; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 41221\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1',
       },
       vault: [
         add('dnslogs', ITEM.dnserror({ id: 'servfail', name: 'Lame delegation / SERVFAIL', meta: 'missing or wrong glue', value: 'SERVFAIL: could not reach ns1.child.example.com\nparent glue missing' })),
@@ -1119,16 +1119,16 @@ export const bindDynamicUpdate = {
       },
       vault: [
         add('transfer', ITEM.tsig({ id: 'dhcpkey', name: 'dhcp-key', meta: 'dedicated DHCP update key', value: 'key "dhcp-key" {\n  algorithm hmac-sha256;\n  secret "BASE64-SECRET";\n};' })),
-        add('router', ITEM.dnsacl({ id: 'policy', name: 'update-policy', meta: 'self *.dhcp.example.com A AAAA PTR', value: 'update-policy {\n  grant "dhcp-key" self *.dhcp.example.com. A AAAA PTR;\n};' })),
+        add('router', ITEM.dnsacl({ id: 'policy', name: 'update-policy', meta: 'self *.dhcp.example.com A AAAA PTR', value: 'update-policy {\n  grant "dhcp-key" wildcard *.dhcp.example.com. A AAAA PTR;\n};' })),
       ],
       tags: ['RFC 2136', 'TSIG', 'UPDATE'],
     },
     {
       from: 'primary', to: 'primary', badge: 'authorize name and type', channel: 'internal',
       detail:
-        '`update-policy` decides which key may change which names and types. Use `self` for DHCP names, restrict to A/AAAA/PTR, and never grant `any` or the whole zone.\n\n`allow-update` is the older, broader form. Prefer `update-policy` for least privilege.',
+        '`update-policy` decides which key may change which names and types. Use `wildcard` (or `subdomain`) scoped to the DHCP hostname space, restrict to A/AAAA/PTR, and never grant `any` or the whole zone.\n\n`allow-update` is the older, broader form. Prefer `update-policy` for least privilege.',
       vault: [
-        add('authority', ITEM.record({ id: 'allowed', name: 'Allowed update', meta: 'laptop.dhcp.example.com A', value: 'grant "dhcp-key" self *.dhcp.example.com. A AAAA PTR;' })),
+        add('authority', ITEM.record({ id: 'allowed', name: 'Allowed update', meta: 'laptop.dhcp.example.com A', value: 'grant "dhcp-key" wildcard *.dhcp.example.com. A AAAA PTR;' })),
         add('authority', ITEM.dnserror({ id: 'denied', name: 'Denied update', meta: 'wrong name or type → REFUSED', value: 'status: REFUSED\nname not permitted by update-policy' })),
       ],
       tags: ['update-policy', 'self', 'least privilege', 'REFUSED'],
@@ -1184,7 +1184,7 @@ export const bindDynamicUpdate = {
   config: [
     cfg('Scoped dynamic update', [
       '`key "dhcp-key" { algorithm hmac-sha256; secret "..."; };`',
-      '`update-policy { grant "dhcp-key" self *.dhcp.example.com. A AAAA PTR; };`',
+      '`update-policy { grant "dhcp-key" wildcard *.dhcp.example.com. A AAAA PTR; };`',
       '`journal` and `file` on a writable directory.',
       '`allow-transfer { ... key "xfr-key"; };` for secondaries.',
     ]),

@@ -181,6 +181,15 @@ def main() -> int:
             check(b"<main id=\"view\"" not in body,
                   f"non-app extension-less path does not serve the app shell: {path}")
 
+        for path in ("/learn/../admin", "/sim/../server", "/assets/../scripts/verify.py", "/%2e%2e/start.py"):
+            status, _, body = fetch(f"{base}{path}")
+            check(status == 404, f"dot-segment path stays 404: {path}", str(status))
+            check(b"<main id=\"view\"" not in body,
+                  f"dot-segment path does not serve the app shell: {path}")
+
+        status, _, _ = fetch(f"{base}/", method="POST")
+        check(status == 405, "POST / returns 405", str(status))
+
         _, headers, _ = fetch(f"{base}/")
         server_header = header(headers, "Server")
         check("Python/" not in server_header, "Server header does not disclose Python", server_header)

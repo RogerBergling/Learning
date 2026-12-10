@@ -96,7 +96,7 @@ export const revshellReverseCallback = {
         res: 'fd 0 -> socket\nfd 1 -> socket\nfd 2 -> socket\nshell is interactive',
       },
       vault: [
-        add('shellsession', ITEM.fd({ id: 'fd', name: 'Descriptor table', meta: '0,1,2 → same socket', value: '0 -> socket:[40211]\n1 -> socket:[40211]\n2 -> socket:[40211]\n3 -> /dev/pts/0 (after PTY upgrade)' })),
+        add('shellsession', ITEM.fd({ id: 'fd', name: 'Descriptor table', meta: '0,1,2 → same socket', value: '0 -> socket:[40211]\n1 -> socket:[40211]\n2 -> socket:[40211]\n3 -> socket:[40211] (copy kept; PTY slave later replaces 0/1/2)' })),
       ],
       tags: ['dup2', 'file descriptors', 'stdin', 'stdout', 'stderr'],
     },
@@ -900,7 +900,7 @@ export const revshellFrameworks = {
       detail:
         'Encoders transform bytes for compatibility, not for guaranteed evasion. Modern EDR and antivirus use behavior, memory and reputation signals, not only byte signatures. A “encoded” payload can be more suspicious, not less.\n\nUse encoding only to satisfy a transport constraint, and never treat a framework’s encoder as an authorization or safety control.',
       http: {
-        req: '-e x86/shikata_ga_nai -i 3   # compatibility/transformation, not a guarantee',
+        req: '-e x64/xor -i 3   # compatibility/transformation, not a guarantee',
         res: 'payload still executes as the target user\nbehavior remains observable',
       },
       tags: ['encoder', 'evasion', 'EDR', 'signature'],

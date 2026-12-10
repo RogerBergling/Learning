@@ -67,8 +67,7 @@ export const esxtopBatchCapture = {
     {
       from: 'admin', to: 'esxi.esxtop', badge: 'focused re-capture', channel: 'cli',
       detail:
-        'Once you know the layer, switch to a focused `-c` capture. Do not keep collecting every counter for a long window; it increases file size, parse time and memory. Use the same interval and sample count so the comparison is valid.',
-      vault: [deleteCapture('raw')],
+        'Once you know the layer, switch to a focused `-c` capture. Do not keep collecting every counter for a long window; it increases file size, parse time and memory. Use the same interval and sample count so the comparison is valid. Keep the raw batch capture and the exact command with the report.',
       tags: ['focused capture', 'repeatability', 'scope'],
     },
   ],
@@ -100,10 +99,6 @@ export const esxtopBatchCapture = {
     'Report generated from the same capture file.',
   ],
 };
-
-function deleteCapture(id) {
-  return del('capture', id);
-}
 
 export const esxtopCpuReady = {
   id: 'esxtop-cpu-ready',

@@ -73,7 +73,7 @@ or a certificate with critical options:
 ssh-keygen -s tunnel_ca \
     -I tunnel-2026-12-03 \
     -n tunnel \
-    -V 08:00:00:10:00:00 \
+    -V 202612030800:202612031000 \
     -O no-pty \
     -O force-command="/usr/local/bin/tunnel-only" \
     ~/.ssh/id_tunnel.pub

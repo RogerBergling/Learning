@@ -3,7 +3,7 @@
    static pages are indexed from their existing registries. There is no second
    chapter index. */
 
-import { DOCS, TOPICS, CATEGORIES } from './content.js';
+import { DOCS, TOPICS, TOPIC_ORDER, CATEGORIES } from './content.js';
 import { SCENARIOS } from './scenarios/index.js';
 import { QUIZ } from './quiz-data.js';
 import { esc } from './markdown.js';
@@ -61,7 +61,7 @@ const STATIC_PAGES = [
     title: 'Home — choose your track',
     meta: 'Page · overview',
     tags: 'home topics tracks start choose learning lab ssh reverse shell security keys certificates post-quantum pqc',
-    body: 'The Learning Lab overview: choose OneGate federation, Docker on Linux, Git and GHCR, HAProxy, ESXtop, BIND and DNS, SSH secure remote access, reverse-shell fundamentals, the full pentest path or the advanced keys, certificates and post-quantum track. Ten tracks with chapters, simulations, progress and companion projects.',
+    body: `The Learning Lab overview: choose ${TOPIC_ORDER.map((id) => TOPICS[id].title).join(', ')}. ${TOPIC_ORDER.length} tracks with chapters, simulations, progress and companion projects.`,
   },
   {
     kind: 'page',

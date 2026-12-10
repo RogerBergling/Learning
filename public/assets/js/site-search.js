@@ -146,7 +146,7 @@ export function initSiteSearch() {
         const topic = doc ? TOPICS[doc.topic] : null;
         return {
           kind: 'chapter',
-          id: `chapter-${item.slug}-${item.chapter ? 'doc' : item.heading}`,
+          id: `chapter-${item.slug}${item.chapter ? '-doc' : ''}`,
           href: `#/learn/${item.slug}`,
           title: item.chapter ? item.docTitle : (item.heading || item.docTitle),
           meta: item.chapter

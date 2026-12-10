@@ -154,7 +154,7 @@ X-USERID: roger.lind`,
     CFG.rp('partner-oidc'),
     CFG.bff('portal'),
     CFG.webResource,
-    CFG.attributeSource('0'),
+    CFG.attributeSource('attr-0'),
   ],
   pitfalls: [
     'Configuring the wrong virtual host, then wondering why the endpoint still behaves the old way.',

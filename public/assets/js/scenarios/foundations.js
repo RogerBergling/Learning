@@ -280,8 +280,7 @@ Cache-Control: no-store
   "sub": "a1b2c3d4-7f31-4a1e-9d2c-55e0f1a2b3c4",
   "aud": "api.orders",
   "client_id": "portal-web",
-  "exp": 1789000000,
-  "token_type": "Bearer"
+  "exp": 1789000000
 }`,
           },
           tags: ['back channel', 'per uncached request'],

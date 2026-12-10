@@ -62,10 +62,10 @@ export function renderScenarioList(view) {
 
     <div class="callout" style="margin-top:2rem">
       <strong>Not sure where to start?</strong> Choose a topic above, then open its track page.
-      [OneGate federation](#/topic/onegate), [Docker on Linux](#/topic/docker), [Git &amp; GHCR](#/topic/git),
-      [SSH](#/topic/ssh), [reverse shells](#/topic/revshell), [pentesting](#/topic/pentest) and
-      [keys &amp; post-quantum](#/topic/keys) each have a guided path. The
-      [scenario catalog](#/learn/09-scenario-catalog) explains every OneGate flow.
+      <a href="#/topic/onegate">OneGate federation</a>, <a href="#/topic/docker">Docker on Linux</a>,
+      <a href="#/topic/git">Git &amp; GHCR</a>, <a href="#/topic/ssh">SSH</a>, <a href="#/topic/revshell">reverse shells</a>,
+      <a href="#/topic/pentest">pentesting</a> and <a href="#/topic/keys">keys &amp; post-quantum</a> each have a guided path.
+      The <a href="#/learn/09-scenario-catalog">scenario catalog</a> explains every OneGate flow.
     </div>
   `;
 

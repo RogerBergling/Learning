@@ -129,7 +129,7 @@ zone "dhcp.example.com" {
     type primary;
     file "/var/cache/bind/db.dhcp.example.com";
     update-policy {
-        grant "dhcp-key" self *.dhcp.example.com. A AAAA PTR;
+        grant "dhcp-key" wildcard *.dhcp.example.com. A AAAA PTR;
     };
 };
 ```

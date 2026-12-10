@@ -19,9 +19,11 @@ import contextlib
 import functools
 import http.server
 import os
+import posixpath
 import socket
 import sys
 import threading
+import urllib.parse
 import webbrowser
 from pathlib import Path
 
@@ -110,6 +112,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         ".xml": "application/xml; charset=utf-8",
         ".txt": "text/plain; charset=utf-8",
         ".webmanifest": "application/manifest+json",
+        ".ico": "image/x-icon",
+        ".webp": "image/webp",
+        ".woff2": "font/woff2",
     }
 
     def end_headers(self) -> None:
@@ -138,7 +143,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         # known extension-less app routes to the app shell. Anything else keeps
         # its normal 404 so scanners and users are not told that a missing path
         # exists.
-        path = self.path.split("?", 1)[0].split("#", 1)[0]
+        raw = self.path.split("?", 1)[0].split("#", 1)[0]
+        # Normalize and decode exactly once so `..` segments cannot smuggle an
+        # unknown path (like /admin) past the app-route allowlist.
+        path = posixpath.normpath(urllib.parse.unquote(raw))
         if path in ("/", "") or Path(path).suffix:
             return
         if not _is_app_route(path):
@@ -179,6 +187,22 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         self.send_header("Allow", "GET, HEAD, OPTIONS")
         self.send_header("Content-Length", "0")
         self.end_headers()
+
+    def do_POST(self) -> None:  # noqa: N802 (stdlib naming)
+        self._method_not_allowed()
+
+    def do_TRACE(self) -> None:  # noqa: N802 (stdlib naming)
+        self._method_not_allowed()
+
+    def _method_not_allowed(self) -> None:
+        body = b"Method not allowed\n"
+        self.send_response(405)
+        self.send_header("Allow", "GET, HEAD, OPTIONS")
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        with contextlib.suppress(BrokenPipeError, ConnectionResetError):
+            self.wfile.write(body)
 
     def log_message(self, fmt: str, *args) -> None:
         message = "".join(

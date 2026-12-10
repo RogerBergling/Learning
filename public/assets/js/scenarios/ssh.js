@@ -62,9 +62,9 @@ export const sshFirstConnection = {
     {
       from: 'network', to: 'server', badge: 'KEXINIT + curve25519-sha256', channel: 'network',
       detail:
-        'Both sides send a KEXINIT list of algorithms: key exchange, host-key algorithms, ciphers, MACs and compression. The first mutually supported choice wins according to each side’s order.\n\nModern OpenSSH defaults use curve25519-sha256 (or the hybrid sntrup761x25519-sha512), chacha20-poly1305 or aes-gcm, and ed25519 host keys. A mismatch produces “no matching key exchange method found” before any user authentication.',
+        'Both sides send a KEXINIT list of algorithms: key exchange, host-key algorithms, ciphers, MACs and compression. The first mutually supported choice wins according to each side’s order.\n\nModern OpenSSH defaults put the hybrid sntrup761x25519-sha512@openssh.com first, then curve25519-sha256, with chacha20-poly1305 or aes-gcm and ed25519 host keys. A mismatch produces “no matching key exchange method found” before any user authentication.',
       http: {
-        req: 'client KEXINIT: kex=curve25519-sha256,sntrup761x25519-sha512,...\nserver KEXINIT: kex=curve25519-sha256,...',
+        req: 'client KEXINIT: kex=sntrup761x25519-sha512@openssh.com,curve25519-sha256,...\nserver KEXINIT: kex=curve25519-sha256,...',
         res: 'kex: curve25519-sha256\nhost key: ssh-ed25519\ncipher: chacha20-poly1305@openssh.com\nMAC: implicit (AEAD)',
       },
       vault: [
@@ -761,10 +761,10 @@ export const sshHardening = {
         'Start from the effective configuration, not the file you think is active. `sshd -T` prints the merged result after includes, Match blocks and defaults.\n\nRecord the version and the baseline before changing anything. A later comparison proves exactly what changed.',
       http: {
         req: '# sshd -T | egrep "permitrootlogin|passwordauthentication|pubkeyauthentication|allowusers|ciphers|kexalgorithms"',
-        res: 'permitrootlogin without-password\npasswordauthentication yes\npubkeyauthentication yes\nciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,...\nkexalgorithms sntrup761x25519-sha512,curve25519-sha256,...',
+        res: 'permitrootlogin prohibit-password\npasswordauthentication yes\npubkeyauthentication yes\nciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,...\nkexalgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256,...',
       },
       vault: [
-        add('sshd', ITEM.sshdconfig({ id: 'baseline', name: 'Effective sshd policy', meta: 'sshd -T · before hardening', value: 'permitrootlogin without-password\npasswordauthentication yes\npubkeyauthentication yes\nallowusers unset' })),
+        add('sshd', ITEM.sshdconfig({ id: 'baseline', name: 'Effective sshd policy', meta: 'sshd -T · before hardening', value: 'permitrootlogin prohibit-password\npasswordauthentication yes\npubkeyauthentication yes\nallowusers unset' })),
       ],
       tags: ['sshd -T', 'baseline', 'effective config'],
     },
@@ -816,7 +816,7 @@ export const sshHardening = {
       detail:
         'Modern OpenSSH defaults are already strong. If you override them, prefer curve25519 or hybrid KEX, chacha20-poly1305 or AES-GCM, and ed25519 host keys. Remove legacy SHA-1 and CBC modes for new deployments.\n\nSet `LoginGraceTime`, `MaxAuthTries`, `MaxSessions` and client-alive limits to bound unauthenticated work and idle sessions. Timeouts are not a substitute for network controls, but they reduce exposure.',
       http: {
-        req: 'KexAlgorithms curve25519-sha256,sntrup761x25519-sha512\nCiphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com\nMACs hmac-sha2-512-etm@openssh.com\nLoginGraceTime 30\nMaxAuthTries 3\nMaxSessions 5',
+        req: 'KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256\nCiphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com\nMACs hmac-sha2-512-etm@openssh.com\nLoginGraceTime 30\nMaxAuthTries 3\nMaxSessions 5',
         res: 'policy applied (verify with sshd -T)',
       },
       tags: ['KEX', 'ciphers', 'MACs', 'LoginGraceTime', 'MaxAuthTries'],
@@ -926,7 +926,7 @@ export const sshCertificates = {
       detail:
         'Sign the user’s public key, not the private key. The certificate binds the public key to principals (account names), a validity window and optional critical options such as `force-command`, `source-address` or `verify-required`.\n\nThe certificate is public and can be copied freely; possession of the private key is still required to authenticate.',
       http: {
-        req: '# ssh-keygen -s /etc/ssh/ca/user_ca -I deploy-2026-12-03 \\\n    -n deploy -V 08:00:00:09:00:00 ~/.ssh/id_ed25519_lab.pub',
+        req: '# ssh-keygen -s /etc/ssh/ca/user_ca -I deploy-2026-12-03 \\\n    -n deploy -V 202612030800:202612030900 ~/.ssh/id_ed25519_lab.pub',
         res: 'Signed user key ~/.ssh/id_ed25519_lab-cert.pub\nprincipals: deploy\nvalid: 2026-12-03T08:00:00..2026-12-03T09:00:00',
       },
       vault: [
@@ -994,7 +994,7 @@ export const sshCertificates = {
       detail:
         'When a key or certificate is compromised, add it to a Key Revocation List and configure `RevokedKeys` on the server. Short validity limits the window, but revocation is still required for immediate response.\n\nTest that the KRL is loaded and that the revoked certificate is rejected. A revocation file that is not read is worse than none, because it creates false confidence.',
       http: {
-        req: '# ssh-keygen -k -f /etc/ssh/ca/revoked.krl\n# sshd -T | grep revokedkeys',
+        req: '# echo "serial: 4211" > /etc/ssh/ca/krl-spec\n# ssh-keygen -k -f /etc/ssh/ca/revoked.krl -s /etc/ssh/ca/user_ca.pub /etc/ssh/ca/krl-spec\n# sshd -T | grep revokedkeys',
         res: 'KRL updated\nRevokedKeys /etc/ssh/ca/revoked.krl\nrevoked certificate rejected',
       },
       vault: [

@@ -210,6 +210,8 @@ for sid, block in scenario_blocks.items():
     layout_match = re.search(r"\n  layout: '([^']+)'", block)
     scenario_layout = layout_match.group(1) if layout_match else "onegate"
     check(scenario_layout in {"onegate", "docker", "git", "haproxy", "esxtop", "bind", "ssh", "revshell", "pentest", "keys"}, f"scenario layout exists: {sid}", scenario_layout)
+    check(topic_match is not None or scenario_layout == "onegate",
+          f"scenario declares a topic or stays on onegate: {sid}", scenario_layout)
 
 index_text = read(SCENARIOS / "index.js")
 imports: dict[str, str] = {}
@@ -232,7 +234,9 @@ flow_ids = set(re.findall(r"^\s*'([^']+)':", flow_block, re.M))
 check(flow_ids == set(scenario_ids), "FLOW covers exactly the scenario registry",
       f"flow-only={sorted(flow_ids - set(scenario_ids))} missing={sorted(set(scenario_ids) - flow_ids)}")
 
-featured = set(quoted(section(index_text, "const FEATURED = new Set([", "])")))
+featured_block = section(index_text, "const FEATURED = new Set([", "])")
+check(bool(featured_block), "FEATURED set is declared in the scenario registry")
+featured = set(quoted(featured_block))
 check(featured <= set(scenario_ids), "featured scenarios exist",
       f"unknown={sorted(featured - set(scenario_ids))}")
 

@@ -20,9 +20,14 @@ function normalize(value) {
   if (!value || typeof value !== 'object') return base;
   if (value.chapters && typeof value.chapters === 'object') base.chapters = { ...value.chapters };
   if (value.quiz && typeof value.quiz === 'object') {
+    const num = (v, fallback) => (Number.isFinite(Number(v)) ? Number(v) : fallback);
     base.quiz = {
       ...base.quiz,
       ...value.quiz,
+      attempts: num(value.quiz.attempts, 0),
+      bestPercent: num(value.quiz.bestPercent, 0),
+      lastPercent: num(value.quiz.lastPercent, 0),
+      lastAt: num(value.quiz.lastAt, 0),
       answers: value.quiz.answers && typeof value.quiz.answers === 'object' ? { ...value.quiz.answers } : {},
     };
   }
@@ -91,11 +96,12 @@ export function resetProgress() {
 
 export function progressSummary(chapterTotal) {
   const progress = getProgress();
-  const completed = Object.keys(progress.chapters).length;
+  const known = new Set(Object.keys(progress.chapters));
+  const completed = Math.min(chapterTotal, known.size);
   return {
     completed,
     total: chapterTotal,
-    percent: chapterTotal ? Math.round((completed / chapterTotal) * 100) : 0,
+    percent: chapterTotal ? Math.min(100, Math.round((completed / chapterTotal) * 100)) : 0,
     quiz: progress.quiz,
   };
 }

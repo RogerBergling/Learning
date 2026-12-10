@@ -360,7 +360,10 @@ export const haproxyHealth = {
       from: 'haproxy.health', to: 'web2', badge: 'web2 fails 3 checks', channel: 'back',
       detail:
         'After `fall` consecutive failures, web2 is marked DOWN. HAProxy stops sending normal traffic there; the exact transition depends on check timing and state.\n\nLogs and stats show the state change. A single failed check may not remove a server immediately.',
-      vault: [add('logs', ITEM.log({ id: 'down', name: 'web2 DOWN', meta: '3 consecutive failures' }))],
+      vault: [
+        add('logs', ITEM.log({ id: 'down', name: 'web2 DOWN', meta: '3 consecutive failures' })),
+        del('servers', 'web2'),
+      ],
       tags: ['DOWN', 'fall', 'state transition'],
     },
     {
