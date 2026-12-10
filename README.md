@@ -2,7 +2,7 @@
 
 > **Live demos and hosted apps:** <https://blog.bergling.net/apps/>
 
-**Project facts (2026-12-10):** version **2.10.0** · browser SPA + Python/Node static server · 7101 static checks, 78 smoke tests · MIT licensed.
+**Project facts (2026-12-10):** version **2.10.1** · browser SPA + Python/Node static server · 7101 static checks, 80 smoke tests · MIT licensed.
 
 [![CI](https://github.com/RogerBergling/Learning/actions/workflows/ci.yml/badge.svg)](https://github.com/RogerBergling/Learning/actions/workflows/ci.yml)
 
@@ -252,7 +252,7 @@ Local development serves the committed fallback:
 
 ```json
 {
-  "version": "2.10.0",
+  "version": "2.10.1",
   "imageTag": "local",
   "commit": "local",
   "buildDate": null
@@ -280,7 +280,7 @@ For a manual Docker build, stamp it explicitly:
 
 ```bash
 docker build \
-  --build-arg APP_VERSION=2.10.0 \
+  --build-arg APP_VERSION=2.10.1 \
   --build-arg IMAGE_TAG=manual \
   --build-arg GIT_SHA="$(git rev-parse --short HEAD)" \
   --build-arg BUILD_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
@@ -346,7 +346,7 @@ These controls complement the application hardening already present: read-only c
 | **Search** (`Ctrl/⌘ K`) | Search every chapter section, simulation, learning track, quiz question and site page from the header |
 | **Topic pages** (`#/topic/{id}`) | A guided path, chapter groups, simulations, progress and glossary for one track |
 | **Learn** (`#/learn`) | One hundred and sixty-three chapters across eleven tracks, full-text search, TOC and completion tracking |
-| **Simulations** (`#/scenarios`) | Filter/search all 127 flows by topic, category, level, tag or keyword |
+| **Simulations** (`#/scenarios`) | Filter/search all 127 flows by topic, category, level, tag or keyword; topic pages deep-link with that topic preselected |
 | **Simulator** (`#/sim/{id}`) | Animated stage, live artifact vault, HTTP/CLI wire view, config and pitfalls |
 | **IP calculator** (`#/ipcalc`) | Client-side IPv4/IPv6 network, mask, range, binary/expanded view and subnet split tables |
 | **Compare** (`#/compare`) | JWT vs opaque, the storage matrix and a decision helper (OneGate context only) |

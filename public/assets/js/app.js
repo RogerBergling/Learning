@@ -43,6 +43,7 @@ function resolveTopic(page, param) {
     return Promise.resolve(doc ? doc.topic : null);
   }
   if (page === 'quiz') return Promise.resolve(hasTopic(param) ? param : null);
+  if (page === 'scenarios') return Promise.resolve(hasTopic(param) ? param : null);
   if (page === 'compare' || page === 'glossary') return Promise.resolve('onegate');
   if (page === 'sim') {
     return import('./scenarios/index.js')
@@ -66,7 +67,7 @@ function navItems(page, param, topic) {
   const items = [
     { key: 'home', label: 'Topics', href: '#/', active: page === 'home' || page === 'topic' },
     { key: 'learn', label: 'Learn', href: '#/learn', active: page === 'learn' && !glossaryActive },
-    { key: 'scenarios', label: 'Simulations', href: '#/scenarios', active: page === 'scenarios' || page === 'sim' },
+    { key: 'scenarios', label: 'Simulations', href: topic ? `#/scenarios/${topic}` : '#/scenarios', active: page === 'scenarios' || page === 'sim' },
     { key: 'ipcalc', label: 'IP calc', href: '#/ipcalc', active: page === 'ipcalc' },
   ];
 
@@ -154,7 +155,7 @@ async function render() {
       case 'scenarios': {
         const { renderScenarioList } = await import('./pages/scenario-list.js');
         if (!isCurrent()) return;
-        renderScenarioList(view);
+        renderScenarioList(view, param || 'all');
         break;
       }
       case 'sim': {

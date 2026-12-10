@@ -52,7 +52,7 @@ export function renderTopic(view, id) {
         <p class="page-lede">${esc(topic.summary)}</p>
         <div class="hero-actions">
           ${start ? `<a class="btn btn-primary" href="#/learn/${esc(start.slug)}">${icon('book', 15)} Start with ${esc(start.title.split(':')[0])}</a>` : ''}
-          <a class="btn" href="#/scenarios">${icon('play', 15)} ${scenarios.length} simulations</a>
+          <a class="btn" href="#/scenarios/${esc(id)}">${icon('play', 15)} ${scenarios.length} simulations</a>
         </div>
         <div class="topic-outcomes">
           <h2>What you will be able to do</h2>

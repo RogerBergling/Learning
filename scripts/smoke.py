@@ -187,6 +187,10 @@ def main() -> int:
         check(status == 200, "SPA fallback serves the IP calculator", str(status))
         check(b"<main id=\"view\"" in body, "IP calculator serves index.html")
 
+        status, _, body = fetch(f"{base}/scenarios/net")
+        check(status == 200, "SPA fallback serves a topic-filtered simulation list", str(status))
+        check(b"<main id=\"view\"" in body, "topic-filtered list serves index.html")
+
         status, headers, body = fetch(f"{base}/assets/js/pages/ipcalc.js")
         check(status == 200, "IP calculator module returns 200", str(status))
         check("javascript" in header(headers, "Content-Type"), "IP calculator MIME type",

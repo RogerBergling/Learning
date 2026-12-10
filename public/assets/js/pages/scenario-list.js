@@ -9,8 +9,10 @@ const LEVELS = [
   { id: 'advanced', label: 'Advanced' },
 ];
 
-export function renderScenarioList(view) {
+export function renderScenarioList(view, topicId = 'all') {
   const counts = categoryCounts();
+  const initialTopic = TOPICS[topicId] ? topicId : 'all';
+  const topicActive = (id) => id === initialTopic;
 
   view.innerHTML = `
     <header class="page-head">
@@ -34,10 +36,10 @@ export function renderScenarioList(view) {
 
     <div class="list-toolbar">
       <div class="filters topic-filters" data-topic-filters>
-        <button class="filter active" data-topic="all" type="button" aria-pressed="true">All topics <span class="fc">${SCENARIOS.length}</span></button>
+        <button class="filter ${topicActive('all') ? 'active' : ''}" data-topic="all" type="button" aria-pressed="${topicActive('all') ? 'true' : 'false'}">All topics <span class="fc">${SCENARIOS.length}</span></button>
         ${TOPIC_ORDER.map((id) => {
           const n = SCENARIOS.filter((s) => s.topic === id).length;
-          return `<button class="filter" data-topic="${esc(id)}" type="button" aria-pressed="false">${esc(TOPICS[id].shortTitle)} <span class="fc">${n}</span></button>`;
+          return `<button class="filter ${topicActive(id) ? 'active' : ''}" data-topic="${esc(id)}" type="button" aria-pressed="${topicActive(id) ? 'true' : 'false'}">${esc(TOPICS[id].shortTitle)} <span class="fc">${n}</span></button>`;
         }).join('')}
       </div>
       <div class="list-tools">
@@ -77,9 +79,16 @@ export function renderScenarioList(view) {
   const topicButtons = [...view.querySelectorAll('[data-topic]')];
   const levelButtonsReal = [...view.querySelectorAll('[data-level]')];
   let cat = 'all';
-  let topic = 'all';
+  let topic = initialTopic;
   let level = 'all';
   let query = '';
+
+  function syncUrl(nextTopic) {
+    const next = nextTopic === 'all' ? '#/scenarios' : `#/scenarios/${nextTopic}`;
+    if (location.hash !== next) history.replaceState(null, '', next);
+    const navLink = document.querySelector('[data-nav="scenarios"]');
+    if (navLink) navLink.setAttribute('href', next);
+  }
 
   function paint() {
     const q = query.trim().toLowerCase();
@@ -99,7 +108,8 @@ export function renderScenarioList(view) {
           <p class="muted">Try “pentest”, “SSH”, “reverse shell”, “Docker”, “Git” or clear the filters.</p>
           <button class="btn btn-sm" type="button" data-reset>Reset filters</button></div>`;
 
-    countEl.textContent = `${list.length} of ${SCENARIOS.length} simulations`;
+    const topicLabel = topic === 'all' ? '' : ` · ${TOPICS[topic].shortTitle}`;
+    countEl.textContent = `${list.length} of ${SCENARIOS.length} simulations${topicLabel}`;
   }
 
   topicButtons.forEach((b) => b.addEventListener('click', () => {
@@ -109,6 +119,7 @@ export function renderScenarioList(view) {
       x.classList.toggle('active', active);
       x.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    syncUrl(topic);
     paint();
   }));
 
@@ -141,6 +152,7 @@ export function renderScenarioList(view) {
     level = 'all';
     query = '';
     search.value = '';
+    syncUrl('all');
     topicButtons.forEach((x) => {
       const active = x.dataset.topic === 'all';
       x.classList.toggle('active', active);

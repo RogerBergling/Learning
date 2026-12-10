@@ -230,7 +230,7 @@ export async function renderScenarioPage(view, id) {
 
   view.innerHTML = `
     <nav class="crumbs" aria-label="Breadcrumb">
-      <a href="#/scenarios">Simulations</a><span aria-hidden="true">/</span>
+      <a href="#/scenarios/${esc(s.topic)}">Simulations</a><span aria-hidden="true">/</span>
       <a href="#/topic/${esc(s.topic)}">${esc(topic.shortTitle)}</a><span aria-hidden="true">/</span>
       <span>${esc(cat.label)}</span>
     </nav>
@@ -248,7 +248,7 @@ export async function renderScenarioPage(view, id) {
         <p>${esc(s.summary)}</p>
       </div>
       <div class="sim-head-actions">
-        <a class="btn btn-ghost btn-sm" href="#/scenarios">${icon('close', 14)} All simulations</a>
+        <a class="btn btn-ghost btn-sm" href="#/scenarios/${esc(s.topic)}">${icon('close', 14)} ${esc(topic.shortTitle)} simulations</a>
         ${docs.map((slug) => `<a class="btn btn-ghost btn-sm" href="#/learn/${esc(slug)}">${icon('book', 14)} ${esc(DOC_TITLES[slug])}</a>`).join('')}
       </div>
     </header>
