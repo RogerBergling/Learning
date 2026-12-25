@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # The lab is a static site served by the dependency-free Python launcher.
-FROM python:3.12-alpine@sha256:e064671ca452259bab50e8e2c7bd896e39e9a343bb06ca25234adf6fe18d0fc7
+FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
 
 # Build metadata is baked into public/version.json and shown on the home page.
 ARG APP_VERSION=dev
@@ -23,7 +23,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 # Run as an unprivileged user; the image only needs read access to the site.
-RUN addgroup -S app && adduser -S -G app app
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN groupadd --system app \
+    && useradd --system --gid app --home-dir /app --no-create-home --shell /usr/sbin/nologin app
 
 COPY --chown=app:app start.py ./start.py
 COPY --chown=app:app public ./public
